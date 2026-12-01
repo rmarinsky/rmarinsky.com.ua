@@ -17,12 +17,12 @@ for (const prefix of ['', 'en/']) {
   assert.match(legal, prefix ? /does not renew automatically/ : /не поновлюється автоматично/, `${prefix}one-time access must not renew`);
   assert.match(legal, prefix ? /up to 3 payments/ : /до 3 платежів/, `${prefix}installment limit must be explicit`);
   assert.match(legal, prefix ? /Account → Privacy → Share usage statistics/ : /Обліковий запис → Приватність → Надсилати статистику використання/, 'privacy instructions must match the localized app labels');
-  assert.match(legal, prefix ? /off by default on Free and Pro/ : /вимкнено за замовчуванням для Free і Pro/, 'analytics must be opt-in on all plans');
-  assert.match(legal, prefix ? /does not enable statistics/ : /не вмикає статистику/, 'payment must not imply analytics consent');
+  assert.match(legal, prefix ? /Usage statistics are on by default/ : /Статистика використання ввімкнена за замовчуванням/, 'default-on usage statistics must be disclosed');
+  assert.doesNotMatch(legal, prefix ? /off by default on Free and Pro/ : /вимкнено за замовчуванням для Free і Pro/, 'superseded opt-in statement must be gone');
   assert.match(legal, /₴1500/, `${prefix}annual price must be explicit`);
   assert.match(legal, prefix ? /Monthly Pro: ₴150 for one month/ : /Місячний Pro: ₴150 за один місяць/, `${prefix}monthly price must be explicit`);
   assert.match(legal, /id="refunds"/, `${prefix}refund procedure must have an anchor`);
-  assert.match(legal, /roman@rmarinsky\.com\.ua/, `${prefix}support contact must be public`);
+  assert.match(legal, /newromka@gmail\.com/, `${prefix}support contact must be public`);
   assert.match(legal, /WayForPay/, `${prefix}payment provider must be named`);
   assert.doesNotMatch(legal, /₴249|₴699|\[внести локально\]|\[enter locally\]/, `${prefix}no superseded prices or publication placeholders`);
   assert.match(legal, /id="diduny-privacy"/, `${prefix}Diduny account, cloud and billing privacy must be explained`);
