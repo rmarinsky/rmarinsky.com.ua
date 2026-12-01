@@ -257,7 +257,7 @@ export const ui = {
         "Статистика використання ввімкнена за замовчуванням: скільки часу ви користуєтеся локальними й хмарними моделями, для яких функцій, а також запуски, неочікувані завершення й коди помилок. Вона прив’язана до акаунта, зберігається 30 днів (коди помилок 90) і нікуди не передається. Вимкнути можна в Обліковий запис → Приватність → Надсилати статистику використання.",
         "Що ми не зберігаємо: ваше аудіо й тексти. Хмарне розпізнавання передає аудіо Soniox, отримує текст і видаляє файл у Soniox. Довгі файли та їхні транскрипти лежать на нашому сервері, поки йде обробка, і видаляються протягом 24 годин. Готовий текст лишається на вашому Mac. Локальні моделі працюють повністю на Mac.",
         "Кому передаються дані: ми нічого не продаємо і не передаємо для реклами. Дідуня користується лише сервісами, без яких не працює: Soniox для розпізнавання, Google Translate для перекладу, WayForPay для оплати (дані картки вводяться тільки на сторінці WayForPay), Fly.io для серверів.",
-        "Щоб видалити акаунт і дані, напишіть на roman@rmarinsky.com.ua.",
+        "Щоб видалити акаунт і дані, напишіть на newromka@gmail.com.",
       ],
       termsTitle: "Використання софту",
       termsBody:
@@ -280,13 +280,13 @@ export const ui = {
       ],
       paymentDeliveryTitle: "Оплата й надання послуги",
       paymentDeliveryBody:
-        "Оплата онлайн банківською карткою через WayForPay у гривнях; інші доступні способи показані на платіжній сторінці. Це цифрова послуга без фізичної доставки. Після підтвердження успішного платежу оплачений доступ прив’язується до акаунта Diduny на один або дванадцять місяців. Якщо доступ не з’явився, оновіть статус підписки в Account або зверніться на roman@rmarinsky.com.ua.",
+        "Оплата онлайн банківською карткою через WayForPay у гривнях; інші доступні способи показані на платіжній сторінці. Це цифрова послуга без фізичної доставки. Після підтвердження успішного платежу оплачений доступ прив’язується до акаунта Diduny на один або дванадцять місяців. Якщо доступ не з’явився, оновіть статус підписки в Account або зверніться на newromka@gmail.com.",
       refundsTitle: "Порядок повернення коштів і скасування платежу",
       refundsBody:
         "Повернення надається за ненаданого оплаченого доступу та у випадках, передбачених застосовним законодавством. Ці умови не обмежують обов’язкові права споживача. Скасування автопоновлення саме по собі не є запитом на повернення вже здійсненого платежу.",
       refundsSteps: [
         "Щоб зупинити майбутні списання, в Account оберіть Cancel automatic renewal. Оплачений доступ зберігається до кінця періоду.",
-        "Для повернення напишіть на roman@rmarinsky.com.ua: email акаунта, номер платежу або замовлення, дату та опис проблеми. Не надсилайте повний номер картки, CVV або пароль.",
+        "Для повернення напишіть на newromka@gmail.com: email акаунта, номер платежу або замовлення, дату та опис проблеми. Не надсилайте повний номер картки, CVV або пароль.",
         "Строки й умови повернення визначаються застосовним законодавством. Після погодження повернення ініціюється через WayForPay на платіжний засіб початкової оплати; час зарахування залежить від банку та платіжної системи.",
       ],
       publisherTitle: "Видавець",
@@ -501,7 +501,7 @@ export const ui = {
         "Usage statistics are on by default: how much time you spend with local and cloud models and in which features, plus app launches, unexpected quits and error codes. They are linked to your account, kept for 30 days (error codes 90) and not shared with anyone. Turn them off in Account → Privacy → Share usage statistics.",
         "What we do not store: your audio and text. Cloud transcription sends audio to Soniox, gets the text back and deletes the file at Soniox. Long files and their transcripts stay on our server while they are processed and are deleted within 24 hours. The finished text stays on your Mac. Local models run entirely on your Mac.",
         "Who receives data: we sell nothing and share nothing for advertising. Diduny uses only the services it cannot work without: Soniox for transcription, Google Translate for translation, WayForPay for payment (card details are entered only on the WayForPay page) and Fly.io for servers.",
-        "To delete your account and data, write to roman@rmarinsky.com.ua.",
+        "To delete your account and data, write to newromka@gmail.com.",
       ],
       termsTitle: "Software usage",
       termsBody:
@@ -524,13 +524,13 @@ export const ui = {
       ],
       paymentDeliveryTitle: "Payment and service delivery",
       paymentDeliveryBody:
-        "Pay online by bank card through WayForPay in UAH; any other available methods are shown on the payment page. This is a digital service with no physical delivery. Once payment is confirmed, paid access is linked to the Diduny account for one or twelve months. If access is missing, refresh the subscription in Account or contact roman@rmarinsky.com.ua.",
+        "Pay online by bank card through WayForPay in UAH; any other available methods are shown on the payment page. This is a digital service with no physical delivery. Once payment is confirmed, paid access is linked to the Diduny account for one or twelve months. If access is missing, refresh the subscription in Account or contact newromka@gmail.com.",
       refundsTitle: "Refunds and payment cancellation",
       refundsBody:
         "Refunds are available when paid access was not provided and where required by applicable law. These terms do not limit mandatory consumer rights. Cancelling automatic renewal is not itself a request to refund an existing payment.",
       refundsSteps: [
         "To stop future charges, choose Cancel automatic renewal in Account. Paid access remains available until the end of the paid period.",
-        "For a refund, email roman@rmarinsky.com.ua with the account email, payment or order number, payment date and problem description. Do not send a full card number, CVV or password.",
+        "For a refund, email newromka@gmail.com with the account email, payment or order number, payment date and problem description. Do not send a full card number, CVV or password.",
         "Refund timing and conditions follow applicable law. Once approved, the refund is initiated through WayForPay to the original payment method; posting time depends on the bank and payment network.",
       ],
       publisherTitle: "Publisher",
