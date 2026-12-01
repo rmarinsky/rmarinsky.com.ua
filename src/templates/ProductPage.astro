@@ -1,4 +1,5 @@
 ---
+import DidunyLanding from "../components/DidunyLanding.astro";
 import DidunyPaywall from "../components/DidunyPaywall.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
@@ -20,6 +21,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const product = localizeProduct(Astro.props.product, locale);
+const isDiduny = product.slug === "diduny";
 const t = ui[locale].product;
 const allProducts = localizedProducts(locale);
 const productUpdates = isUpdateProductSlug(product.slug) ? getProductUpdates(product.slug) : [];
@@ -94,12 +96,13 @@ const faqJsonLd = {
   locale={locale}
   title={product.seoTitle}
   description={product.seoDescription}
-  image={product.image.src}
+  image={isDiduny ? "/images/products/diduny-og.png" : product.image.src}
   applicationName={product.latinName}
   jsonLd={[productJsonLd, breadcrumbJsonLd, faqJsonLd]}
 >
   <Header locale={locale} />
   <main>
+    {isDiduny ? <DidunyLanding locale={locale} /> : (
     <section class={`product-hero tone-${product.accent}`} style={`--product-soft: ${softBackground[product.accent]};`}>
       <div class="container product-hero-inner">
         <div class="product-copy">
@@ -118,6 +121,7 @@ const faqJsonLd = {
         <ProductMockup product={product} />
       </div>
     </section>
+    )}
 
     {product.slug === "diduny" && <DidunyPaywall locale={locale} />}
 
@@ -131,7 +135,7 @@ const faqJsonLd = {
       </div>
     </section>
 
-    {product.workflows ? (
+    {isDiduny ? null : product.workflows ? (
       <section class="band secondary">
         <div class="container">
           <div class="section-header">
