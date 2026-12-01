@@ -165,6 +165,26 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
     color: var(--text-primary);
     font-family: var(--font-sans);
   }
+  @media (prefers-color-scheme: dark) {
+    html:has(.diduny-landing) { background: #1c1c1e; }
+    body:has(.diduny-landing) {
+      --bg-primary: #1c1c1e;
+      --bg-secondary: #26262a;
+      --bg-elevated: #2c2c2e;
+      --bg-strong: #f5f5f7;
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a8;
+      --text-tertiary: #a1a1a8;
+      --border: #3a3a3e;
+      --border-strong: #4a4a50;
+      --accent: #e0466a;
+      --accent-hover: #ec5d7f;
+      --diduny: #ff6b8d;
+      --dd-tint: #3a1d26;
+      --dd-accent-text: #ff8aa5;
+      --dd-no: #ff7b72;
+    }
+  }
   body:has(.diduny-landing)::after { display: none; }
   body:has(.diduny-landing) .page-header { background: var(--bg-primary); backdrop-filter: none; border-bottom-color: var(--border); }
   body:has(.diduny-landing) .band.secondary { background: var(--bg-secondary); }
