@@ -1,0 +1,250 @@
+---
+import { didunyLandingCopy, didunyRepoUrl, getDidunyReleases } from "../content/diduny-landing";
+import { localeMeta, type Locale } from "../content/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = didunyLandingCopy[locale];
+const { download, releases } = await getDidunyReleases();
+const meta = `${download.tag} · ${download.megabytes} ${t.megabytes} · ${t.requirement}`;
+const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "2-digit", month: "2-digit", year: "numeric" });
+---
+
+<div class="dl-bar">
+  <div class="dd-column dl-bar-inner">
+    <span class="dl-brand"><img src="/images/products/diduny-icon.png" alt="" width="32" height="32" />Diduny</span>
+    <span class="dl-actions">
+      <button type="button" class="dd-link" data-updates-toggle aria-controls="diduny-updates">{t.updatesShort}</button>
+      <a class="dd-button-small" href={download.url} data-diduny-download>{t.downloadShort}</a>
+    </span>
+  </div>
+</div>
+
+<section class="diduny-landing" data-megabytes={t.megabytes} data-requirement={t.requirement}>
+  <div class="dd-column">
+    <div class="dd-hero">
+      <img src="/images/products/diduny-icon.png" alt={t.iconAlt} width="96" height="96" />
+      <div>
+        <h1>{t.title}</h1>
+        <p class="dd-lead">{t.lead}</p>
+      </div>
+    </div>
+
+    <div class="dd-download">
+      <a class="dd-button" href={download.url} data-diduny-download>
+        {t.download}
+        <span data-diduny-download-meta>{meta}</span>
+      </a>
+    </div>
+    <p class="dd-muted dd-price">{t.price} <a href="#plans">{t.plans}</a></p>
+
+    <div class="dd-section dd-bench">
+      <h2>{t.benchTitle}</h2>
+      <p>{t.benchLead}</p>
+      <div class="dd-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{t.columns.engine}</th>
+              <th scope="col">{t.columns.speakers}</th>
+              {t.columns.durations.map((duration) => <th scope="col">{duration.length}<span>{duration.words}</span></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {t.rows.map((row) => (
+              <tr class={row.own ? "own" : undefined}>
+                <th scope="row">{row.name}<span>{row.where}</span></th>
+                <td class={row.speakers ? (row.own ? "yes" : undefined) : "no"}>{row.speakers ? t.yes : t.no}</td>
+                {row.times.map((time) => <td>{time}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="dd-small dd-muted">{t.benchNote}</p>
+      <p>{t.typing}</p>
+    </div>
+
+    {t.groups.map((group) => (
+      <div class="dd-section">
+        <h2>{group.title}</h2>
+        <div class="dd-grid">
+          {group.features.map((feature) => (
+            <div>
+              <h3>{feature.title}{feature.keys && <kbd>{feature.keys}</kbd>}</h3>
+              <p>{feature.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+
+    <div class="dd-section dd-download">
+      <a class="dd-button" href={download.url} data-diduny-download>
+        {t.download}
+        <span data-diduny-download-meta>{meta}</span>
+      </a>
+      <a class="dd-source" href={didunyRepoUrl}>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        {t.source}
+      </a>
+    </div>
+    <p class="dd-small dd-muted dd-price">{t.afterDownload}</p>
+  </div>
+
+  <aside class="dd-updates" id="diduny-updates" aria-label={t.updates} hidden>
+    <div class="dd-updates-head">
+      <h2>{t.updates}</h2>
+      <button type="button" data-updates-close aria-label={t.close}>&times;</button>
+    </div>
+    <ul>
+      {releases.map((release) => (
+        <li>
+          <a href={release.url}>
+            <span class="ver">{release.tag}</span>
+            <span class="date dd-muted">{dateFormat.format(new Date(release.date))}</span>
+            <span class="what">{release.headline[locale]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="dd-small dd-muted">{t.updatesNote}</p>
+  </aside>
+</section>
+
+<script>
+  // The link is a direct .dmg address from build time. This refreshes it when a newer release came out after the build.
+  const landing = document.querySelector<HTMLElement>(".diduny-landing");
+  if (landing) {
+    fetch("https://api.github.com/repos/rmarinsky/Diduny/releases/latest")
+      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+      .then((release: { tag_name: string; assets: Array<{ name: string; size: number; browser_download_url: string }> }) => {
+        const dmg = release.assets.find((asset) => asset.name.endsWith(".dmg"));
+        if (!dmg) return;
+        document.querySelectorAll<HTMLAnchorElement>("[data-diduny-download]").forEach((link) => { link.href = dmg.browser_download_url; });
+        const meta = `${release.tag_name} · ${Math.round(dmg.size / 1e6)} ${landing.dataset.megabytes} · ${landing.dataset.requirement}`;
+        document.querySelectorAll<HTMLElement>("[data-diduny-download-meta]").forEach((node) => { node.textContent = meta; });
+      })
+      .catch(() => {});
+
+    // Updates panel: open at once on a wide screen, behind the "Updates" button on a narrower one.
+    const updates = document.getElementById("diduny-updates");
+    if (updates) {
+      updates.hidden = !matchMedia("(min-width: 1440px)").matches;
+      document.querySelector("[data-updates-toggle]")?.addEventListener("click", () => { updates.hidden = !updates.hidden; });
+      document.querySelector("[data-updates-close]")?.addEventListener("click", () => { updates.hidden = true; });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape") updates.hidden = true; });
+    }
+  }
+</script>
+
+<style is:global>
+  /* The Diduny page uses the colours and the system font of the app (Assets.xcassets) on every section. */
+  html:has(.diduny-landing) { background: #f6f6f8; }
+  body:has(.diduny-landing) {
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    --bg-primary: #f6f6f8;
+    --bg-secondary: #ebebef;
+    --bg-elevated: #ffffff;
+    --bg-strong: #1d1d1f;
+    --text-primary: #1d1d1f;
+    --text-secondary: #63636a;
+    --text-tertiary: #63636a;
+    --border: #d9d9de;
+    --border-strong: #c4c4ca;
+    --accent: #c42a4d;
+    --accent-hover: #ae2143;
+    --diduny: #c42a4d;
+    --dd-tint: #fcedf1;
+    --dd-accent-text: #ae2143;
+    --dd-no: #b02a22;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+  }
+  body:has(.diduny-landing)::after { display: none; }
+  body:has(.diduny-landing) .page-header { background: var(--bg-primary); backdrop-filter: none; border-bottom-color: var(--border); }
+  body:has(.diduny-landing) .band.secondary { background: var(--bg-secondary); }
+</style>
+
+<style>
+  .dd-column { margin: 0 auto; max-width: 752px; padding: 0 16px; }
+  .diduny-landing { padding-bottom: 64px; font-size: 16px; line-height: 1.5; letter-spacing: 0; }
+  .diduny-landing h1, .diduny-landing h2, .diduny-landing h3, .diduny-landing p, .diduny-landing ul { margin: 0; letter-spacing: 0; }
+  .diduny-landing h1 { max-width: none; font-size: 32px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+  .diduny-landing h2 { max-width: none; font-size: 20px; line-height: 1.3; font-weight: 600; text-wrap: wrap; }
+  .diduny-landing h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 16px; line-height: 1.4; font-weight: 600; }
+  .dd-muted { color: var(--text-secondary); }
+  .dd-small { font-size: 14px; }
+  .dd-section { margin-top: 48px; }
+
+  .dl-bar { position: sticky; top: 76px; z-index: 15; background: var(--bg-primary); border-bottom: 1px solid var(--border); font-size: 16px; letter-spacing: 0; }
+  .dl-bar-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+  .dl-brand { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .dl-actions { display: flex; align-items: center; gap: 24px; }
+  .dd-link { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .dd-button-small { padding: 8px 16px; border-radius: 8px; background: var(--accent); color: #ffffff; font-weight: 600; text-decoration: none; }
+
+  .dd-hero { display: flex; gap: 24px; align-items: center; padding-top: 48px; }
+  .dd-hero img { flex: none; }
+  .dd-lead { font-size: 20px; margin-top: 8px; color: var(--text-secondary); }
+
+  .dd-download { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
+  .dd-button { display: inline-flex; flex-direction: column; padding: 12px 24px; border: 1px solid var(--accent); border-radius: 8px; background: var(--dd-tint); color: var(--dd-accent-text); text-decoration: none; font-size: 20px; font-weight: 600; line-height: 1.3; }
+  .dd-button span { font-size: 14px; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .dd-source { display: inline-flex; align-items: center; gap: 8px; text-decoration: underline; }
+  .dd-price a { text-decoration: underline; }
+  .dd-price { margin-top: 16px; }
+
+  .dd-bench { display: flex; flex-direction: column; gap: 8px; }
+  .dd-scroll { overflow-x: auto; }
+  .dd-bench table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; background: var(--bg-elevated); border: 1px solid var(--border); }
+  .dd-bench th, .dd-bench td { border: 1px solid var(--border); padding: 12px 16px; vertical-align: top; }
+  .dd-bench thead th { text-align: right; font-weight: 600; font-size: 14px; white-space: nowrap; background: var(--bg-primary); vertical-align: bottom; }
+  .dd-bench thead th span, .dd-bench tbody th span { display: block; font-weight: 400; font-size: 14px; color: var(--text-secondary); }
+  .dd-bench thead th:first-child, .dd-bench tbody th { text-align: left; }
+  .dd-bench tbody th { font-weight: 600; }
+  .dd-bench td { text-align: right; white-space: nowrap; }
+  .dd-bench tr.own th, .dd-bench tr.own td { background: var(--dd-tint); font-weight: 600; }
+  .dd-bench td.yes { color: var(--dd-accent-text); }
+  .dd-bench td.no { color: var(--dd-no); }
+
+  .dd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: 16px; }
+  .dd-grid > div { min-width: 0; }
+  .dd-grid p { margin-top: 4px; }
+  kbd { font-family: inherit; font-size: 14px; font-weight: 400; color: var(--text-secondary); padding: 0 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-elevated); white-space: nowrap; }
+
+  .dd-updates { position: fixed; z-index: 16; top: 148px; right: 16px; width: 320px; max-width: calc(100% - 32px); padding: 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / 16%); font-size: 14px; }
+  .dd-updates[hidden] { display: none; }
+  .dd-updates-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .dd-updates-head button { font: inherit; font-size: 20px; line-height: 1; color: var(--text-secondary); background: none; border: 0; padding: 4px 8px; cursor: pointer; }
+  .dd-updates ul { list-style: none; padding: 0; margin-top: 8px; max-height: 360px; overflow-y: auto; }
+  .dd-updates li + li { border-top: 1px solid var(--border); }
+  .dd-updates li a { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 12px 0; text-decoration: none; font-variant-numeric: tabular-nums; }
+  .dd-updates .ver { font-weight: 600; }
+  .dd-updates .date { text-align: right; }
+  .dd-updates .what { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+  .dd-updates p { margin-top: 8px; }
+
+  .diduny-landing :focus-visible, .dl-bar :focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dd-button:hover { background: var(--accent); color: #ffffff; }
+    .dd-button-small:hover { background: var(--accent-hover); color: #ffffff; }
+    .dd-link:hover, .dd-source:hover, .dd-updates-head button:hover, .dd-updates li a:hover .what { color: var(--dd-accent-text); }
+  }
+  @media (max-width: 560px) {
+    .diduny-landing h1 { font-size: 28px; }
+    .dd-hero { gap: 16px; }
+    .dd-hero img { width: 64px; height: 64px; }
+    .dd-grid { grid-template-columns: 1fr; }
+    .dd-bench table { font-size: 14px; }
+    .dd-bench th, .dd-bench td { padding: 8px 6px; }
+    .dd-bench td, .dd-bench thead th { white-space: normal; }
+    .dd-bench thead th, .dd-bench thead th span { font-size: 12px; }
+    .dd-bench tbody th span { display: none; }
+  }
+</style>
