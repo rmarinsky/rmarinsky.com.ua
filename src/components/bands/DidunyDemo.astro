@@ -1,0 +1,88 @@
+---
+import { demoStrings, homeCopy, type DemoName } from "../../content/bands";
+import type { Locale } from "../../content/i18n";
+
+interface Props {
+  locale: Locale;
+  /** "tabs": the home band with feature tabs. "story": the Diduny page, where .step elements choose the demo. */
+  mode: "tabs" | "story";
+}
+
+const { locale, mode } = Astro.props;
+const s = demoStrings[locale];
+const h = homeCopy[locale];
+const order: DemoName[] = ["english", "meeting", "detect", "notes", "telegram", "inplace", "dictate", "layout"];
+const tabs = order.map((name) => [name, h.didunyTabs[name]] as const);
+---
+
+<div class="demo" data-diduny-demo={mode}>
+  {mode === "tabs" && (
+    <div class="demo-tabs" role="tablist" aria-label={h.didunyTabsLabel}>
+      {tabs.map(([name, label], i) => <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} data-play={name}>{label}</button>)}
+    </div>
+  )}
+  <div class="win diduny-win">
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span id="dWinTitle">{s.titles.term}</span><span class="clock" id="dClock"></span></div>
+    <div class="body">
+      <div id="dScene"></div>
+      <div class="dp" id="dPanel" aria-hidden="true">
+        <div class="dp-head">
+          <span class="dp-tile" id="dpIcon"></span>
+          <div><div class="dp-title" id="dpTitle">{s.panel.dictation}</div><div class="dp-status" id="dpStatus"><i></i><span>{s.panel.starting}</span></div></div>
+          <span class="dp-timer" id="dpTimer">0:00</span>
+          <span class="dp-min"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        </div>
+        <div class="dp-row">
+          <div class="dp-wave" id="dpWave"></div>
+          <div class="dp-seg" id="dpSeg" hidden><span>{s.panel.local}</span><span class="on">{s.panel.cloud}</span><span>{s.panel.recordOnly}</span></div>
+          <div class="dp-field" id="dpOutField"><small id="dpOutLabel">{s.panel.result}</small><span id="dpOut">{s.panel.original}</span></div>
+          <div class="dp-field"><small>{s.panel.engine}</small><span>Diduny Cloud</span></div>
+        </div>
+        <div class="dp-cap" id="dpCap"></div>
+        <div class="dp-box"><div class="t" id="dpText"></div></div>
+        <div class="dp-ctrl">
+          <span class="dp-copy" title={s.panel.copy}><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></span>
+          <span class="dp-stop" id="dpStop">{s.panel.stop} <kbd id="dpStopKey">⇧ ×2</kbd></span>
+        </div>
+        <div class="dp-hint">{s.panel.cancel}</div>
+      </div>
+    </div>
+    <div class="nb" id="dHeads" aria-hidden="true">
+      <img src="/images/logos/diduny.png" alt="" />
+      <div class="nb-text"><div class="nb-top"><b>Diduny</b><span id="nbWhen">{s.heads.soon}</span></div>
+        <div class="nb-title">{s.heads.title}</div>
+        <div class="nb-sub">{s.heads.sub}</div></div>
+    </div>
+    <div class="dp sugg" id="dSugg" aria-hidden="true">
+      <div class="dp-head"><span class="dp-tile"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="3" fill="currentColor" stroke="none"/></svg></span>
+        <div><div class="dp-title">{s.sugg.title}</div><div class="dp-status"><span>{s.sugg.sub}</span></div></div></div>
+      <div class="dp-seg"><span>{s.panel.local}</span><span class="on">{s.panel.cloud}</span><span>{s.panel.recordOnly}</span></div>
+      <div class="dp-field"><small>{s.panel.engine}</small><span>Diduny Cloud</span></div>
+      <div class="sw-row">{s.sugg.keep} <i class="sw"></i></div>
+      <div class="dp-ctrl"><span class="dp-copy wide">{s.sugg.notNow}</span><span class="dp-stop" id="dSuggStart">{s.sugg.start}</span></div>
+    </div>
+    <div class="ip-pill" id="dPill"><span class="ip-ring"></span><span id="dPillText">{s.pill.translating}</span></div>
+    <div class="cal" id="dCal" aria-hidden="true">
+      <div class="cal-main">
+        <div class="cal-status"><i></i><b>{s.cal.now}</b><span>{s.cal.calendar}</span></div>
+        <div class="cal-title">{s.heads.title}</div>
+        <div class="cal-sub"><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect width="10" height="11" rx="2.5"/><path d="M11 4l4-2.5v8L11 7z"/></svg>{s.cal.when}</div>
+        <div class="cal-people"><b>{s.cal.people}</b> {s.cal.peopleList}</div>
+        <div class="cal-actions">
+          <span class="mbtn prim" id="dJoin"><svg width="13" height="10" viewBox="0 0 15 11" fill="currentColor"><rect width="10" height="11" rx="2.5"/><path d="M11 4l4-2.5v8L11 7z"/></svg>{s.cal.join}</span>
+          <span class="mbtn">{s.cal.copyLink}</span>
+        </div>
+        <div class="cal-proc"><i></i>{s.cal.records} <a>{s.cal.change}</a></div>
+      </div>
+      <div class="cal-foot"><span class="mbtn">{s.cal.snooze} ⌄</span><span class="mbtn">{s.cal.close}</span></div>
+    </div>
+    <div class="cursor" id="dCursor"><svg viewBox="0 0 18 18"><path d="M2 1l13 7-6 1.5L6 16z" fill="#17130f" stroke="#fff" stroke-width="1.2"/></svg></div>
+  </div>
+  <button type="button" class="replay" data-replay>{h.replay}</button>
+  <script is:inline type="application/json" id="diduny-demo-strings" set:html={JSON.stringify(s)} />
+</div>
+
+<script>
+  import { initDidunyDemo } from "../../scripts/diduny-demo.js";
+  initDidunyDemo();
+</script>

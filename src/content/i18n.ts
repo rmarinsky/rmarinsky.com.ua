@@ -89,38 +89,8 @@ export const ui = {
       seoTitle: "Диктування, транскрипція, маршрутизація посилань і утиліти для Mac",
       seoDescription:
         "Знайди macOS застосунок для диктування й транскрипції зустрічей, вибору браузера, виправлення розкладки, AI у Chrome та безпечних MCP інтеграцій.",
-      eyebrow: "macOS-утиліти для щоденної роботи",
-      title: "Диктувати. Відкривати. Виправляти. Без зайвих рухів.",
-      lead:
-        "Дідуня перетворює голос і зустрічі на чистий текст. AppCat відкриває посилання, файли й потрібні вікна. Папуга виправляє розкладку та повторювані помилки.",
-      browseProducts: "Дивитись продукти",
-      findByProblem: "Знайти за проблемою",
-      aboutRoman: "Про Романа",
-      heroMeta: "6 продуктів · UA / EN · RSS + llms.txt · живе на GitHub Pages",
-      heroBoardTitle: "Що бісило. Що зробив. Де перевірити.",
-      heroBoardBody: "Релізи мають пояснювати людську проблему, а не переповідати git log.",
-      macKicker: "Mac застосунки",
-      macTitle: "Три короткі шляхи назад до роботи",
-      macBody:
-        "Кожен продукт починається з дії, яку не хочеться повторювати руками.",
-      workflowOutcome: "Результат:",
-      extensionKicker: "Browser Extension",
-      extensionTitle: "AI поруч зі сторінкою, яку ти вже читаєш",
-      extensionCardTitle: "Side panel, який памʼятає про провайдера",
-      extensionCardBody:
-        "SideBarny зроблений для досліджень, сапорту і QA: захопити елемент сторінки, відправити текст або HTML у потрібний LLM і не втратити контекст.",
-      mcpKicker: "MCP сервери",
-      mcpTitle: "Операційні API для AI без театру автономності",
-      mcpBody:
-        "MCP має сенс, коли відкриває вузькі, перевірні дії. Операції читання мають бути дешевими, зміни - з guardrails, а ключі - локально.",
-      latestKicker: "Останній апдейт",
       latestTitle: "Що стало менше бісити",
       allUpdates: "Всі апдейти",
-      aboutKicker: "Зроблено Романом Маринським",
-      aboutTitle: "QA інженер, macOS developer і community builder",
-      aboutBody:
-        "Я працюю на перетині test automation, Mac productivity і практичних AI інтеграцій. Планка проста: інструмент має забирати friction, а не створювати ще один dashboard для няньчення.",
-      moreContext: "Більше контексту",
     },
     product: {
       breadcrumbs: "Продукти",
@@ -333,38 +303,8 @@ export const ui = {
       seoTitle: "Mac Dictation, Meeting Transcription, Link Routing & Utilities",
       seoDescription:
         "Find a macOS app for dictation and meeting transcription, browser selection, keyboard layout fixes, AI beside Chrome pages, and guarded MCP integrations.",
-      eyebrow: "macOS utilities for daily work",
-      title: "Dictate. Route. Fix. Without the extra moves.",
-      lead:
-        "Diduny turns voice and meetings into clean text. AppCat routes links, files, and windows. Papuga fixes the wrong keyboard layout and recurring mistakes.",
-      browseProducts: "Browse products",
-      findByProblem: "Find by problem",
-      aboutRoman: "About Roman",
-      heroMeta: "6 products · UA / EN · RSS + llms.txt · live on GitHub Pages",
-      heroBoardTitle: "What was annoying. What changed. Where to verify.",
-      heroBoardBody: "Release notes should explain the human problem, not narrate a git log.",
-      macKicker: "Mac Apps",
-      macTitle: "Three short paths back to work",
-      macBody:
-        "Each product starts with an action you should not have to repeat by hand.",
-      workflowOutcome: "Outcome:",
-      extensionKicker: "Browser Extension",
-      extensionTitle: "AI beside the page you are already reading",
-      extensionCardTitle: "Provider-aware side panel",
-      extensionCardBody:
-        "SideBarny is built for real research and support work: capture selected elements, send text or HTML to the LLM you choose, and keep page context close.",
-      mcpKicker: "MCP Servers",
-      mcpTitle: "Operational APIs your AI can use without pretending to be autonomous",
-      mcpBody:
-        "MCP is useful when it exposes narrow, reviewable actions. Reads should be cheap, mutations should be gated, and credentials should stay local.",
-      latestKicker: "Latest update",
       latestTitle: "What got less annoying",
       allUpdates: "All updates",
-      aboutKicker: "Built by Roman Marinsky",
-      aboutTitle: "QA engineer, macOS developer, and community builder",
-      aboutBody:
-        "I work at the intersection of test automation, Mac productivity, and practical AI integrations. The bar is simple: the tool should remove friction, not create another dashboard to babysit.",
-      moreContext: "More context",
     },
     product: {
       breadcrumbs: "Products",

@@ -1,0 +1,83 @@
+---
+import { demoStrings, homeCopy } from "../../content/bands";
+import type { Locale } from "../../content/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = demoStrings[locale].appcat;
+const h = homeCopy[locale];
+---
+
+<div class="demo" data-appcat-demo>
+  <div class="demo-tabs" role="tablist" aria-label={h.appcatTabsLabel}>
+    <button type="button" role="tab" aria-selected="true" data-aplay="pick">{h.appcatTabs.pick}</button>
+    <button type="button" role="tab" aria-selected="false" data-aplay="all">{h.appcatTabs.all}</button>
+    <button type="button" role="tab" aria-selected="false" data-aplay="rule">{h.appcatTabs.rule}</button>
+  </div>
+  <div class="win">
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span>{s.chat}</div>
+    <div class="body" id="aBody">
+      <div class="msg link-msg"><div class="av">{s.markoInitials}</div><div><div class="who">{s.marko}<span>14:05</span></div>{s.pr} <a id="aLink" href="#appcat">github.com/acme/web/pull/412</a></div></div>
+      <div class="msg link-msg"><div class="av">{s.markoInitials}</div><div><div class="who">{s.marko}<span>14:06</span></div>{s.mock} <a id="aLink2" href="#appcat">figma.com/design/q3-roadmap</a></div></div>
+      <div class="msg link-msg"><div class="av">{s.annaInitials}</div><div><div class="who">{s.anna}<span>14:10</span></div>{s.call} <a id="aLink3" href="#appcat">teams.microsoft.com/l/meetup-join/globex</a></div></div>
+      <div class="ac-picker" id="aPicker" role="listbox" aria-label="AppCat">
+        <div class="ac-row" id="aRow"></div>
+        <div class="ac-hint"><span>⌥</span>/<span>⇧</span> {s.hint}</div>
+      </div>
+      <span class="key ac-key" id="aKey"></span>
+      <div class="ac-dest" id="aDest"><div class="ac-dest-bar"><img id="aDestIcon" alt="" /><span id="aDestUrl"></span></div><div class="ac-dest-body" id="aDestText"></div></div>
+      <div id="pounce">
+        <div id="stage">
+          <div class="ring"></div><div class="ring"></div>
+          <svg id="cat" viewBox="0 0 200 120">
+            <ellipse cx="88" cy="107" rx="80" ry="5" fill="#000" opacity=".16"/>
+            <path class="l" stroke="var(--fur)" stroke-width="11" d="M20 96 C4 104 14 113 42 111 C72 109 96 111 114 107"/>
+            <path class="l st" stroke-width="11" stroke-dasharray="3 10" opacity=".8" d="M20 96 C4 104 14 113 42 111 C72 109 96 111 114 107"/>
+            <path class="f" d="M24 104 C10 100 8 74 22 58 C38 40 70 34 100 38 C122 41 138 52 144 70 C148 84 146 98 140 104 Z"/>
+            <path class="l st" stroke-width="4" opacity=".85" d="M52 45 q5 10 0 20 M68 40 q5 10 2 21 M84 38 q5 10 3 21 M100 39 q5 10 4 19"/>
+            <path class="f" d="M24 104 C14 92 18 70 36 64 C54 58 70 70 70 88 C70 96 66 102 60 104 Z"/>
+            <path class="l st" stroke-width="3" opacity=".7" d="M30 74 q8 -4 16 0 M28 84 q10 -4 20 0"/>
+            <ellipse class="f" cx="62" cy="102" rx="14" ry="5"/>
+            <path class="c" d="M128 74 C138 80 142 92 138 104 L120 104 C118 92 120 82 128 74 Z"/>
+            <ellipse class="f" cx="134" cy="102" rx="13" ry="5"/>
+            <g id="catArm">
+              <path class="f" d="M124 90 C140 88 164 90 176 93 C183 95 183 102 176 103 C162 105 140 104 124 102 Z"/>
+              <ellipse class="c" cx="175" cy="98" rx="8" ry="5.5"/>
+              <path class="l st" stroke-width=".9" d="M177 95.5 v5 M173 95 v6"/>
+            </g>
+            <g id="catHead">
+              <path class="f" d="M114 52 L111 25 L131 40 Z M149 40 L169 25 L166 52 Z"/>
+              <path fill="var(--pink)" d="M117 45 L116 32 L126 40 Z M154 40 L164 32 L163 45 Z"/>
+              <path class="f" d="M112 62 C110 46 124 36 140 36 C156 36 170 46 168 62 C168 70 173 72 166 78 C158 86 146 88 140 88 C134 88 122 86 114 78 C107 72 112 70 112 62 Z"/>
+              <path class="l st" stroke-width="2.4" d="M134 40 v8 M140 39 v9 M146 40 v8 M113 65 l8 2 M114 71 h8 M167 65 l-8 2 M166 71 h-8"/>
+              <ellipse class="c" cx="140" cy="73" rx="12" ry="9"/>
+              <path fill="var(--pink)" d="M136.5 66 h7 l-3.5 4.5 z"/>
+              <path class="l" stroke="var(--dark)" stroke-width="1.1" d="M140 70.5 v3 M140 73.5 q-4 4 -7 1 M140 73.5 q4 4 7 1"/>
+              <path id="catShut" class="l" stroke="var(--dark)" stroke-width="1.8" d="M121 60 q6 5 12 0 M147 60 q6 5 12 0"/>
+              <g id="catEyes" opacity="0">
+                <ellipse cx="127" cy="59" rx="5.8" ry="5.2" fill="#a9c552"/><ellipse cx="153" cy="59" rx="5.8" ry="5.2" fill="#a9c552"/>
+                <ellipse cx="127" cy="59" rx="1.9" ry="4.6" fill="var(--dark)"/><ellipse cx="153" cy="59" rx="1.9" ry="4.6" fill="var(--dark)"/>
+                <circle cx="128.6" cy="57" r="1.1" fill="#fff"/><circle cx="154.6" cy="57" r="1.1" fill="#fff"/>
+              </g>
+              <path class="l" stroke="#fff" stroke-width=".8" opacity=".85" d="M130 73 l-24 -4 M130 76 l-24 3 M150 73 l24 -4 M150 76 l24 3"/>
+            </g>
+            <text id="catZz" x="174" y="30" font-size="16" font-weight="600" fill="#fff">z</text>
+          </svg>
+          <img id="pico" alt="" />
+        </div>
+      </div>
+      <img id="fly" alt="" />
+      <div class="cursor" id="aCursor"><svg viewBox="0 0 18 18"><path d="M2 1l13 7-6 1.5L6 16z" fill="#17130f" stroke="#fff" stroke-width="1.2"/></svg></div>
+    </div>
+  </div>
+  <button type="button" class="replay" data-replay>{h.replay}</button>
+  <script is:inline type="application/json" id="appcat-demo-strings" set:html={JSON.stringify(s)} />
+</div>
+
+<script>
+  import { initAppCatDemo } from "../../scripts/appcat-demo.js";
+  initAppCatDemo();
+</script>

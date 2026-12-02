@@ -1,4 +1,7 @@
 ---
+import "../styles/bands.css";
+import DidunyDemo from "./bands/DidunyDemo.astro";
+import { didunyStory } from "../content/bands";
 import { didunyLandingCopy, didunyRepoUrl, getDidunyReleases } from "../content/diduny-landing";
 import { localeMeta, type Locale } from "../content/i18n";
 
@@ -8,6 +11,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = didunyLandingCopy[locale];
+const story = didunyStory[locale];
 const { download, releases } = await getDidunyReleases();
 const meta = `${download.tag} · ${download.megabytes} ${t.megabytes} · ${t.requirement}`;
 const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "2-digit", month: "2-digit", year: "numeric" });
@@ -24,23 +28,36 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
 </div>
 
 <section class="diduny-landing" data-megabytes={t.megabytes} data-requirement={t.requirement}>
-  <div class="dd-column">
-    <div class="dd-hero">
-      <img src="/images/products/diduny-icon.png" alt={t.iconAlt} width="96" height="96" />
+  <div class="bands">
+    <div class="d-hero"><div class="wrap">
       <div>
-        <h1>{t.title}</h1>
-        <p class="dd-lead">{t.lead}</p>
+        <div class="name"><img src="/images/logos/diduny.png" alt={t.iconAlt} width="56" height="56" />{story.name}</div>
+        <h1>{story.title}</h1>
+        <p>{story.lead}</p>
+        <p class="meta"><span data-diduny-download-meta>{meta}</span>. {t.price}</p>
+        <div class="actions"><a class="btn" href={download.url} data-diduny-download>{t.download}</a><a class="more" href="#plans">{story.plansLink}</a></div>
+      </div>
+      <nav aria-label={story.tocLabel}><ul class="toc">
+        {story.steps.map((step) => <li><a href={`#f-${step.demo}`}>{step.title}</a></li>)}
+      </ul></nav>
+    </div></div>
+    <div class="wrap">
+      <div class="story">
+        <div class="steps">
+          {story.steps.map((step) => (
+            <article class="step" id={`f-${step.demo}`} data-demo={step.demo}>
+              <h2>{step.title}</h2>
+              <p>{step.body}</p>
+              <div class="how">{step.how.map((part) => part === "sep" ? <span class="sep">·</span> : part.startsWith("key:") ? <span class="key">{part.slice(4)}</span> : <span>{part}</span>)}</div>
+            </article>
+          ))}
+        </div>
+        <div class="stick"><DidunyDemo locale={locale} mode="story" /></div>
       </div>
     </div>
+  </div>
 
-    <div class="dd-download">
-      <a class="dd-button" href={download.url} data-diduny-download>
-        {t.download}
-        <span data-diduny-download-meta>{meta}</span>
-      </a>
-    </div>
-    <p class="dd-muted dd-price">{t.price} <a href="#plans">{t.plans}</a></p>
-
+  <div class="dd-column">
     <div class="dd-section dd-bench">
       <h2>{t.benchTitle}</h2>
       <p>{t.benchLead}</p>
@@ -130,10 +147,10 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
       })
       .catch(() => {});
 
-    // Updates panel: open at once on a wide screen, behind the "Updates" button on a narrower one.
+    // Updates panel: open at once on a screen wide enough to sit beside the feature demos, behind the "Updates" button on a narrower one.
     const updates = document.getElementById("diduny-updates");
     if (updates) {
-      updates.hidden = !matchMedia("(min-width: 1440px)").matches;
+      updates.hidden = !matchMedia("(min-width: 1900px)").matches;
       document.querySelector("[data-updates-toggle]")?.addEventListener("click", () => { updates.hidden = !updates.hidden; });
       document.querySelector("[data-updates-close]")?.addEventListener("click", () => { updates.hidden = true; });
       document.addEventListener("keydown", (event) => { if (event.key === "Escape") updates.hidden = true; });
