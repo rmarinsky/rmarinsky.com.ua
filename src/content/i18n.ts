@@ -229,7 +229,7 @@ export const ui = {
     legal: {
       title: "Правова інформація",
       description: "Privacy, terms і контактні деталі продуктів Романа Маринського.",
-      updated: "Оновлено: 16 жовтня 2026",
+      updated: "Оновлено: 1 грудня 2026",
       heading: "Правова інформація",
       lead:
         "Коротко: сайт статичний, поведінка продуктів описується в репозиторіях або нотатках релізів, а ключі мають залишатися у твоїх локальних інструментах.",
@@ -249,15 +249,16 @@ export const ui = {
         "Не публікуй API keys, payment credentials, hosting tokens або customer data в issues, chats чи screenshots.",
       ],
       privacyProductTitle:
-        "Дані Diduny, хмарна обробка й оплата",
+        "Дані Дідуні",
       privacyProductBody:
-        "Для входу та підтримки підписки Diduny використовує email акаунта, ідентифікатор користувача, облік хмарного використання та записи платежів. Під час оплати до WayForPay передаються email платника, ідентифікатор акаунта, номер замовлення, сума й валюта. Дані картки вводяться на платіжній сторінці WayForPay. Локальні моделі обробляють аудіо на Mac; при виборі хмарного режиму аудіо та результати передаються через бекенд сервісам хмарної обробки. Для запитів щодо персональних даних звертайтеся на roman@rmarinsky.com.ua.",
+        "Код Дідуні відкритий: усе, що описано тут, можна перевірити в репозиторії github.com/rmarinsky/Diduny.",
       privacyProductDetails: [
-        "Вхід за email потрібен для локальних і хмарних режимів. Локальні моделі залишаються безкоштовними без погодинного ліміту. Облік хмарного часу, платежів і необхідні записи безпеки потрібні для роботи сервісу та застосування тарифних лімітів.",
-        "Додаткову статистику вимкнено за замовчуванням для Free і Pro. Її можна окремо дозволити та вимкнути в Обліковий запис → Приватність → Надсилати статистику використання. Відмова не обмежує можливості тарифу. Оплата або поновлення підписки не вмикає статистику.",
-        "Додаткова статистика містить тривалість завершеної обробки, local/cloud та категорію функції: диктування, зустріч, файл або переклад. Вона прив’язана до ідентифікатора акаунта й не є анонімною. Статистичні події не містять аудіо, текстів або назв файлів. Категорія визначається вибраною функцією, а не змістом розмови. Дані використовуються для оцінки використання функцій, витрат на інфраструктуру та покращення продукту.",
-        "Події передаються на бекенд Diduny лише онлайн, без черги офлайн-історії. Зберігаються до 30 днів; видаляються під час найближчого очищення при запуску сервера або щогодини, коли він працює. Відкликання згоди одразу зупиняє нові надсилання з цього пристрою; для збереження зміни в акаунті потрібен інтернет. Якщо синхронізація не вдалася, застосунок повідомляє про це. Для видалення вже переданих даних зверніться на roman@rmarinsky.com.ua."
-],
+        "Що ми зберігаємо: email для входу в акаунт; скільки хвилин хмарного розпізнавання ви використали, для лімітів і оплати; версію Дідуні, версію macOS і тип чипа Mac, щоб оновлення приходили правильно і ми могли допомогти, якщо щось зламалося; анонімні лічильники функцій (наприклад, «диктування запускали 120 разів за день») без прив’язки до акаунта, тільки загальні числа.",
+        "Статистика використання ввімкнена за замовчуванням: скільки часу ви користуєтеся локальними й хмарними моделями, для яких функцій, а також запуски, неочікувані завершення й коди помилок. Вона прив’язана до акаунта, зберігається 30 днів (коди помилок 90) і нікуди не передається. Вимкнути можна в Обліковий запис → Приватність → Надсилати статистику використання.",
+        "Що ми не зберігаємо: ваше аудіо й тексти. Хмарне розпізнавання передає аудіо Soniox, отримує текст і видаляє файл у Soniox. Довгі файли та їхні транскрипти лежать на нашому сервері, поки йде обробка, і видаляються протягом 24 годин. Готовий текст лишається на вашому Mac. Локальні моделі працюють повністю на Mac.",
+        "Кому передаються дані: ми нічого не продаємо і не передаємо для реклами. Дідуня користується лише сервісами, без яких не працює: Soniox для розпізнавання, Google Translate для перекладу, WayForPay для оплати (дані картки вводяться тільки на сторінці WayForPay), Fly.io для серверів.",
+        "Щоб видалити акаунт і дані, напишіть на newromka@gmail.com.",
+      ],
       termsTitle: "Використання софту",
       termsBody:
         "Продукти надаються відповідно до ліцензії й документації в кожному репозиторії або distribution channel. Open-source repositories регулюються своїми repository licenses.",
@@ -279,13 +280,13 @@ export const ui = {
       ],
       paymentDeliveryTitle: "Оплата й надання послуги",
       paymentDeliveryBody:
-        "Оплата онлайн банківською карткою через WayForPay у гривнях; інші доступні способи показані на платіжній сторінці. Це цифрова послуга без фізичної доставки. Після підтвердження успішного платежу оплачений доступ прив’язується до акаунта Diduny на один або дванадцять місяців. Якщо доступ не з’явився, оновіть статус підписки в Account або зверніться на roman@rmarinsky.com.ua.",
+        "Оплата онлайн банківською карткою через WayForPay у гривнях; інші доступні способи показані на платіжній сторінці. Це цифрова послуга без фізичної доставки. Після підтвердження успішного платежу оплачений доступ прив’язується до акаунта Diduny на один або дванадцять місяців. Якщо доступ не з’явився, оновіть статус підписки в Account або зверніться на newromka@gmail.com.",
       refundsTitle: "Порядок повернення коштів і скасування платежу",
       refundsBody:
         "Повернення надається за ненаданого оплаченого доступу та у випадках, передбачених застосовним законодавством. Ці умови не обмежують обов’язкові права споживача. Скасування автопоновлення саме по собі не є запитом на повернення вже здійсненого платежу.",
       refundsSteps: [
         "Щоб зупинити майбутні списання, в Account оберіть Cancel automatic renewal. Оплачений доступ зберігається до кінця періоду.",
-        "Для повернення напишіть на roman@rmarinsky.com.ua: email акаунта, номер платежу або замовлення, дату та опис проблеми. Не надсилайте повний номер картки, CVV або пароль.",
+        "Для повернення напишіть на newromka@gmail.com: email акаунта, номер платежу або замовлення, дату та опис проблеми. Не надсилайте повний номер картки, CVV або пароль.",
         "Строки й умови повернення визначаються застосовним законодавством. Після погодження повернення ініціюється через WayForPay на платіжний засіб початкової оплати; час зарахування залежить від банку та платіжної системи.",
       ],
       publisherTitle: "Видавець",
@@ -472,7 +473,7 @@ export const ui = {
     legal: {
       title: "Legal",
       description: "Privacy, terms, and contact details for Roman Marinsky products.",
-      updated: "Last updated: 16 October 2026",
+      updated: "Last updated: 1 December 2026",
       heading: "Legal",
       lead:
         "Short version: this site is static, product behavior is documented per repository or release, and credentials should stay in your local tools.",
@@ -492,15 +493,16 @@ export const ui = {
         "Do not publish API keys, payment credentials, hosting tokens, or customer data in issues, chats, or screenshots.",
       ],
       privacyProductTitle:
-        "Diduny data, cloud processing and payments",
+        "Diduny data",
       privacyProductBody:
-        "Diduny uses the account email, user identifier, cloud usage records and payment records for sign-in and subscription support. Checkout sends the payer email, account identifier, order reference, amount and currency to WayForPay. Card details are entered on the WayForPay payment page. Local models process audio on the Mac; when you select cloud mode, audio and results pass through the backend to cloud processing services. For personal data requests, contact roman@rmarinsky.com.ua.",
+        "Diduny is open source: everything described here can be checked in the github.com/rmarinsky/Diduny repository.",
       privacyProductDetails: [
-        "Email sign-in is required for local and cloud modes. Local models remain free without an hourly limit. Cloud usage metering, payment records and necessary security records support service operation and plan limits.",
-        "Additional statistics are off by default on Free and Pro. You can separately enable or disable them in Account → Privacy → Share usage statistics. Declining does not restrict plan features. Payment or subscription renewal does not enable statistics.",
-        "Additional statistics contain the duration of completed processing, local/cloud mode, and feature category: dictation, meeting, file or translation. They are linked to your account identifier and are not anonymous. Statistical events contain no audio, text or file names. Categories identify the selected feature, not the content of your conversation. We use these records to understand feature usage, plan infrastructure costs and improve the product.",
-        "Events are sent to the Diduny backend only while online, without an offline history queue. They are retained for up to 30 days and deleted in the next cleanup at server startup or hourly while the server is running. Withdrawal immediately stops new sends from this device; updating the account preference requires internet access. The app tells you if synchronization fails. Contact roman@rmarinsky.com.ua to request deletion of data already sent."
-],
+        "What we store: your email, to sign in; how many minutes of cloud transcription you used, for limits and payment; your Diduny version, macOS version and Mac chip type, so updates arrive correctly and we can help when something breaks; anonymous feature counters (for example, “dictation started 120 times today”) with no link to your account, only totals.",
+        "Usage statistics are on by default: how much time you spend with local and cloud models and in which features, plus app launches, unexpected quits and error codes. They are linked to your account, kept for 30 days (error codes 90) and not shared with anyone. Turn them off in Account → Privacy → Share usage statistics.",
+        "What we do not store: your audio and text. Cloud transcription sends audio to Soniox, gets the text back and deletes the file at Soniox. Long files and their transcripts stay on our server while they are processed and are deleted within 24 hours. The finished text stays on your Mac. Local models run entirely on your Mac.",
+        "Who receives data: we sell nothing and share nothing for advertising. Diduny uses only the services it cannot work without: Soniox for transcription, Google Translate for translation, WayForPay for payment (card details are entered only on the WayForPay page) and Fly.io for servers.",
+        "To delete your account and data, write to newromka@gmail.com.",
+      ],
       termsTitle: "Software usage",
       termsBody:
         "Products are provided according to the license and documentation in each repository or distribution channel. Open-source repositories remain governed by their repository license.",
@@ -522,13 +524,13 @@ export const ui = {
       ],
       paymentDeliveryTitle: "Payment and service delivery",
       paymentDeliveryBody:
-        "Pay online by bank card through WayForPay in UAH; any other available methods are shown on the payment page. This is a digital service with no physical delivery. Once payment is confirmed, paid access is linked to the Diduny account for one or twelve months. If access is missing, refresh the subscription in Account or contact roman@rmarinsky.com.ua.",
+        "Pay online by bank card through WayForPay in UAH; any other available methods are shown on the payment page. This is a digital service with no physical delivery. Once payment is confirmed, paid access is linked to the Diduny account for one or twelve months. If access is missing, refresh the subscription in Account or contact newromka@gmail.com.",
       refundsTitle: "Refunds and payment cancellation",
       refundsBody:
         "Refunds are available when paid access was not provided and where required by applicable law. These terms do not limit mandatory consumer rights. Cancelling automatic renewal is not itself a request to refund an existing payment.",
       refundsSteps: [
         "To stop future charges, choose Cancel automatic renewal in Account. Paid access remains available until the end of the paid period.",
-        "For a refund, email roman@rmarinsky.com.ua with the account email, payment or order number, payment date and problem description. Do not send a full card number, CVV or password.",
+        "For a refund, email newromka@gmail.com with the account email, payment or order number, payment date and problem description. Do not send a full card number, CVV or password.",
         "Refund timing and conditions follow applicable law. Once approved, the refund is initiated through WayForPay to the original payment method; posting time depends on the bank and payment network.",
       ],
       publisherTitle: "Publisher",
