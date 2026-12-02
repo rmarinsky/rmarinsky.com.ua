@@ -1,9 +1,13 @@
 ---
+import "../styles/bands.css";
+import AppCatDemo from "../components/bands/AppCatDemo.astro";
+import DidunyDemo from "../components/bands/DidunyDemo.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Layout from "../components/Layout.astro";
-import ProductCard from "../components/ProductCard.astro";
 import UpdateCard from "../components/UpdateCard.astro";
+import { homeCopy } from "../content/bands";
+import { didunyLandingCopy, getDidunyReleases } from "../content/diduny-landing";
 import { localizedPath, ui, type Locale } from "../content/i18n";
 import { localizedProducts } from "../content/products";
 import { latestUpdate } from "../content/updates";
@@ -14,148 +18,84 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = ui[locale].home;
+const c = homeCopy[locale];
+const dl = didunyLandingCopy[locale];
+const { download } = await getDidunyReleases();
 const products = localizedProducts(locale);
-const macProducts = products.filter((product) => product.kind === "mac");
-const extensionProduct = products.find((product) => product.slug === "sidebarny");
-const mcpProducts = products.filter((product) => product.kind === "mcp");
-const heroProducts = ["papuga", "diduny", "appcat"]
-  .map((slug) => products.find((product) => product.slug === slug))
-  .filter(Boolean);
+const product = (slug: string) => products.find((item) => item.slug === slug)!;
+const [diduny, appcat, papuga, sidebarny, wayforpay, ukraine] = ["diduny", "appcat", "papuga", "sidebarny", "wayforpay-mcp", "ukraine-com-ua-mcp"].map(product);
+const page = (slug: string) => localizedPath(`/${slug}/`, locale);
 ---
 
 <Layout locale={locale} title={t.seoTitle} description={t.seoDescription}>
   <Header locale={locale} />
-  <main>
-    <section class="hero">
-      <div class="container hero-layout">
-        <div class="hero-content">
-          <span class="eyebrow">{t.eyebrow}</span>
-          <h1>{t.title}</h1>
-          <p class="lead">{t.lead}</p>
-          <div class="button-row">
-            <a class="button primary" href={localizedPath("/#mac-apps", locale)}>{t.browseProducts}</a>
-            <a class="button" href={localizedPath("/discover/", locale)}>{t.findByProblem}</a>
-            <a class="button" href={localizedPath("/about/", locale)}>{t.aboutRoman}</a>
+  <main class="bands bands-home">
+    <div class="wrap">
+      <section class="p-hero">
+        <h1>{c.title}</h1>
+        <nav class="index" aria-label={c.productsLabel}>
+          <a href="#diduny"><img src="/images/logos/diduny.png" alt="" />{diduny.name}</a>
+          <a href="#appcat"><img src="/images/logos/appcat.png" alt="" />{appcat.name}</a>
+          <a href="#extension"><img src="/images/logos/sidebarny.png" alt="" />{sidebarny.name}</a>
+          <a href="#mcp"><i></i>{wayforpay.name}</a>
+          <a href="#mcp"><i></i>{ukraine.name}</a>
+          <a class="minor" href="#papuga"><img src="/images/logos/papuga.png" alt="" />{papuga.name}</a>
+        </nav>
+      </section>
+    </div>
+
+    <div id="mac-apps">
+      <section class="pband diduny" id="diduny"><div class="wrap">
+        <div>
+          <h2><img src="/images/logos/diduny.png" alt="" />{diduny.name}</h2>
+          <p>{c.diduny}</p>
+          <p class="meta">{download.tag} · {download.megabytes} {dl.megabytes} · {dl.requirement}. {dl.price}</p>
+          <div class="actions">
+            <a class="btn" href={download.url}>{c.didunyDownload}</a>
+            <a class="more" href={page("diduny")}>{c.didunyAll}</a>
+            <a class="more" href={`${page("diduny")}#plans`}>{c.didunyPlans}</a>
           </div>
         </div>
-        <div class="hero-board" aria-label={t.heroBoardTitle}>
-          {heroProducts.map((product, index) => (
-            product && (
-              <a class={`hero-shot shot-${index + 1} tone-${product.accent}`} href={localizedPath(`/${product.slug}/`, locale)}>
-                <img src={product.image.src} alt={product.image.alt} loading="eager" decoding="async" />
-                <span>{product.name}</span>
-              </a>
-            )
-          ))}
-          {latestUpdate && (
-            <a class="hero-note tone-site" href={localizedPath(`/updates/${latestUpdate.slug}/`, locale)}>
-              <span class="kicker">{t.heroBoardTitle}</span>
-              <strong>{t.heroBoardBody}</strong>
-              <span>{latestUpdate.copy[locale].title}</span>
-            </a>
-          )}
-        </div>
-      </div>
-    </section>
+        <DidunyDemo locale={locale} mode="tabs" />
+      </div></section>
 
-    <section class="band secondary" id="mac-apps">
-      <div class="container">
-        <div class="section-header">
-          <span class="kicker">{t.macKicker}</span>
-          <h2>{t.macTitle}</h2>
-          <p class="body-copy">{t.macBody}</p>
+      <section class="pband appcat alt" id="appcat"><div class="wrap">
+        <div>
+          <h2><img src="/images/logos/appcat.png" alt="" />{appcat.name}</h2>
+          <p>{c.appcat}</p>
+          <p class="meta">{c.appcatMeta}</p>
+          <div class="actions">
+            <a class="btn" href={appcat.primaryUrl}>{c.appcatDownload}</a>
+            <a class="more" href={page("appcat")}>{c.appcatAll}</a>
+          </div>
         </div>
-        <div class="homepage-workflows">
-          {macProducts.map((product) => {
-            const workflow = product.workflows?.[0];
-            return workflow && (
-              <article class={`homepage-workflow tone-${product.accent}`}>
-                <a class="homepage-workflow-media" href={localizedPath(`/${product.slug}/`, locale)}>
-                  <img src={workflow.media.src} alt={workflow.media.alt} loading="lazy" decoding="async" />
-                </a>
-                <div class="homepage-workflow-copy">
-                  <span class="product-icon">{product.letter}</span>
-                  <h3>{workflow.title}</h3>
-                  <p class="body-copy">{workflow.problem}</p>
-                  <p class="workflow-outcome"><strong>{t.workflowOutcome}</strong> {workflow.outcome}</p>
-                  <div class="workflow-footer">
-                    {product.proof?.[0] && <span class="caption">{product.proof[0]}</span>}
-                    <a class="button compact" href={localizedPath(`/${product.slug}/`, locale)}>{product.primaryCta}</a>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
+        <AppCatDemo locale={locale} />
+      </div></section>
+    </div>
 
-    <section class="band" id="extension">
-      <div class="container">
-        <div class="section-header">
-          <span class="kicker">{t.extensionKicker}</span>
-          <h2>{t.extensionTitle}</h2>
-        </div>
-        <div class="grid two">
-          {extensionProduct && <ProductCard product={extensionProduct} locale={locale} />}
-          <article class="card tone-sidebarny">
-            <span class="product-icon">8</span>
-            <h3>{t.extensionCardTitle}</h3>
-            <p class="body-copy">{t.extensionCardBody}</p>
-            <div class="pill-row">
-              <span class="pill">ChatGPT</span>
-              <span class="pill">Claude</span>
-              <span class="pill">Gemini</span>
-              <span class="pill">Rovo</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+    <div class="wrap">
+      <section class="tools">
+        <div id="extension" style="border-color:var(--sidebarny)"><h3><img src="/images/logos/sidebarny.png" alt="" />{sidebarny.name}</h3><p>{c.tools.sidebarny}</p><a href={page("sidebarny")}>{c.tools.more}</a></div>
+        <div id="mcp" style="border-color:var(--text)"><h3>{wayforpay.name}</h3><p>{c.tools.wayforpay}</p><a href={page("wayforpay-mcp")}>{c.tools.more}</a></div>
+        <div style="border-color:var(--text)"><h3>{ukraine.name}</h3><p>{c.tools.ukraine}</p><a href={page("ukraine-com-ua-mcp")}>{c.tools.more}</a></div>
+      </section>
+      <p class="papuga-note" id="papuga"><img src="/images/logos/papuga.png" alt="" /><span>{c.papuga} <a href={page("papuga")}>{papuga.name}</a></span></p>
 
-    <section class="band secondary" id="mcp">
-      <div class="container">
-        <div class="section-header">
-          <span class="kicker">{t.mcpKicker}</span>
-          <h2>{t.mcpTitle}</h2>
-          <p class="body-copy">{t.mcpBody}</p>
-        </div>
-        <div class="grid two">
-          {mcpProducts.map((product) => <ProductCard product={product} locale={locale} />)}
-        </div>
-      </div>
-    </section>
-
-    {latestUpdate && (
-      <section class="band" id="updates">
-        <div class="container">
-          <div class="section-header split-header">
-            <div>
-              <span class="kicker">{t.latestKicker}</span>
-              <h2>{t.latestTitle}</h2>
-            </div>
-            <a class="button compact" href={localizedPath("/updates/", locale)}>{t.allUpdates}</a>
+      {latestUpdate && (
+        <section class="latest" id="updates">
+          <div class="latest-head">
+            <h2>{t.latestTitle}</h2>
+            <a href={localizedPath("/updates/", locale)}>{t.allUpdates}</a>
           </div>
           <UpdateCard update={latestUpdate} locale={locale} />
-        </div>
-      </section>
-    )}
+        </section>
+      )}
 
-    <section class="band">
-      <div class="container">
-        <div class="about-strip">
-          <div class="about-strip-text">
-            <span class="avatar-dot" aria-hidden="true"></span>
-            <div>
-              <span class="kicker">{t.aboutKicker}</span>
-              <h2>{t.aboutTitle}</h2>
-              <p class="body-copy">{t.aboutBody}</p>
-            </div>
-          </div>
-          <a class="button" href={localizedPath("/about/", locale)}>{t.moreContext}</a>
-        </div>
-      </div>
-    </section>
+      <section class="about" id="about">
+        <h2>{c.aboutTitle}</h2>
+        <p>{c.about} <a href={localizedPath("/about/", locale)}>{c.aboutMore}</a></p>
+      </section>
+    </div>
   </main>
   <Footer locale={locale} />
 </Layout>

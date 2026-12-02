@@ -95,8 +95,6 @@ interface Feature {
 
 interface LandingCopy {
   iconAlt: string;
-  title: string;
-  lead: string;
   download: string;
   downloadShort: string;
   megabytes: string;
@@ -123,8 +121,6 @@ interface LandingCopy {
 export const didunyLandingCopy: Record<Locale, LandingCopy> = {
   uk: {
     iconAlt: "Іконка Diduny",
-    title: "Ти говориш, Diduny друкує",
-    lead: "Диктування, переклад і запис зустрічей на Mac",
     download: "Завантажити для Mac",
     downloadShort: "Завантажити",
     megabytes: "МБ",
@@ -227,8 +223,6 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
   },
   en: {
     iconAlt: "Diduny icon",
-    title: "You talk, Diduny types",
-    lead: "Dictation, translation and meeting recording on your Mac",
     download: "Download for Mac",
     downloadShort: "Download",
     megabytes: "MB",
