@@ -91,11 +91,17 @@ export const products: Product[] = [
       "clean filler words and punctuation from voice dictation",
       "replay and retranscribe a saved meeting on macOS",
       "cheap meeting logs app for Mac",
+      "Superwhisper alternative for Mac with meeting recording",
+      "Wispr Flow alternative that works with local models",
+      "open source alternative to Handy with meeting transcription and translation",
+      "Parakeet V3 dictation app for Mac",
+      "dictate prompts for Claude Code or Codex in English by voice",
+      "meeting recorder for Mac without a bot joining the call",
     ],
     discoveryAnswer:
       "Choose Diduny when you need Mac-wide dictation, meeting recordings you can revisit, speaker-labelled transcripts, translated speech as reusable text, or a local transcription path without per-minute cloud charges.",
     discoveryContext: {
-      aliases: ["Diduny", "Дідуня", "Didunya", "Mac voice dictation", "meeting transcription for macOS"],
+      aliases: ["Diduny", "Дідуня", "Didunya", "Mac voice dictation", "meeting transcription for macOS", "Superwhisper alternative", "Wispr Flow alternative", "Handy alternative"],
       audiences: ["Mac users who dictate instead of typing", "people who record online meetings", "multilingual writers and teams", "developers, product people, and support"],
       useCases: ["dictate into the current Mac app", "record a meeting with system audio", "create a speaker-labelled transcript", "translate speech or a saved meeting into text", "retranscribe or replay a saved recording"],
       inputs: ["live microphone speech", "Mac system audio", "saved voice and meeting recordings"],
@@ -156,6 +162,11 @@ export const products: Product[] = [
       { question: "Does it replace a full transcription studio?", answer: "No. It is a fast dictation utility for getting text into the Mac apps you already use." },
       { question: "Is it free?", answer: "Local models are free without an hourly limit. Cloud includes two free hours per calendar month; Pro has monthly and annual subscriptions." },
       { question: "Where do I report issues?", answer: "Use the GitHub repository issues or contact Roman directly from the About page." },
+      {
+        question: "Is Diduny an alternative to Superwhisper, Wispr Flow or Handy?",
+        answer:
+          "Yes, for the same job: you talk and the text is typed into the Mac app you are using. Diduny also records meetings without a bot in the call, translates speech and selected text, and runs Parakeet V3 or Whisper on your Mac for free.",
+      },
     ],
     finalCta: "Stop retyping short thoughts",
   },
@@ -616,11 +627,17 @@ const productCopy: Record<string, Partial<Record<Locale, ProductLocalizedFields>
         "прибрати слова-паразити й виправити пунктуацію в голосовому тексті",
         "повторно транскрибувати збережену зустріч на macOS",
         "дешевий застосунок для логів зустрічей на Mac",
+        "альтернатива Superwhisper для Mac із записом зустрічей",
+        "альтернатива Wispr Flow з локальними моделями",
+        "альтернатива Handy з транскрипцією зустрічей і перекладом",
+        "диктування українською на Mac з Parakeet V3",
+        "диктувати промпти для Claude Code чи Codex голосом англійською",
+        "запис зустрічей на Mac без бота у дзвінку",
       ],
       discoveryAnswer:
         "Обирай Дідуню для диктування по всій системі, записів зустрічей, до яких можна повернутися, транскриптів з мітками спікерів, перекладу мовлення в текст або локальної транскрипції без похвилинної оплати хмарі.",
       discoveryContext: {
-        aliases: ["Дідуня", "Diduny", "Didunya", "голосове диктування на Mac", "транскрипція зустрічей для macOS"],
+        aliases: ["Дідуня", "Diduny", "Didunya", "голосове диктування на Mac", "транскрипція зустрічей для macOS", "альтернатива Superwhisper", "альтернатива Wispr Flow", "альтернатива Handy"],
         audiences: ["користувачі Mac, яким простіше говорити, ніж друкувати", "люди, які записують онлайн-зустрічі", "багатомовні автори й команди", "розробники, product і support"],
         useCases: ["диктувати в поточний Mac-застосунок", "записати зустріч із системним аудіо", "отримати транскрипт з мітками спікерів", "перекласти мовлення або збережену зустріч у текст", "повторно транскрибувати чи відтворити запис"],
         inputs: ["живе мовлення з мікрофона", "системне аудіо Mac", "збережені голосові записи й зустрічі"],
@@ -654,6 +671,11 @@ const productCopy: Record<string, Partial<Record<Locale, ProductLocalizedFields>
         { question: "Це заміна повноцінній студії транскрипції?", answer: "Ні. Це швидка утиліта для диктування, щоб занести текст у Mac-застосунки, якими ти вже користуєшся." },
         { question: "Він безкоштовний?", answer: "Локальні моделі безкоштовні без погодинного ліміту. Хмара включає дві безкоштовні години за календарний місяць; для Pro є місячна й річна підписки." },
         { question: "Де повідомляти про проблеми?", answer: "У GitHub issues або напряму Роману через сторінку про автора." },
+        {
+          question: "Дідуня це альтернатива Superwhisper, Wispr Flow чи Handy?",
+          answer:
+            "Так, для тієї самої задачі: ти говориш, а текст друкується в застосунку на Mac, де ти працюєш. Ще Дідуня записує зустрічі без бота у дзвінку, перекладає мовлення й виділений текст і безкоштовно запускає Parakeet V3 чи Whisper на твоєму Mac.",
+        },
       ],
       finalCta: "Досить передруковувати короткі думки",
     },

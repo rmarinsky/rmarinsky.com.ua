@@ -24,6 +24,8 @@ jobs:
       - name: Check built Diduny subscription and refund pages
         run: node scripts/check-diduny-commerce.mjs
       - run: npx playwright install --with-deps chromium
+      - name: Check light and dark themes in browser
+        run: node scripts/check-theme.mjs
       - name: Check prototype in browser
         run: |
           PROTOTYPE_PORT=8769 node mockups/anti-slop-prototype/server.mjs &
