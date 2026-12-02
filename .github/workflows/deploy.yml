@@ -20,6 +20,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Build the latest main, not the commit that triggered the run:
+          # GitHub can start runs out of merge order, and the last deploy wins.
+          ref: main
 
       - name: Setup Node
         uses: actions/setup-node@v4
