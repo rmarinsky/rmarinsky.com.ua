@@ -2,7 +2,8 @@
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Layout from "../components/Layout.astro";
-import { ui, type Locale } from "../content/i18n";
+import { localizedPath, ui, type Locale } from "../content/i18n";
+import { localizedProducts } from "../content/products";
 import { site } from "../content/site";
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = ui[locale].about;
+const openSource = localizedProducts(locale).filter((product) => ["appcat", "diduny", "ukraine-com-ua-mcp"].includes(product.slug));
 ---
 
 <Layout locale={locale} title={t.title} description={t.description}>
@@ -19,24 +21,15 @@ const t = ui[locale].about;
     <section class="about-hero">
       <div class="container">
         <div class="about-hero-inner">
-          <div class="about-photo-placeholder" role="img" aria-label={t.heading}></div>
-          <span class="eyebrow">{t.eyebrow}</span>
-          <h1>{t.heading}</h1>
-          <p class="lead">{t.lead}</p>
+          <h1>{t.name}</h1>
+          <p class="lead">{t.heading}</p>
+          <p class="body-copy">{t.lead}</p>
           <div class="about-links">
-            <a href={site.github}>GitHub</a>
-            <a href={site.linkedin}>LinkedIn</a>
-            <a href={site.npm}>npm</a>
-            <a href={site.email}>Email</a>
+            <a class="text-link" href={site.github}>GitHub</a>
+            <a class="text-link" href={site.linkedin}>LinkedIn</a>
+            <a class="text-link" href={site.npm}>npm</a>
+            <a class="text-link" href={site.email}>Email</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="container">
-        <div class="proof-strip">
-          {t.proof.map((item) => <strong>{item}</strong>)}
         </div>
       </div>
     </section>
@@ -47,7 +40,7 @@ const t = ui[locale].about;
         <ol class="career-timeline">
           {t.timeline.map((item) => <li>{item}</li>)}
         </ol>
-        <blockquote class="ai-quote">{t.quote}</blockquote>
+        <p class="ai-quote">{t.quote}</p>
       </div>
     </section>
 
@@ -56,9 +49,7 @@ const t = ui[locale].about;
         <div class="section-header"><h2>{t.communityTitle}</h2></div>
         <div class="community-list">
           {t.community.map((item) => (
-            <a href={item.url} class="community-item">
-              <strong>{item.name}</strong><span>{item.role}</span><span aria-hidden="true">→</span>
-            </a>
+            <p class="community-item"><a class="text-link" href={item.url}>{item.name}</a> <span>{item.role}</span></p>
           ))}
         </div>
       </div>
@@ -66,26 +57,14 @@ const t = ui[locale].about;
 
     <section class="band">
       <div class="container">
-        <div class="section-header">
-          <span class="kicker">{t.ossKicker}</span>
-          <h2>{t.ossTitle}</h2>
-        </div>
+        <div class="section-header"><h2>{t.ossTitle}</h2></div>
         <div class="grid three">
-          <article class="card tone-appcat">
-            <span class="product-icon">A</span>
-            <h3>AppCat</h3>
-            <p class="body-copy">{t.ossAppCat}</p>
-          </article>
-          <article class="card tone-diduny">
-            <span class="product-icon">D</span>
-            <h3>Дідуня</h3>
-            <p class="body-copy">{t.ossDiduny}</p>
-          </article>
-          <article class="card tone-ukraine">
-            <span class="product-icon">U</span>
-            <h3>ukraine.com.ua MCP</h3>
-            <p class="body-copy">{t.ossUkraineMcp}</p>
-          </article>
+          {openSource.map((product) => (
+            <article class="card">
+              <h3>{product.logo && <img class="product-icon" src={product.logo} alt="" />}<a class="text-link" href={localizedPath(`/${product.slug}/`, locale)}>{product.name}</a></h3>
+              <p class="body-copy">{product.homepageSummary}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

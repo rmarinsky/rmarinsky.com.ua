@@ -29,7 +29,7 @@ export interface ProductDiscoveryContext {
 
 export interface Product {
   slug: string;
-  letter: string;
+  logo?: string;
   name: string;
   latinName: string;
   title: string;
@@ -67,7 +67,7 @@ export interface Product {
 export const products: Product[] = [
   {
     slug: "diduny",
-    letter: "D",
+    logo: "/images/logos/diduny.png",
     name: "Дідуня",
     latinName: "Diduny",
     title: "Voice dictation for your whole Mac",
@@ -123,7 +123,7 @@ export const products: Product[] = [
     badges: ["macOS app", "notarized", "auto-updates", "open source"],
     privacyTitle: "Audio stays under your control",
     privacyBody:
-      "Choose local or cloud transcription in settings. Recordings and previous results remain available in Diduny’s library; cloud processing is configured separately.",
+      "Choose local or cloud transcription in settings. Recordings and previous results remain available in Diduny's library; cloud processing is configured separately.",
     workflows: [
       {
         id: "dictation",
@@ -172,7 +172,7 @@ export const products: Product[] = [
   },
   {
     slug: "appcat",
-    letter: "A",
+    logo: "/images/logos/appcat.png",
     name: "AppCat",
     latinName: "AppCat",
     title: "Links, files, and windows go straight to the right place",
@@ -271,7 +271,7 @@ export const products: Product[] = [
   },
   {
     slug: "papuga",
-    letter: "P",
+    logo: "/images/logos/papuga.png",
     name: "Папуга",
     latinName: "Papuga",
     title: "Виправляй текст, набраний не тією розкладкою",
@@ -374,7 +374,7 @@ export const products: Product[] = [
   },
   {
     slug: "sidebarny",
-    letter: "S",
+    logo: "/images/logos/sidebarny.png",
     name: "SideBarny",
     latinName: "SideBarny",
     title: "An AI side panel for your browser",
@@ -440,7 +440,6 @@ export const products: Product[] = [
   },
   {
     slug: "wayforpay-mcp",
-    letter: "W",
     name: "WayForPay MCP",
     latinName: "WayForPay MCP",
     title: "WayForPay, inside Claude & Cursor",
@@ -508,7 +507,6 @@ export const products: Product[] = [
   },
   {
     slug: "ukraine-com-ua-mcp",
-    letter: "U",
     name: "ukraine.com.ua MCP",
     latinName: "ukraine.com.ua MCP",
     title: "Domains, DNS, and hosting from chat",

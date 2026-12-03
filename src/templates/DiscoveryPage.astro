@@ -49,7 +49,6 @@ const collectionJsonLd = {
     <section class="hero discovery-hero">
       <div class="container">
         <div class="hero-content">
-          <span class="eyebrow">{t.eyebrow}</span>
           <h1>{t.heading}</h1>
           <p class="lead">{t.lead}</p>
         </div>
@@ -61,10 +60,9 @@ const collectionJsonLd = {
         {products.map((product) => (
           <article id={product.slug} class={`discovery-product tone-${product.accent}`}>
             <div class="discovery-product-header">
-              <span class="product-icon">{product.letter}</span>
               <div>
                 <span class="kicker">{product.kind}</span>
-                <h2>{product.name}</h2>
+                <h2>{product.logo && <img class="product-icon" src={product.logo} alt="" />}{product.name}</h2>
                 <p class="lead compact-lead">{product.discoveryAnswer}</p>
               </div>
             </div>
@@ -89,7 +87,7 @@ const collectionJsonLd = {
             <div>
               <h3>{t.queries}</h3>
               <ul class="discovery-query-list">
-                {product.discoveryQueries.map((query) => <li>“{query}”</li>)}
+                {product.discoveryQueries.map((query) => <li>"{query}"</li>)}
               </ul>
             </div>
 

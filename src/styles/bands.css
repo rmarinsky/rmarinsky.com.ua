@@ -5,15 +5,6 @@
 .bands [hidden] { display: none !important; }
 .bands .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 .bands .replay { margin-top: 12px; background: none; border: 0; color: inherit; font: 600 14px "Fixel Text", sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; }
-html:has(.bands-home) { background: var(--bands-bg); }
-body:has(.bands-home) { background: var(--bands-bg); }
-body:has(.bands-home)::after { display: none; }
-:root { --bands-bg: #fff8ee; }
-@media (prefers-color-scheme: dark) { :root { --bands-bg: #17130f; } }
-@font-face { font-family: "Fixel Display"; src: url(/fonts/FixelDisplay-Black.woff2) format("woff2"); font-weight: 900;  }
-@font-face { font-family: "Fixel Display"; src: url(/fonts/FixelDisplay-Bold.woff2) format("woff2"); font-weight: 700;  }
-@font-face { font-family: "Fixel Text"; src: url(/fonts/FixelText-Regular.woff2) format("woff2"); font-weight: 400;  }
-@font-face { font-family: "Fixel Text"; src: url(/fonts/FixelText-SemiBold.woff2) format("woff2"); font-weight: 600;  }
 .bands { --diduny: #c42a4d; --appcat: #b9560a; --papuga: #178c4a; --sidebarny: #2f4256; --bg: #fff8ee; --surface: #f3e7d8; --text: #17130f; --text-2: #665c53; --line: #e2d4c3; --win: #fffdf8; --win-bar: #f1e6d8; --win-text: #17130f; --win-2: #6f655c; --win-line: #e6dacb; --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); --head: "Fixel Display", sans-serif; --head-w: 900; color-scheme: light dark; }
 @media (prefers-color-scheme: dark) {
   .bands { --bg: #17130f; --surface: #221c17; --text: #f3e7d8; --text-2: #b9ab9c; --line: #3a3129; --win: #1f1a15; --win-bar: #2a231d; --win-text: #f3e7d8; --win-2: #b9ab9c; --win-line: #3a3129; }

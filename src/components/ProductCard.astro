@@ -16,8 +16,7 @@ const displayName = product.name === product.latinName ? product.name : `${produ
   <span class={`product-card-media visual-${product.image.variant}`}>
     <img src={product.image.src} alt={product.image.alt} loading="eager" decoding="async" />
   </span>
-  <span class="product-icon">{product.letter}</span>
-  <h3>{displayName}</h3>
+  <h3>{product.logo && <img class="product-icon" src={product.logo} alt="" />}{displayName}</h3>
   <p class="body-copy">{product.homepageSummary}</p>
   <span class="tone-text" aria-label={product.primaryCta}>{product.primaryCta} -></span>
 </a>
