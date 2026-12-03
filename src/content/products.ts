@@ -75,7 +75,7 @@ export const products: Product[] = [
     accent: "diduny",
     summary:
       "Speak naturally and let Diduny type into the app you are already using. Records, transcribes, and pastes without forcing you into a separate editor.",
-    homepageSummary: "Voice dictation for your whole Mac - speak, it types.",
+    homepageSummary: "Voice dictation for your whole Mac. Speak, and it types.",
     seoTitle: "Diduny: Mac Dictation, Meeting Transcription & Voice Translation",
     seoDescription:
       "Dictate into the current Mac app, record meetings with speaker labels, transcribe locally or in the cloud, and translate speech to text with Diduny.",
@@ -609,7 +609,7 @@ const productCopy: Record<string, Partial<Record<Locale, ProductLocalizedFields>
       title: "Диктуй текст у будь-який застосунок на Mac",
       summary:
         "Говориш природно, а Дідуня записує, розпізнає і вставляє текст у той застосунок, де ти вже працюєш. Без окремого редактора і ручного перенесення.",
-      homepageSummary: "Говориш - Mac друкує там, де треба.",
+      homepageSummary: "Говориш, а Mac друкує там, де треба.",
       seoTitle: "Дідуня: диктування, транскрипція зустрічей і переклад на Mac",
       seoDescription:
         "Диктуй у поточний застосунок на Mac, записуй зустрічі з мітками спікерів, транскрибуй локально чи в хмарі та перекладай голос у текст.",

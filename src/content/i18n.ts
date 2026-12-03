@@ -153,31 +153,31 @@ export const ui = {
     },
     about: {
       title: "Про Романа",
-      description: "Роман Маринський зі Львова робить інструменти для QA, macOS, браузера та AI.",
+      description: "Роман Маринський зі Львова: 12 років в автоматизації тестування, застосунки для Mac, конференція Party Hard і QA Club Lviv.",
       name: "Роман Маринський",
-      heading: "12 років автоматизую тестування. Ще роблю утиліти для macOS і збираю технічні спільноти.",
-      lead:
-        "QA/Test Automation Expert та IT-підприємець зі Львова. Провів понад 1400 технічних інтерв'ю. Роблю AppCat, Папугу й Дідуню, організовую Party Hard і QA Club Lviv.",
-      timeline: ["Автоматизація тестування і тестова інженерія", "Технічні інтерв'ю та QA-спільнота", "AppCat, Папуга й Дідуня"],
-      community: [
-        { name: "QA Club Lviv", role: "організатор спільноти", url: "https://t.me/qa_club_lviv" },
+      lead: "12 років автоматизую тестування. Роблю застосунки для Mac і збираю ІТ-спільноти. Я зі Львова.",
+      appsTitle: "Що я роблю",
+      appsBody:
+        "Роблю продукти як тестувальник. Спершу питаю, де межі, що видно ззовні і як воно зламається. AI має забирати вузьку рутину, а відповідальність за дію лишається в людини.",
+      experienceTitle: "Досвід",
+      experience: [
+        "12+ років в автоматизації тестування",
+        "Понад 1400 співбесід з AQA-інженерами, від Middle до Head",
+        "Член програмних комітетів Selenium Camp та QA Fest",
+        "Суддя DEV Challenge у номінації QA",
+        "Аудит QA та AQA процесів, пресейли, корпоративне навчання",
       ],
-      quote: "AI має забирати вузьку рутину. Відповідальність за дію лишається в людини.",
-      workKicker: "Робота",
-      workTitle: "Роблю продукти як тестувальник",
-      workBody:
-        "Спершу питаю, де межі, що видно ззовні і як воно зламається. Хайпу на слово не вірю. Так роблю і застосунки для macOS, і розширення для браузера, і MCP-сервери.",
-      aiKicker: "AI позиція",
-      aiTitle: "Асистент, не автопілот",
-      aiBody:
-        "AI інтеграції мають робити вузьку роботу швидшою і безпечнішою. Reads можуть бути широкими, writes потребують явних gates, а продукт має бути корисним навіть коли модель помиляється.",
-      communityKicker: "Комʼюніті й освіта",
-      communityTitle: "Спільнота",
-      manufaktura: "Практичні курси з автоматизації без bullshit, включно з AI-треком.",
-      partyHard: "Благодійна tech-конференція про реальні розмови, а не тільки сценічний глянець.",
-      qaClub: "Регулярні мітапи для QA людей, яким потрібна технічна глибина.",
-      kuluary: "Медіа й коментарі про речі, які зазвичай не кажуть вголос.",
-      ossTitle: "Відкритий код",
+      communityTitle: "Спільноти й навчання",
+      community: [
+        { name: "Party Hard", role: "ІТ-конференція, яку я заснував і організовую" },
+        { name: "QA Club Lviv", role: "QA-спільнота зі Львова, заснував у 2018 році", url: "https://t.me/qa_club_lviv" },
+        { name: "ЛАМПА", role: "ще одна спільнота, яку веду" },
+        { name: "Мануфактура", role: "курси з автоматизації тестування і ШІ-тренінг", url: "https://mnfaktr.com" },
+        { name: "Кулуари на YouTube", role: "стріми про QA та ІТ", url: "https://www.youtube.com/@rmarinsky" },
+      ],
+      talksTitle: "Де виступав",
+      talks:
+        "IT Arena, UA Tech Network, DOU, QA Fest, Android User Group, Party Hard, BAQ, Selenium Camp, QA Day, Kotlin Lang User Group, QA Ukraine та інші.",
     },
     legal: {
       title: "Правова інформація",
@@ -350,31 +350,31 @@ export const ui = {
     },
     about: {
       title: "About",
-      description: "Roman Marinsky builds QA, macOS, browser, and practical AI tools from Lviv, Ukraine.",
+      description: "Roman Marinsky from Lviv, Ukraine: 12 years in test automation, Mac apps, the Party Hard conference and QA Club Lviv.",
       name: "Roman Marinsky",
-      heading: "12 years in test automation. I also build macOS utilities and run technical communities.",
-      lead:
-        "QA/Test Automation Expert and IT entrepreneur from Lviv. I have run more than 1400 technical interviews. I build AppCat, Papuga, and Diduny, and organise Party Hard and QA Club Lviv.",
-      timeline: ["QA automation and quality engineering", "Technical interviews and the QA community", "AppCat, Papuga, and Diduny"],
-      community: [
-        { name: "QA Club Lviv", role: "community organiser", url: "https://t.me/qa_club_lviv" },
+      lead: "12 years in test automation. I build Mac apps and run IT communities. I am from Lviv, Ukraine.",
+      appsTitle: "What I build",
+      appsBody:
+        "I build products the way a tester does. First I ask where the limits are, what you can see from the outside, and how it will break. AI should take the narrow routine. The person stays responsible for the action.",
+      experienceTitle: "Experience",
+      experience: [
+        "12+ years in test automation",
+        "More than 1400 interviews with AQA engineers, from Middle to Head",
+        "Program committee member at Selenium Camp and QA Fest",
+        "Judge at DEV Challenge, QA nomination",
+        "QA and AQA process audits, presales, corporate training",
       ],
-      quote: "AI should remove narrow routine. Responsibility for the action stays with the person.",
-      workKicker: "Work",
-      workTitle: "I build products the way a tester does",
-      workBody:
-        "First I ask where the limits are, what you can see from the outside, and how it will break. I do not take hype on trust. I build macOS apps, browser extensions, and MCP servers the same way.",
-      aiKicker: "AI stance",
-      aiTitle: "Assistant, not autopilot",
-      aiBody:
-        "AI integrations should make a narrow job faster and safer. Reads can be broad, writes need explicit gates, and every product should be useful even when the model is wrong.",
-      communityKicker: "Community and education",
-      communityTitle: "Community",
-      manufaktura: "Practical automation courses without bullshit, including AI-track work.",
-      partyHard: "A charity tech conference built around real conversations, not stage polish.",
-      qaClub: "Regular meetups for QA people who want useful technical depth.",
-      kuluary: "Media and commentary about the parts people usually do not say out loud.",
-      ossTitle: "Open source",
+      communityTitle: "Communities and teaching",
+      community: [
+        { name: "Party Hard", role: "an IT conference I founded and organise" },
+        { name: "QA Club Lviv", role: "a QA community from Lviv, founded in 2018", url: "https://t.me/qa_club_lviv" },
+        { name: "LAMPA", role: "another community I run" },
+        { name: "Manufaktura", role: "test automation courses and AI training", url: "https://mnfaktr.com" },
+        { name: "Kuluary on YouTube", role: "streams about QA and IT", url: "https://www.youtube.com/@rmarinsky" },
+      ],
+      talksTitle: "Where I have spoken",
+      talks:
+        "IT Arena, UA Tech Network, DOU, QA Fest, Android User Group, Party Hard, BAQ, Selenium Camp, QA Day, Kotlin Lang User Group, QA Ukraine, and others.",
     },
     legal: {
       title: "Legal",

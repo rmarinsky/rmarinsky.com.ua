@@ -1,7 +1,9 @@
 ---
+import "../styles/bands.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Layout from "../components/Layout.astro";
+import { homeCopy } from "../content/bands";
 import { localizedPath, ui, type Locale } from "../content/i18n";
 import { localizedProducts } from "../content/products";
 import { site } from "../content/site";
@@ -12,62 +14,65 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = ui[locale].about;
-const openSource = localizedProducts(locale).filter((product) => ["appcat", "diduny", "ukraine-com-ua-mcp"].includes(product.slug));
+const more = homeCopy[locale].tools.more;
+const products = localizedProducts(locale);
+const links = [
+  ["Telegram", site.telegram],
+  ["LinkedIn", site.linkedin],
+  ["GitHub", site.github],
+  ["YouTube", site.youtube],
+  ["npm", site.npm],
+  ["Email", site.email],
+];
 ---
 
 <Layout locale={locale} title={t.title} description={t.description}>
   <Header locale={locale} />
-  <main>
-    <section class="about-hero">
-      <div class="container">
-        <div class="about-hero-inner">
+  <main class="bands">
+    <div class="wrap">
+      <section class="ab-hero">
+        <div>
           <h1>{t.name}</h1>
-          <p class="lead">{t.heading}</p>
-          <p class="body-copy">{t.lead}</p>
-          <div class="about-links">
-            <a class="text-link" href={site.github}>GitHub</a>
-            <a class="text-link" href={site.linkedin}>LinkedIn</a>
-            <a class="text-link" href={site.npm}>npm</a>
-            <a class="text-link" href={site.email}>Email</a>
-          </div>
+          <p class="ab-lead">{t.lead}</p>
+          <p class="ab-links">{links.map(([label, href]) => <a href={href}>{label}</a>)}</p>
         </div>
-      </div>
-    </section>
+        <img src="/images/roman-marinsky.jpg" alt={t.name} width="820" height="1093" />
+      </section>
 
-    <section class="band secondary">
-      <div class="container">
-        <div class="section-header"><h2>{t.workTitle}</h2><p class="body-copy">{t.workBody}</p></div>
-        <ol class="career-timeline">
-          {t.timeline.map((item) => <li>{item}</li>)}
-        </ol>
-        <p class="ai-quote">{t.quote}</p>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="container">
-        <div class="section-header"><h2>{t.communityTitle}</h2></div>
-        <div class="community-list">
-          {t.community.map((item) => (
-            <p class="community-item"><a class="text-link" href={item.url}>{item.name}</a> <span>{item.role}</span></p>
+      <section class="ab-block">
+        <h2>{t.appsTitle}</h2>
+        <p>{t.appsBody}</p>
+        <div class="tools">
+          {products.map((product) => (
+            <div style={`border-color:var(--${product.accent})`}>
+              <h3>{product.logo && <img src={product.logo} alt="" />}{product.name}</h3>
+              <p>{product.homepageSummary}</p>
+              <a href={localizedPath(`/${product.slug}/`, locale)}>{more}</a>
+            </div>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="band">
-      <div class="container">
-        <div class="section-header"><h2>{t.ossTitle}</h2></div>
-        <div class="grid three">
-          {openSource.map((product) => (
-            <article class="card">
-              <h3>{product.logo && <img class="product-icon" src={product.logo} alt="" />}<a class="text-link" href={localizedPath(`/${product.slug}/`, locale)}>{product.name}</a></h3>
-              <p class="body-copy">{product.homepageSummary}</p>
-            </article>
-          ))}
+      <section class="ab-block ab-two">
+        <div>
+          <h2>{t.experienceTitle}</h2>
+          <ul class="ab-list">{t.experience.map((item) => <li>{item}</li>)}</ul>
         </div>
-      </div>
-    </section>
+        <div>
+          <h2>{t.communityTitle}</h2>
+          <ul class="ab-list">
+            {t.community.map((item) => (
+              <li>{"url" in item ? <a href={item.url}>{item.name}</a> : <strong>{item.name}</strong>} <span>{item.role}</span></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="ab-block">
+        <h2>{t.talksTitle}</h2>
+        <p>{t.talks}</p>
+      </section>
+    </div>
   </main>
   <Footer locale={locale} />
 </Layout>

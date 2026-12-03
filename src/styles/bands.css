@@ -345,3 +345,23 @@ main .diduny-landing .bands .step p { margin: 0 0 14px; }
 }
 main .diduny-landing .bands .d-hero .name { font: var(--head-w) 30px var(--head); }
 main .diduny-landing .bands .step .how { margin: 0; }
+/* About page */
+.bands .ab-hero { display: grid; grid-template-columns: 1fr 320px; gap: 64px; align-items: center; padding: 64px 0 80px; }
+.bands .ab-hero img { width: 100%; height: auto; border-radius: 8px; }
+.bands .ab-lead { font-size: 22px; max-width: 38ch; margin: 24px 0 0; }
+.bands .ab-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 28px 0 0; font-weight: 600; }
+.bands .ab-links a, .bands .ab-list a { text-decoration: underline; text-underline-offset: 3px; }
+.bands .ab-block { padding-bottom: 80px; }
+.bands .ab-block h2 { font: var(--head-w) 28px/1.15 var(--head); margin: 0 0 16px; }
+.bands .ab-block > p { max-width: 62ch; margin: 0; color: var(--text-2); }
+.bands .ab-block .tools { padding: 32px 0 0; }
+.bands .ab-two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.bands .ab-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.bands .ab-list a, .bands .ab-list strong { font-weight: 600; }
+.bands .ab-list span { color: var(--text-2); }
+@media (max-width: 860px) {
+  .bands .ab-hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 0 56px; }
+  .bands .ab-hero img { max-width: 240px; order: -1; }
+  .bands .ab-two { grid-template-columns: 1fr; gap: 56px; }
+  .bands .ab-block { padding-bottom: 56px; }
+}

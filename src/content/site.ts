@@ -9,6 +9,8 @@ export const site = {
   github: "https://github.com/rmarinsky",
   npm: "https://www.npmjs.com/~rmarinsky",
   linkedin: "https://www.linkedin.com/in/rmarinsky/",
+  telegram: "https://t.me/newromka",
+  youtube: "https://www.youtube.com/@rmarinsky",
   x: "https://x.com/rmarinsky",
 };
 
