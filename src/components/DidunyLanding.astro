@@ -18,7 +18,7 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
 ---
 
 <div class="dl-bar">
-  <div class="dd-column dl-bar-inner">
+  <div class="dl-bar-inner">
     <span class="dl-brand"><img src="/images/products/diduny-icon.png" alt="" width="32" height="32" />Diduny</span>
     <span class="dl-actions">
       <a class="dd-link" href="#diduny-updates">{t.updatesShort}</a>
@@ -57,7 +57,8 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
     </div>
   </div>
 
-  <div class="dd-column">
+  <div class="dd-layout">
+  <div class="dd-main">
     <div class="dd-section dd-bench">
       <h2>{t.benchTitle}</h2>
       <p>{t.benchLead}</p>
@@ -99,22 +100,6 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
       </div>
     ))}
 
-    <div class="dd-section dd-updates" id="diduny-updates">
-      <h2>{t.updates}</h2>
-      <ul>
-        {releases.map((release) => (
-          <li>
-            <a href={release.url}>
-              <span class="ver">{release.tag}</span>
-              <span class="what">{release.headline[locale]}</span>
-              <span class="date dd-muted">{dateFormat.format(new Date(release.date))}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="dd-small dd-muted">{t.updatesNote}</p>
-    </div>
-
     <div class="dd-section dd-download">
       <a class="dd-button" href={download.url} data-diduny-download>
         {t.download}
@@ -126,6 +111,23 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
       </a>
     </div>
     <p class="dd-small dd-muted dd-price">{t.afterDownload}</p>
+  </div>
+
+  <aside class="dd-updates" id="diduny-updates" aria-labelledby="diduny-updates-title">
+    <h2 id="diduny-updates-title">{t.updates}</h2>
+    <ul>
+      {releases.slice(0, 6).map((release) => (
+        <li>
+          <a href={release.url}>
+            <span class="ver">{release.tag}</span>
+            <span class="date dd-muted">{dateFormat.format(new Date(release.date))}</span>
+            <span class="what">{release.headline[locale]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="dd-small dd-muted">{t.updatesNote}</p>
+  </aside>
   </div>
 </section>
 
@@ -191,7 +193,7 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
 </style>
 
 <style>
-  .dd-column { margin: 0 auto; max-width: 752px; padding: 0 16px; }
+  .dd-layout { display: grid; grid-template-columns: minmax(0, 752px) 272px; justify-content: space-between; gap: 48px; max-width: 1200px; margin: 0 auto; padding: 0 var(--page-pad); }
   .diduny-landing { padding-bottom: 64px; font-size: 16px; line-height: 1.5; letter-spacing: 0; }
   .diduny-landing h1, .diduny-landing h2, .diduny-landing h3, .diduny-landing p, .diduny-landing ul { margin: 0; letter-spacing: 0; }
   .diduny-landing h1 { max-width: none; font-size: 32px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
@@ -202,7 +204,7 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
   .dd-section { margin-top: 48px; }
 
   .dl-bar { position: sticky; top: calc(var(--nav-h) + 1px); z-index: 15; background: var(--bg-primary); border-bottom: 1px solid var(--border); font-size: 16px; letter-spacing: 0; }
-  .dl-bar-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+  .dl-bar-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1200px; margin: 0 auto; padding: 8px var(--page-pad); }
   .dl-brand { display: flex; align-items: center; gap: 8px; font-weight: 600; }
   .dl-actions { display: flex; align-items: center; gap: 24px; }
   .dd-link { text-decoration: none; }
@@ -237,12 +239,18 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
   .dd-grid p { margin-top: 4px; }
   kbd { font-family: inherit; font-size: 14px; font-weight: 400; color: var(--text-secondary); padding: 0 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-elevated); white-space: nowrap; }
 
-  .dd-updates { scroll-margin-top: 140px; }
-  .dd-updates ul { list-style: none; padding: 0; margin-top: 8px; }
-  .dd-updates li a { display: grid; grid-template-columns: 72px 1fr auto; gap: 4px 16px; padding: 8px 0; text-decoration: none; font-variant-numeric: tabular-nums; }
+  .dd-updates { position: sticky; top: calc(var(--nav-h) + 82px); align-self: start; margin-top: 48px; font-size: 14px; scroll-margin-top: 140px; }
+  .diduny-landing .dd-updates h2 { font-size: 16px; }
+  .dd-updates ul { list-style: none; padding: 0; margin-top: 4px; }
+  .dd-updates li a { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; padding: 8px 0; text-decoration: none; font-variant-numeric: tabular-nums; }
   .dd-updates .ver { font-weight: 600; }
-  .dd-updates .what { min-width: 0; }
+  .dd-updates .date { text-align: right; }
+  .dd-updates .what { grid-column: 1 / -1; min-width: 0; }
   .dd-updates p { margin-top: 8px; }
+  @media (max-width: 1100px) {
+    .dd-layout { grid-template-columns: minmax(0, 752px); justify-content: center; }
+    .dd-updates { position: static; }
+  }
 
   .diduny-landing :focus-visible, .dl-bar :focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
 
@@ -256,9 +264,6 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
     .dd-hero { gap: 16px; }
     .dd-hero img { width: 64px; height: 64px; }
     .dd-grid { grid-template-columns: 1fr; }
-    .dd-updates li a { grid-template-columns: auto 1fr; }
-    .dd-updates .what { grid-column: 1 / -1; grid-row: 2; }
-    .dd-updates .date { text-align: right; }
     .dd-bench table { font-size: 14px; }
     .dd-bench th, .dd-bench td { padding: 8px 6px; }
     .dd-bench td, .dd-bench thead th { white-space: normal; }
