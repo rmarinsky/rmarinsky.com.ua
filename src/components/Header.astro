@@ -1,5 +1,6 @@
 ---
 import { localizedPath, ui, type Locale } from "../content/i18n";
+import { localizedProducts } from "../content/products";
 import { site } from "../content/site";
 
 interface Props {
@@ -9,18 +10,12 @@ interface Props {
 const locale = Astro.props.locale ?? "uk";
 const t = ui[locale].nav;
 const currentPath = Astro.url.pathname;
-const links = (
-  [
-    ["/discover/", t.discover],
-    ["/#mac-apps", t.macApps],
-    ["/#extension", t.extension],
-    ["/#mcp", t.mcp],
-    ["/updates/", t.updates],
-    ["/about/", t.about],
-  ] as const
-).map(([path, label]) => {
+const links = [
+  ...localizedProducts(locale).map((product) => [`/${product.slug}/`, product.name] as const),
+  ["/about/", t.about] as const,
+].map(([path, label]) => {
   const href = localizedPath(path, locale);
-  return { href, label, current: !path.includes("#") && currentPath.startsWith(href) ? ("page" as const) : undefined };
+  return { href, label, current: currentPath.startsWith(href) ? ("page" as const) : undefined };
 });
 ---
 

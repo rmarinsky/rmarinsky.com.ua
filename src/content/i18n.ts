@@ -61,11 +61,6 @@ export function alternateLinks(path: string) {
 export const ui = {
   uk: {
     nav: {
-      discover: "Знайти за проблемою",
-      macApps: "Mac застосунки",
-      extension: "Розширення",
-      mcp: "MCP",
-      updates: "Апдейти",
       about: "Про Романа",
       open: "Відкрити навігацію",
     },
@@ -258,11 +253,6 @@ export const ui = {
   },
   en: {
     nav: {
-      discover: "Find by problem",
-      macApps: "Mac Apps",
-      extension: "Extension",
-      mcp: "MCP",
-      updates: "Updates",
       about: "About",
       open: "Open navigation",
     },
