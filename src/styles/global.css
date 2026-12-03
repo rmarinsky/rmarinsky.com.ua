@@ -42,6 +42,7 @@
 
   --page-pad: 32px;
   --container: 1200px;
+  --nav-h: 64px;
   --shadow-window: 0 12px 32px -16px rgb(47 31 18 / 40%);
 }
 
@@ -297,7 +298,7 @@ h3 {
 
 .nav {
   display: flex;
-  min-height: 64px;
+  min-height: var(--nav-h);
   align-items: center;
   justify-content: space-between;
   gap: 24px;
@@ -1067,10 +1068,7 @@ h3 {
 @media (max-width: 680px) {
   :root {
     --page-pad: 14px;
-  }
-
-  .nav {
-    min-height: 56px;
+    --nav-h: 56px;
   }
 
   .brand {

@@ -329,7 +329,7 @@
 .bands .latest-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
 .bands .latest-head h2, .bands .about h2 { font: var(--head-w) 22px/1.2 var(--head); margin: 0; }
 .bands .latest-head a, .bands .about a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-/* Diduny page: "main" outweighs the scoped .diduny-landing rules; the demo sticks under the site header (76px) and the Diduny bar */
+/* Diduny page: "main" outweighs the scoped .diduny-landing rules; the demo sticks under the site header (--nav-h) and the Diduny bar */
 main .diduny-landing .bands { padding-bottom: 24px; }
 main .diduny-landing .bands .d-hero h1 { font: var(--head-w) 60px/1.05 var(--head); max-width: 18ch; }
 main .diduny-landing .bands .d-hero p { margin: 20px 0 0; }
@@ -339,7 +339,7 @@ main .diduny-landing .bands .step h2 { font: var(--head-w) 34px/1.1 var(--head);
 main .diduny-landing .bands .step p { margin: 0 0 14px; }
 @media (max-width: 860px) {
   main .diduny-landing .bands .d-hero h1 { font-size: 36px; }
-  main .diduny-landing .bands .stick { top: 125px; background: var(--bg-primary); }
+  main .diduny-landing .bands .stick { top: calc(var(--nav-h) + 58px); background: var(--bg-primary); }
   main .diduny-landing .bands .stick .replay { display: none; }
   main .diduny-landing .bands .step h2 { font-size: 26px; }
 }

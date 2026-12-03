@@ -114,7 +114,6 @@ interface LandingCopy {
   updates: string;
   updatesShort: string;
   updatesNote: string;
-  close: string;
   source: string;
 }
 
@@ -218,7 +217,6 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
     updates: "Останні оновлення",
     updatesShort: "Оновлення",
     updatesNote: "Оновлення приходять у застосунок самі.",
-    close: "Закрити",
     source: "Вихідний код на GitHub",
   },
   en: {
@@ -320,7 +318,6 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
     updates: "Latest updates",
     updatesShort: "Updates",
     updatesNote: "Updates arrive in the app on their own.",
-    close: "Close",
     source: "Source code on GitHub",
   },
 };
