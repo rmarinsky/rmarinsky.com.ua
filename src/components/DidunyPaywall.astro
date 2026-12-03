@@ -30,7 +30,7 @@ const planRows = [[t.allLocal,t.unlimited,t.unlimited,t.unlimited],[t.cloudAllow
         <article><span class="plan-spacer" aria-hidden="true"></span><h3>{t.free}</h3><strong class="price">₴0</strong><small>{t.forever}</small><p>{t.freeDescription}</p><h4>{t.twoHours}</h4><ul><li>{t.localNoLimit}</li><li>{t.localMeetingItem}</li><li>{t.localImportItem}</li></ul><a class="button" href="https://github.com/rmarinsky/Diduny/releases/latest">{t.useFree}</a></article>
         <article><span class="plan-spacer" aria-hidden="true"></span><h3>{t.support}</h3><strong class="price">₴69 <small>{t.perMonth}</small></strong><small>{t.supportCharge}</small><p>{t.supportDescription}</p><h4>{t.twoHours}</h4><ul><li>{t.everythingFree}</li><li>{t.supportDevelopment}</li><li>{t.directSupport}</li><li>{t.ideasAccess}</li></ul><button class="button" data-product="support">{t.chooseSupport}</button></article>
         <article><span class="plan-spacer" aria-hidden="true"></span><h3>{t.cloud}</h3><strong class="price">₴119 <small>{t.perMonth}</small></strong><small>{t.cloudPriceNote}</small><p>{t.cloudDescription}</p><h4>{t.cloudTenHours}</h4><ul><li>{t.localNoLimit}</li><li>{t.cloudLive}</li><li>{t.cloudShared}</li></ul><button class="button" data-product="cloud">{t.chooseCloud}</button></article>
-        <article class="pro"><span class="chip">{t.noHourlyLimit}</span><h3>{t.pro}</h3><strong class="price"><span data-pro-price>₴150</span> <small>{t.perMonth}</small></strong><small data-pro-charge>{t.monthlyCharge}</small><p>{t.proDescription}</p><h4>{t.noQuota}</h4><ul><li>{t.allCloud}</li><li>{t.proHours}</li><li>{t.directSupport}</li><li>{t.ideasAccess}</li></ul><button class="button primary" data-product="pro">{t.choosePro}</button></article>
+        <article class="pro"><span class="chip">{t.noHourlyLimit}</span><h3>{t.pro}</h3><strong class="price"><span data-pro-price>₴250</span> <small>{t.perMonth}</small></strong><small data-pro-charge>{t.monthlyCharge}</small><p>{t.proDescription}</p><h4>{t.noQuota}</h4><ul><li>{t.allCloud}</li><li>{t.proHours}</li><li>{t.directSupport}</li><li>{t.ideasAccess}</li></ul><button class="button primary" data-product="pro">{t.choosePro}</button></article>
       </div>
       <p class="note">{t.freeNote}</p>
       <p class="note">{uk ? "Сапорт і запити на фічі прийматиме Telegram-бот Дідуні: пишеш, що зламалось або чого бракує, я читаю і відповідаю сам. Бот готується. Строків для фіч не обіцяю." : "Support and feature requests will go through the Diduny Telegram bot: you write what broke or what is missing, I read it and answer myself. The bot is in the works. I do not promise dates for features."}</p>
@@ -63,17 +63,17 @@ const planRows = [[t.allLocal,t.unlimited,t.unlimited,t.unlimited],[t.cloudAllow
     root.querySelectorAll<HTMLButtonElement>("[data-period]").forEach(button => button.addEventListener("click", () => {
       yearly = button.dataset.period === "yearly";
       root.querySelectorAll("[data-period]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
-      root.querySelector("[data-pro-price]")!.textContent = yearly ? "₴125" : "₴150";
-      root.querySelector("[data-pro-charge]")!.textContent = uk ? yearly ? "₴1500 одним платежем за рік. Автопоновлення щороку." : "₴150 щомісяця. Автопоновлення щомісяця." : yearly ? "₴1500 upfront for the year. Renews yearly." : "₴150 monthly. Renews monthly.";
-      root.querySelector("[data-contrast-title]")!.textContent = uk ? yearly ? "Pro за рік виходить ₴125 на місяць" : "Pro дорожчий за Cloud на ₴31 і не рахує години" : yearly ? "Yearly Pro works out to ₴125 a month" : "Pro costs ₴31 more than Cloud and does not count hours";
-      root.querySelector("[data-contrast-body]")!.textContent = uk ? yearly ? "Це на ₴6 на місяць більше, ніж Cloud. Платиш ₴1500 одразу за рік." : "Cloud: ₴119 за 10 годин. Pro: ₴150, годин скільки треба." : yearly ? "That is ₴6 a month more than Cloud. You pay ₴1500 upfront for the year." : "Cloud: ₴119 for 10 hours. Pro: ₴150, as many hours as you need.";
+      root.querySelector("[data-pro-price]")!.textContent = yearly ? "₴208" : "₴250";
+      root.querySelector("[data-pro-charge]")!.textContent = uk ? yearly ? "₴2500 одним платежем за рік. Автопоновлення щороку." : "₴250 щомісяця. Автопоновлення щомісяця." : yearly ? "₴2500 upfront for the year. Renews yearly." : "₴250 monthly. Renews monthly.";
+      root.querySelector("[data-contrast-title]")!.textContent = uk ? yearly ? "Pro за рік виходить ₴208 на місяць" : "Pro дорожчий за Cloud на ₴131 і не рахує години" : yearly ? "Yearly Pro works out to ₴208 a month" : "Pro costs ₴131 more than Cloud and does not count hours";
+      root.querySelector("[data-contrast-body]")!.textContent = uk ? yearly ? "Це на ₴89 на місяць більше, ніж Cloud. Платиш ₴2500 одразу за рік." : "Cloud: ₴119 за 10 годин. Pro: ₴250, годин скільки треба." : yearly ? "That is ₴89 a month more than Cloud. You pay ₴2500 upfront for the year." : "Cloud: ₴119 for 10 hours. Pro: ₴250, as many hours as you need.";
     }));
     root.querySelectorAll<HTMLButtonElement>("[data-product]").forEach(button => button.addEventListener("click", () => {
       const cloud = button.dataset.product === "cloud", support = button.dataset.product === "support", once = button.dataset.product === "one_time";
       const annual = !support && !cloud && (yearly || once);
       root.querySelector("[data-review-plan]")!.textContent = support ? uk ? "Підтримка" : "Support" : cloud ? "Diduny Cloud" : "Diduny Pro";
       root.querySelector("[data-review-period]")!.textContent = annual ? uk ? "12 місяців" : "12 months" : uk ? "1 місяць" : "1 month";
-      root.querySelector("[data-review-total]")!.textContent = support ? "₴69" : cloud ? "₴119" : annual ? "₴1500" : "₴150";
+      root.querySelector("[data-review-total]")!.textContent = support ? "₴69" : cloud ? "₴119" : annual ? "₴2500" : "₴250";
       root.querySelector("[data-review-terms]")!.textContent = once
         ? uk ? "Разова оплата. Без автопоновлення." : "One-time payment. No automatic renewal."
         : uk ? `Автопоновлення ${annual ? "щороку" : "щомісяця"}. Скасування зупиняє наступне списання; доступ діє до кінця оплаченого періоду.` : `Renews ${annual ? "yearly" : "monthly"}. Cancellation stops the next payment; access lasts until the paid period ends.`;
