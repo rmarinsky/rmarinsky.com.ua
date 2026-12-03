@@ -5,15 +5,6 @@
 .bands [hidden] { display: none !important; }
 .bands .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 .bands .replay { margin-top: 12px; background: none; border: 0; color: inherit; font: 600 14px "Fixel Text", sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; }
-html:has(.bands-home) { background: var(--bands-bg); }
-body:has(.bands-home) { background: var(--bands-bg); }
-body:has(.bands-home)::after { display: none; }
-:root { --bands-bg: #fff8ee; }
-@media (prefers-color-scheme: dark) { :root { --bands-bg: #17130f; } }
-@font-face { font-family: "Fixel Display"; src: url(/fonts/FixelDisplay-Black.woff2) format("woff2"); font-weight: 900;  }
-@font-face { font-family: "Fixel Display"; src: url(/fonts/FixelDisplay-Bold.woff2) format("woff2"); font-weight: 700;  }
-@font-face { font-family: "Fixel Text"; src: url(/fonts/FixelText-Regular.woff2) format("woff2"); font-weight: 400;  }
-@font-face { font-family: "Fixel Text"; src: url(/fonts/FixelText-SemiBold.woff2) format("woff2"); font-weight: 600;  }
 .bands { --diduny: #c42a4d; --appcat: #b9560a; --papuga: #178c4a; --sidebarny: #2f4256; --bg: #fff8ee; --surface: #f3e7d8; --text: #17130f; --text-2: #665c53; --line: #e2d4c3; --win: #fffdf8; --win-bar: #f1e6d8; --win-text: #17130f; --win-2: #6f655c; --win-line: #e6dacb; --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); --head: "Fixel Display", sans-serif; --head-w: 900; color-scheme: light dark; }
 @media (prefers-color-scheme: dark) {
   .bands { --bg: #17130f; --surface: #221c17; --text: #f3e7d8; --text-2: #b9ab9c; --line: #3a3129; --win: #1f1a15; --win-bar: #2a231d; --win-text: #f3e7d8; --win-2: #b9ab9c; --win-line: #3a3129; }
@@ -338,7 +329,7 @@ body:has(.bands-home)::after { display: none; }
 .bands .latest-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
 .bands .latest-head h2, .bands .about h2 { font: var(--head-w) 22px/1.2 var(--head); margin: 0; }
 .bands .latest-head a, .bands .about a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-/* Diduny page: "main" outweighs the scoped .diduny-landing rules; the demo sticks under the site header (76px) and the Diduny bar */
+/* Diduny page: "main" outweighs the scoped .diduny-landing rules; the demo sticks under the site header (--nav-h) and the Diduny bar */
 main .diduny-landing .bands { padding-bottom: 24px; }
 main .diduny-landing .bands .d-hero h1 { font: var(--head-w) 60px/1.05 var(--head); max-width: 18ch; }
 main .diduny-landing .bands .d-hero p { margin: 20px 0 0; }
@@ -348,9 +339,29 @@ main .diduny-landing .bands .step h2 { font: var(--head-w) 34px/1.1 var(--head);
 main .diduny-landing .bands .step p { margin: 0 0 14px; }
 @media (max-width: 860px) {
   main .diduny-landing .bands .d-hero h1 { font-size: 36px; }
-  main .diduny-landing .bands .stick { top: 125px; background: var(--bg-primary); }
+  main .diduny-landing .bands .stick { top: calc(var(--nav-h) + 58px); background: var(--bg-primary); }
   main .diduny-landing .bands .stick .replay { display: none; }
   main .diduny-landing .bands .step h2 { font-size: 26px; }
 }
 main .diduny-landing .bands .d-hero .name { font: var(--head-w) 30px var(--head); }
 main .diduny-landing .bands .step .how { margin: 0; }
+/* About page */
+.bands .ab-hero { display: grid; grid-template-columns: 1fr 320px; gap: 64px; align-items: center; padding: 64px 0 80px; }
+.bands .ab-hero img { width: 100%; height: auto; border-radius: 8px; }
+.bands .ab-lead { font-size: 22px; max-width: 38ch; margin: 24px 0 0; }
+.bands .ab-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 28px 0 0; font-weight: 600; }
+.bands .ab-links a, .bands .ab-list a { text-decoration: underline; text-underline-offset: 3px; }
+.bands .ab-block { padding-bottom: 80px; }
+.bands .ab-block h2 { font: var(--head-w) 28px/1.15 var(--head); margin: 0 0 16px; }
+.bands .ab-block > p { max-width: 62ch; margin: 0; color: var(--text-2); }
+.bands .ab-block .tools { padding: 32px 0 0; }
+.bands .ab-two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.bands .ab-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.bands .ab-list a, .bands .ab-list strong { font-weight: 600; }
+.bands .ab-list span { color: var(--text-2); }
+@media (max-width: 860px) {
+  .bands .ab-hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 0 56px; }
+  .bands .ab-hero img { max-width: 240px; order: -1; }
+  .bands .ab-two { grid-template-columns: 1fr; gap: 56px; }
+  .bands .ab-block { padding-bottom: 56px; }
+}

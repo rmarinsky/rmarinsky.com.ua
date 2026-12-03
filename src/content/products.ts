@@ -29,7 +29,7 @@ export interface ProductDiscoveryContext {
 
 export interface Product {
   slug: string;
-  letter: string;
+  logo?: string;
   name: string;
   latinName: string;
   title: string;
@@ -67,7 +67,7 @@ export interface Product {
 export const products: Product[] = [
   {
     slug: "diduny",
-    letter: "D",
+    logo: "/images/logos/diduny.png",
     name: "Дідуня",
     latinName: "Diduny",
     title: "Voice dictation for your whole Mac",
@@ -75,7 +75,7 @@ export const products: Product[] = [
     accent: "diduny",
     summary:
       "Speak naturally and let Diduny type into the app you are already using. Records, transcribes, and pastes without forcing you into a separate editor.",
-    homepageSummary: "Voice dictation for your whole Mac - speak, it types.",
+    homepageSummary: "Voice dictation for your whole Mac. Speak, and it types.",
     seoTitle: "Diduny: Mac Dictation, Meeting Transcription & Voice Translation",
     seoDescription:
       "Dictate into the current Mac app, record meetings with speaker labels, transcribe locally or in the cloud, and translate speech to text with Diduny.",
@@ -110,7 +110,7 @@ export const products: Product[] = [
       notFor: ["spoken playback of translated output", "a full multitrack transcription studio", "Windows or mobile dictation"],
     },
     pricingNote:
-      "Local models are free without an hourly limit. Cloud includes two free hours per calendar month. Support: ₴69 monthly, with the Free cloud allowance. Cloud: ₴119 monthly for 10 shared cloud hours per calendar month. Pro: ₴150 monthly or ₴1500 paid once for twelve months (two months free), with automatic renewal.",
+      "Local models are free without an hourly limit. Instant transcription, where the text appears while you speak, includes two free hours per calendar month. Support: ₴69 monthly, with the same two hours. Cloud: ₴119 monthly for 10 hours of instant transcription per calendar month. Pro: ₴250 monthly or ₴2500 paid once for twelve months (two months free), with automatic renewal.",
     primaryCta: "Download for Mac",
     primaryUrl: "https://github.com/rmarinsky/Diduny/releases/latest",
     secondaryCta: "View source",
@@ -123,7 +123,7 @@ export const products: Product[] = [
     badges: ["macOS app", "notarized", "auto-updates", "open source"],
     privacyTitle: "Audio stays under your control",
     privacyBody:
-      "Choose local or cloud transcription in settings. Recordings and previous results remain available in Diduny’s library; cloud processing is configured separately.",
+      "Choose local or cloud transcription in settings. Recordings and previous results remain available in Diduny's library; cloud processing is configured separately.",
     workflows: [
       {
         id: "dictation",
@@ -172,7 +172,7 @@ export const products: Product[] = [
   },
   {
     slug: "appcat",
-    letter: "A",
+    logo: "/images/logos/appcat.png",
     name: "AppCat",
     latinName: "AppCat",
     title: "Links, files, and windows go straight to the right place",
@@ -271,7 +271,7 @@ export const products: Product[] = [
   },
   {
     slug: "papuga",
-    letter: "P",
+    logo: "/images/logos/papuga.png",
     name: "Папуга",
     latinName: "Papuga",
     title: "Виправляй текст, набраний не тією розкладкою",
@@ -374,7 +374,7 @@ export const products: Product[] = [
   },
   {
     slug: "sidebarny",
-    letter: "S",
+    logo: "/images/logos/sidebarny.png",
     name: "SideBarny",
     latinName: "SideBarny",
     title: "An AI side panel for your browser",
@@ -440,7 +440,6 @@ export const products: Product[] = [
   },
   {
     slug: "wayforpay-mcp",
-    letter: "W",
     name: "WayForPay MCP",
     latinName: "WayForPay MCP",
     title: "WayForPay, inside Claude & Cursor",
@@ -508,7 +507,6 @@ export const products: Product[] = [
   },
   {
     slug: "ukraine-com-ua-mcp",
-    letter: "U",
     name: "ukraine.com.ua MCP",
     latinName: "ukraine.com.ua MCP",
     title: "Domains, DNS, and hosting from chat",
@@ -611,7 +609,7 @@ const productCopy: Record<string, Partial<Record<Locale, ProductLocalizedFields>
       title: "Диктуй текст у будь-який застосунок на Mac",
       summary:
         "Говориш природно, а Дідуня записує, розпізнає і вставляє текст у той застосунок, де ти вже працюєш. Без окремого редактора і ручного перенесення.",
-      homepageSummary: "Говориш - Mac друкує там, де треба.",
+      homepageSummary: "Говориш, а Mac друкує там, де треба.",
       seoTitle: "Дідуня: диктування, транскрипція зустрічей і переклад на Mac",
       seoDescription:
         "Диктуй у поточний застосунок на Mac, записуй зустрічі з мітками спікерів, транскрибуй локально чи в хмарі та перекладай голос у текст.",
@@ -646,7 +644,7 @@ const productCopy: Record<string, Partial<Record<Locale, ProductLocalizedFields>
         notFor: ["озвучення перекладеного тексту", "повноцінна multitrack transcription studio", "диктування на Windows чи мобільних платформах"],
       },
       pricingNote:
-        "Локальні моделі безкоштовні без погодинного ліміту. Хмара: 2 години безкоштовно за календарний місяць. Підтримка: ₴69 щомісяця з хмарним лімітом Free. Cloud: ₴119 щомісяця за 10 спільних годин хмари на календарний місяць. Pro: ₴150 щомісяця або ₴1500 одним платежем за 12 місяців (два місяці безкоштовно), з автоматичним поновленням.",
+        "Локальні моделі безкоштовні без погодинного ліміту. Миттєва транскрипція, коли текст зʼявляється, поки ти говориш: 2 години безкоштовно за календарний місяць. Підтримка: ₴69 щомісяця з тими самими 2 годинами. Cloud: ₴119 щомісяця за 10 годин миттєвої транскрипції на календарний місяць. Pro: ₴250 щомісяця або ₴2500 одним платежем за 12 місяців (два місяці безкоштовно), з автоматичним поновленням.",
       primaryCta: "Завантажити для Mac",
       secondaryCta: "Дивитись код",
       badges: ["macOS застосунок", "нотаризований", "автооновлення", "відкритий код"],

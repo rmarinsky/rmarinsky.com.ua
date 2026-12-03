@@ -3,7 +3,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Layout from "../components/Layout.astro";
 import ProductCard from "../components/ProductCard.astro";
-import { absoluteLocalizedUrl, localeMeta, localizedPath, ui, type Locale } from "../content/i18n";
+import { absoluteLocalizedUrl, localizedPath, ui, type Locale } from "../content/i18n";
 import { localizedProducts } from "../content/products";
 import { formatUpdateDate, isUpdateProductSlug, type ProductUpdate } from "../content/updates";
 import { site } from "../content/site";
@@ -55,18 +55,16 @@ const articleJsonLd = {
     <section class="band">
       <div class="container">
         <article class="update-language-panel">
-          <span class="locale-label">{localeMeta[locale].label}</span>
-          <h2>{copy.title}</h2>
           <section class="update-section">
-            <span class="kicker">{t.problem}</span>
+            <h3>{t.problem}</h3>
             <p class="body-copy">{copy.problem}</p>
           </section>
           <section class="update-section">
-            <span class="kicker">{t.fix}</span>
+            <h3>{t.fix}</h3>
             <p class="body-copy">{copy.fix}</p>
           </section>
           <section class="update-section">
-            <span class="kicker">{t.outcome}</span>
+            <h3>{t.outcome}</h3>
             <p class="body-copy">{copy.outcome}</p>
           </section>
           <ul class="update-list">
@@ -80,7 +78,6 @@ const articleJsonLd = {
       <section class="band secondary">
         <div class="container">
           <div class="section-header">
-            <span class="kicker">{t.relatedKicker}</span>
             <h2>{t.relatedTitle}</h2>
           </div>
           <div class="grid three">

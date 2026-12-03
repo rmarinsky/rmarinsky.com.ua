@@ -30,15 +30,6 @@ const relatedProducts = allProducts
   .concat(allProducts.filter((item) => item.kind !== product.kind))
   .slice(0, 3);
 
-const softBackground: Record<Product["accent"], string> = {
-  diduny: "color-mix(in srgb, var(--diduny), var(--bg-primary) 88%)",
-  appcat: "color-mix(in srgb, var(--appcat), var(--bg-primary) 88%)",
-  papuga: "color-mix(in srgb, var(--papuga), var(--bg-primary) 88%)",
-  sidebarny: "color-mix(in srgb, var(--sidebarny), var(--bg-primary) 88%)",
-  wayforpay: "color-mix(in srgb, var(--wayforpay), var(--bg-primary) 88%)",
-  ukraine: "color-mix(in srgb, var(--ukraine), var(--bg-primary) 88%)",
-};
-
 const productJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -103,11 +94,11 @@ const faqJsonLd = {
   <Header locale={locale} />
   <main>
     {isDiduny ? <DidunyLanding locale={locale} /> : (
-    <section class={`product-hero tone-${product.accent}`} style={`--product-soft: ${softBackground[product.accent]};`}>
+    <section class={`product-hero tone-${product.accent}`}>
       <div class="container product-hero-inner">
         <div class="product-copy">
           <div class="breadcrumbs"><a href={localizedPath("/", locale)}>{t.breadcrumbs}</a> / {product.name}</div>
-          <span class="product-icon">{product.letter}</span>
+          {product.logo && <img class="product-icon" src={product.logo} alt="" />}
           <h1>{product.title}</h1>
           <p class="lead">{product.summary}</p>
           <div class="pill-row">
@@ -128,7 +119,6 @@ const faqJsonLd = {
     <section class="band">
       <div class="container">
         <div class={`trust-panel tone-${product.accent}`}>
-          <span class="kicker">{t.stanceKicker}</span>
           <h2>{product.privacyTitle}</h2>
           <p class="body-copy">{product.privacyBody}</p>
         </div>
@@ -139,7 +129,6 @@ const faqJsonLd = {
       <section class="band secondary">
         <div class="container">
           <div class="section-header">
-            <span class="kicker">{t.workflowsKicker}</span>
             <h2>{t.workflowsTitle}</h2>
           </div>
           <div class="workflow-list">
@@ -163,7 +152,6 @@ const faqJsonLd = {
       <section class="band secondary">
       <div class="container">
         <div class="section-header">
-          <span class="kicker">{t.featuresKicker}</span>
           <h2>{t.featuresTitle}</h2>
         </div>
         <div class="feature-grid">
@@ -182,12 +170,11 @@ const faqJsonLd = {
     <section class="band">
       <div class="container">
         <div class="section-header">
-          <span class="kicker">{t.discoveryKicker}</span>
           <h2>{t.discoveryTitle}</h2>
           <p class="body-copy">{product.discoveryAnswer}</p>
         </div>
         <ul class="discovery-query-list">
-          {product.discoveryQueries.slice(0, 6).map((query) => <li>“{query}”</li>)}
+          {product.discoveryQueries.slice(0, 6).map((query) => <li>"{query}"</li>)}
         </ul>
         <p class="body-copy"><strong>{t.pricingLabel}</strong> {product.pricingNote}</p>
         {product.slug === "diduny" && (
@@ -204,9 +191,7 @@ const faqJsonLd = {
     <section class="band secondary">
       <div class="container">
         <div class="section-header">
-          <span class="kicker">{t.contextKicker}</span>
           <h2>{t.contextTitle}</h2>
-          <p class="body-copy">{product.discoveryAnswer}</p>
         </div>
         <DiscoveryContextGrid
           context={product.discoveryContext}
@@ -227,13 +212,13 @@ const faqJsonLd = {
         <div class="container product-facts">
           {product.proof && (
             <div>
-              <span class="kicker">{t.proofKicker}</span>
+              <h3>{t.proofKicker}</h3>
               <ul class="proof-list">{product.proof.map((item) => <li>{item}</li>)}</ul>
             </div>
           )}
           {product.limitations && (
             <div class="limitations">
-              <span class="kicker">{t.boundariesKicker}</span>
+              <h3>{t.boundariesKicker}</h3>
               {product.limitations.map((item) => <p class="body-copy">{item}</p>)}
             </div>
           )}
@@ -245,7 +230,6 @@ const faqJsonLd = {
       <section class="band" id="install">
         <div class="container">
           <div class="install-panel">
-            <span class="kicker">{t.installKicker}</span>
             <h2>{t.installTitle}</h2>
             <pre class="code-block"><code>{product.installCommand}</code></pre>
             <p class="body-copy">{t.installBody}</p>
@@ -257,7 +241,6 @@ const faqJsonLd = {
     <section class="band">
       <div class="container">
         <div class="section-header">
-          <span class="kicker">{t.faqKicker}</span>
           <h2>{t.faqTitle}</h2>
         </div>
         <div class="faq-list">
@@ -276,7 +259,6 @@ const faqJsonLd = {
         <div class="container">
           <div class="section-header split-header">
             <div>
-              <span class="kicker">{t.updatesKicker}</span>
               <h2>{t.updatesTitle} {product.name}</h2>
             </div>
             <a class="button compact" href={localizedPath("/updates/", locale)}>{t.allUpdates}</a>
@@ -291,7 +273,6 @@ const faqJsonLd = {
     <section class="band secondary">
       <div class="container">
         <div class="section-header">
-          <span class="kicker">{t.moreKicker}</span>
           <h2>{t.moreTitle}</h2>
         </div>
         <div class="grid three">
