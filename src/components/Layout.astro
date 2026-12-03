@@ -36,6 +36,9 @@ const jsonLd = [getSiteJsonLd(locale, isHome), ...(Astro.props.jsonLd ?? [])];
     <meta name="author" content="Roman Marinskyi" />
     <meta name="robots" content={robots} />
     {Astro.props.applicationName && <meta name="application-name" content={Astro.props.applicationName} />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonical} />
     {pageAlternates.map((alternate) => <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />)}
     <link rel="alternate" hreflang="x-default" href={absoluteLocalizedUrl(Astro.url.pathname, "uk")} />
