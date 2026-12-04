@@ -76,7 +76,9 @@ export function parseArticle(text: string, gifUrl: (tag: string) => string | und
   const parse = (part: string): BlogArticle | null => {
     const front = /^\s*---\n([\s\S]*?)\n---\n?/.exec(part);
     if (!front) return null;
-    const field = (name: string) => new RegExp(`^${name}:\\s*(.+)$`, "m").exec(front[1])?.[1].trim() ?? "";
+    // Title and summary also go into JSON-LD inside a <script> tag, so they carry no markup.
+    const field = (name: string) =>
+      (new RegExp(`^${name}:\\s*(.+)$`, "m").exec(front[1])?.[1] ?? "").replace(/[<>\u2028\u2029]/g, "").trim();
     const title = field("title");
     if (!title) return null;
     return { title, summary: field("summary"), html: articleHtml(part.slice(front[0].length), gifUrl) };
