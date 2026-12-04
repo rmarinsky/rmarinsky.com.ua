@@ -1,7 +1,7 @@
 import type { Locale } from "./i18n";
 
-// Each product release can carry an `article.md` asset, written by the release-article skill.
-// The build reads those assets from GitHub; a release workflow dispatches a site rebuild.
+// Each product release can carry an `article.md` asset, written by the release-article skill,
+// and the GIFs its media slots name. The build reads those assets from GitHub; an hourly deploy picks up new ones.
 const sources = [
   { product: "diduny", name: "Diduny", repo: "rmarinsky/Diduny" },
   { product: "papuga", name: "papuga", repo: "rmarinsky/papuga" },
@@ -33,7 +33,7 @@ const inline = (value: string) =>
     .replace(/`([^`]+)`/g, "<code>$1</code>");
 
 /** The small Markdown subset the skill writes: ## headings, paragraphs, - lists, **bold**, `code`, media comments. */
-function articleHtml(markdown: string, gifUrl: (tag: string) => string | undefined) {
+function articleHtml(markdown: string, gifUrl: (name: string) => string | undefined) {
   const shown = new Set<string>();
   const html: string[] = [];
   let list = false;
@@ -45,7 +45,8 @@ function articleHtml(markdown: string, gifUrl: (tag: string) => string | undefin
     const line = raw.trim();
     const media = /^<!--\s*media:\s*(\w+)\s*\|\s*([^|]*?)\s*(?:\|.*)?-->$/.exec(line);
     if (media) {
-      // Screenshots wait for real captures; a release GIF shows once, at its first slot.
+      // A slot names a GIF asset of the release (or an older release tag for its "What's new" GIF).
+      // A GIF shows once; screenshot slots are not shown.
       const url = media[1] === "gif" ? gifUrl(media[2]) : undefined;
       if (url && !shown.has(url)) {
         shown.add(url);
@@ -70,7 +71,7 @@ function articleHtml(markdown: string, gifUrl: (tag: string) => string | undefin
   return html.join("\n");
 }
 
-export function parseArticle(text: string, gifUrl: (tag: string) => string | undefined): Record<Locale, BlogArticle> | null {
+export function parseArticle(text: string, gifUrl: (name: string) => string | undefined): Record<Locale, BlogArticle> | null {
   const match = /=== UK ===([\s\S]*?)=== EN ===([\s\S]*)/.exec(text);
   if (!match) return null;
   const parse = (part: string): BlogArticle | null => {
@@ -112,7 +113,9 @@ async function postsFor(source: (typeof sources)[number], headers: Record<string
     const asset = release.assets.find((item) => item.name === "article.md");
     if (!asset) continue;
     const text = await (await fetch(asset.browser_download_url)).text();
-    const copy = parseArticle(text, (tag) => gifs.get(tag));
+    const gifUrl = (name: string) =>
+      release.assets.find((item) => item.name === name && name.endsWith(".gif"))?.browser_download_url ?? gifs.get(name);
+    const copy = parseArticle(text, gifUrl);
     if (!copy) {
       console.warn(`Blog: ${source.repo} ${release.tag_name} article.md has no UK/EN article`);
       continue;

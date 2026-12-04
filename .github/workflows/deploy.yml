@@ -4,9 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # A product release with an article.md asset sends this event, so the blog rebuilds.
-  repository_dispatch:
-    types: [release-published]
+  # The blog reads article.md assets of product releases; an hourly build picks up new ones.
+  schedule:
+    - cron: "17 * * * *"
 
 permissions:
   contents: read
