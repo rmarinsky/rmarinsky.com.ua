@@ -1,9 +1,11 @@
 import { absoluteLocalizedUrl } from "../content/i18n";
 import { localizedProducts, productCapabilities } from "../content/products";
 import { builder, site } from "../content/site";
+import { publishedPosts } from "../content/blog";
 import { sortedUpdates } from "../content/updates";
 
-export function GET() {
+export async function GET() {
+  const posts = await publishedPosts();
   const ukProducts = localizedProducts("uk");
   const enProducts = localizedProducts("en");
 
@@ -129,6 +131,19 @@ export function GET() {
         label: link.label.en,
         href: link.href,
       })),
+    })),
+    blog: posts.map((post) => ({
+      slug: post.slug,
+      date: post.date,
+      product: post.product,
+      release: post.tag,
+      urls: {
+        uk: absoluteLocalizedUrl(`/blog/${post.slug}/`, "uk"),
+        en: absoluteLocalizedUrl(`/blog/${post.slug}/`, "en"),
+      },
+      title: { uk: post.copy.uk.title, en: post.copy.en.title },
+      summary: { uk: post.copy.uk.summary, en: post.copy.en.summary },
+      evidence: post.releaseUrl,
     })),
   };
 

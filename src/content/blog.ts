@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import type { Locale } from "./i18n";
 
 // Each product release can carry an `article.md` asset, written by the release-article skill,
@@ -12,6 +13,8 @@ export interface BlogArticle {
   title: string;
   summary: string;
   html: string;
+  /** The article body as plain Markdown without media slots, for llms-full.txt. */
+  text: string;
 }
 
 export interface BlogPost {
@@ -21,8 +24,15 @@ export interface BlogPost {
   tag: string;
   date: string;
   releaseUrl: string;
+  /** False: a draft at /blog/drafts/<slug>/, noindex, in no list. Merging the publish PR adds the slug to blog-published.json. */
+  published: boolean;
   copy: Record<Locale, BlogArticle>;
 }
+
+// Read from the project root, so the Astro build and the publish workflow see the same file.
+const publishedSlugs = new Set<string>(
+  JSON.parse(readFileSync(`${process.cwd()}/src/content/blog-published.json`, "utf8")) as string[],
+);
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -82,7 +92,9 @@ export function parseArticle(text: string, gifUrl: (name: string) => string | un
       (new RegExp(`^${name}:\\s*(.+)$`, "m").exec(front[1])?.[1] ?? "").replace(/[<>\u2028\u2029]/g, "").trim();
     const title = field("title");
     if (!title) return null;
-    return { title, summary: field("summary"), html: articleHtml(part.slice(front[0].length), gifUrl) };
+    const body = part.slice(front[0].length);
+    const text = body.replace(/^\s*<!--[\s\S]*?-->\s*$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+    return { title, summary: field("summary"), html: articleHtml(body, gifUrl), text };
   };
   const uk = parse(match[1]);
   const en = parse(match[2]);
@@ -120,8 +132,10 @@ async function postsFor(source: (typeof sources)[number], headers: Record<string
       console.warn(`Blog: ${source.repo} ${release.tag_name} article.md has no UK/EN article`);
       continue;
     }
+    const slug = `${source.product}-${release.tag_name.replace(/^v/, "").replaceAll(".", "-")}`;
     posts.push({
-      slug: `${source.product}-${release.tag_name.replace(/^v/, "").replaceAll(".", "-")}`,
+      slug,
+      published: publishedSlugs.has(slug),
       product: source.product,
       productName: source.name,
       tag: release.tag_name,
@@ -149,4 +163,12 @@ export function getBlogPosts() {
       .sort((a, b) => b.date.localeCompare(a.date));
   })();
   return cache;
+}
+
+export async function publishedPosts() {
+  return (await getBlogPosts()).filter((post) => post.published);
+}
+
+export async function draftPosts() {
+  return (await getBlogPosts()).filter((post) => !post.published);
 }

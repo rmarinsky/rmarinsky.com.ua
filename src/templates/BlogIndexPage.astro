@@ -3,7 +3,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Layout from "../components/Layout.astro";
 import { localizedPath, ui, type Locale } from "../content/i18n";
-import { getBlogPosts } from "../content/blog";
+import { publishedPosts } from "../content/blog";
 import { formatUpdateDate } from "../content/updates";
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = ui[locale].blog;
-const posts = await getBlogPosts();
+const posts = await publishedPosts();
 ---
 
 <Layout locale={locale} title={t.title} description={t.description}>

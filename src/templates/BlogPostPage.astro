@@ -15,6 +15,7 @@ interface Props {
 const { post, locale } = Astro.props;
 const t = ui[locale].blog;
 const copy = post.copy[locale];
+const path = post.published ? `/blog/${post.slug}/` : `/blog/drafts/${post.slug}/`;
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -23,13 +24,21 @@ const articleJsonLd = {
   datePublished: `${post.date}T00:00:00+02:00`,
   inLanguage: locale === "uk" ? "uk-UA" : "en",
   author: { "@id": `${site.url}/#person` },
-  mainEntityOfPage: absoluteLocalizedUrl(`/blog/${post.slug}/`, locale),
+  mainEntityOfPage: absoluteLocalizedUrl(path, locale),
 };
 ---
 
-<Layout locale={locale} title={copy.title} description={copy.summary} type="article" jsonLd={[articleJsonLd]}>
+<Layout
+  locale={locale}
+  title={copy.title}
+  description={copy.summary}
+  type="article"
+  jsonLd={post.published ? [articleJsonLd] : []}
+  robots={post.published ? undefined : "noindex, nofollow"}
+>
   <Header locale={locale} />
   <main>
+    {!post.published && <p class="blog-draft-note">{t.draft}</p>}
     <section class={`update-hero tone-${post.product}`}>
       <div class="container update-hero-inner">
         <div class="section-header">

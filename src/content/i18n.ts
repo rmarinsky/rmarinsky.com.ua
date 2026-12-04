@@ -123,6 +123,7 @@ export const ui = {
       empty: "Статей ще немає.",
       release: "Реліз на GitHub",
       all: "Усі статті",
+      draft: "Чернетка. Її не видно в блозі й пошуку, поки не змержено PR «Опублікувати».",
     },
     updates: {
       title: "Апдейти",
@@ -325,6 +326,7 @@ export const ui = {
       empty: "No articles yet.",
       release: "Release on GitHub",
       all: "All articles",
+      draft: "Draft. It is not in the blog or in search until the Publish PR is merged.",
     },
     updates: {
       title: "Updates",
