@@ -35,6 +35,6 @@ for (const post of await draftPosts()) {
     "**Merge to publish.** The article then shows in the blog, sitemap, RSS, llms.txt, llms-full.txt and site-index.json, and search engines may index it.",
     "Close this PR to keep it a draft.",
   ].join("\n");
-  const url = run("gh", ["pr", "create", "--head", branch, "--base", "main", "--title", `Publish: ${post.productName} ${post.tag} — ${post.copy.uk.title}`, "--body", body, "--assignee", owner]);
+  const url = run("gh", ["pr", "create", "--head", branch, "--base", "main", "--title", post.copy.uk.title, "--body", body, "--assignee", owner]);
   console.log(`${post.slug}: ${url}`);
 }

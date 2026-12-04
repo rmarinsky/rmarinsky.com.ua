@@ -4,10 +4,16 @@ import type { Locale } from "./i18n";
 // Each product release can carry an `article.md` asset, written by the release-article skill,
 // and the GIFs its media slots name. The build reads those assets from GitHub; an hourly deploy picks up new ones.
 const sources = [
-  { product: "diduny", name: "Diduny", repo: "rmarinsky/Diduny" },
-  { product: "papuga", name: "papuga", repo: "rmarinsky/papuga" },
-  { product: "appcat", name: "AppCat", repo: "rmarinsky/AppCat" },
+  { product: "diduny", name: "Diduny", names: { uk: "Дідуня", en: "Diduny" }, repo: "rmarinsky/Diduny" },
+  { product: "papuga", name: "Papuga", names: { uk: "Папуга", en: "Papuga" }, repo: "rmarinsky/papuga" },
+  { product: "appcat", name: "AppCat", names: { uk: "AppCat", en: "AppCat" }, repo: "rmarinsky/AppCat" },
 ];
+
+/** "Дідуня реліз 2.28: <title>" / "Diduny release 2.28: <title>": the site adds the product and version. */
+function releaseTitle(source: (typeof sources)[number], tag: string, locale: Locale, title: string) {
+  const version = tag.replace(/^v/, "").split(".").slice(0, 2).join(".");
+  return `${source.names[locale]} ${locale === "uk" ? "реліз" : "release"} ${version}: ${title}`;
+}
 
 export interface BlogArticle {
   title: string;
@@ -131,6 +137,9 @@ async function postsFor(source: (typeof sources)[number], headers: Record<string
     if (!copy) {
       console.warn(`Blog: ${source.repo} ${release.tag_name} article.md has no UK/EN article`);
       continue;
+    }
+    for (const locale of ["uk", "en"] as const) {
+      copy[locale].title = releaseTitle(source, release.tag_name, locale, copy[locale].title);
     }
     const slug = `${source.product}-${release.tag_name.replace(/^v/, "").replaceAll(".", "-")}`;
     posts.push({
