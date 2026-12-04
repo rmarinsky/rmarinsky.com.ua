@@ -6,7 +6,7 @@ export default defineConfig({
   output: "static",
   integrations: [
     sitemap({
-      filter: (page) => !page.endsWith("/browsercat/"),
+      filter: (page) => !page.endsWith("/browsercat/") && !page.includes("/blog/drafts/"),
     }),
   ],
 });

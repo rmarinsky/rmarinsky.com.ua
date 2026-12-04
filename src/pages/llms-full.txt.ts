@@ -1,3 +1,4 @@
+import { publishedPosts } from "../content/blog";
 import { absoluteLocalizedUrl } from "../content/i18n";
 import { localizedProducts, productCapabilities, type Product } from "../content/products";
 import { builder, site } from "../content/site";
@@ -116,7 +117,29 @@ ${en.faq.map((item) => `  - Q: ${item.question}\n    A: ${item.answer}`).join("\
 `;
 }
 
-export function GET() {
+export async function GET() {
+  const articles = (await publishedPosts())
+    .map(
+      (post) => `## Blog article: ${post.copy.en.title}
+
+- Product: ${post.productName} ${post.tag}, released ${post.date}
+- URLs: ${absoluteLocalizedUrl(`/blog/${post.slug}/`, "uk")} | ${absoluteLocalizedUrl(`/blog/${post.slug}/`, "en")}
+- Release evidence: ${post.releaseUrl}
+
+### English
+
+${post.copy.en.summary}
+
+${post.copy.en.text}
+
+### Українською
+
+${post.copy.uk.summary}
+
+${post.copy.uk.text}
+`,
+    )
+    .join("\n");
   const ukProducts = localizedProducts("uk");
   const enProducts = localizedProducts("en");
   const body = `# ${site.name}: expanded product and discovery context
@@ -153,7 +176,7 @@ EN:
 ${list([...builder.discoveryQueries.en])}
 
 ${ukProducts.map((product, index) => productBlock(product, enProducts[index])).join("\n")}
-`;
+${articles}`;
 
   return new Response(body, {
     headers: {

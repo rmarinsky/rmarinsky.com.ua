@@ -1,0 +1,63 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Layout from "../components/Layout.astro";
+import { absoluteLocalizedUrl, localizedPath, ui, type Locale } from "../content/i18n";
+import type { BlogPost } from "../content/blog";
+import { formatUpdateDate } from "../content/updates";
+import { site } from "../content/site";
+
+interface Props {
+  post: BlogPost;
+  locale: Locale;
+}
+
+const { post, locale } = Astro.props;
+const t = ui[locale].blog;
+const copy = post.copy[locale];
+const path = post.published ? `/blog/${post.slug}/` : `/blog/drafts/${post.slug}/`;
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: copy.title,
+  description: copy.summary,
+  datePublished: `${post.date}T00:00:00+02:00`,
+  inLanguage: locale === "uk" ? "uk-UA" : "en",
+  author: { "@id": `${site.url}/#person` },
+  mainEntityOfPage: absoluteLocalizedUrl(path, locale),
+};
+---
+
+<Layout
+  locale={locale}
+  title={copy.title}
+  description={copy.summary}
+  type="article"
+  jsonLd={post.published ? [articleJsonLd] : []}
+  robots={post.published ? undefined : "noindex, nofollow"}
+>
+  <Header locale={locale} />
+  <main>
+    {!post.published && <p class="blog-draft-note">{t.draft}</p>}
+    <section class={`update-hero tone-${post.product}`}>
+      <div class="container update-hero-inner">
+        <div class="section-header">
+          <span class="eyebrow">{formatUpdateDate(post.date, locale === "uk" ? "uk-UA" : "en-US")} · {post.productName} {post.tag}</span>
+          <h1>{copy.title}</h1>
+          <p class="lead">{copy.summary}</p>
+          <div class="button-row">
+            <a class="button" href={post.releaseUrl}>{t.release}</a>
+            <a class="button" href={localizedPath("/blog/", locale)}>{t.all}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <article class="blog-body" set:html={copy.html} />
+      </div>
+    </section>
+  </main>
+  <Footer locale={locale} />
+</Layout>

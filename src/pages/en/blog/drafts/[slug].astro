@@ -1,0 +1,17 @@
+---
+import BlogPostPage from "../../../../templates/BlogPostPage.astro";
+import { draftPosts, type BlogPost } from "../../../../content/blog";
+
+interface Props {
+  post: BlogPost;
+}
+
+export async function getStaticPaths() {
+  const posts = await draftPosts();
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+---
+
+<BlogPostPage post={post} locale="en" />

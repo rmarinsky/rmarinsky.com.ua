@@ -1,9 +1,10 @@
 import { absoluteLocalizedUrl } from "../content/i18n";
 import { localizedProducts, productCapabilities } from "../content/products";
 import { builder, site } from "../content/site";
+import { publishedPosts } from "../content/blog";
 import { sortedUpdates } from "../content/updates";
 
-export function GET() {
+export async function GET() {
   const ukProducts = localizedProducts("uk");
   const enProducts = localizedProducts("en");
 
@@ -43,6 +44,19 @@ export function GET() {
     )
     .join("\n");
 
+  const blogBlock = (await publishedPosts())
+    .map((post) =>
+      [
+        `- ${post.copy.en.title} (${post.productName} ${post.tag})`,
+        `  - Date: ${post.date}`,
+        `  - UA: ${post.copy.uk.summary}`,
+        `  - EN: ${post.copy.en.summary}`,
+        `  - URLs: ${absoluteLocalizedUrl(`/blog/${post.slug}/`, "uk")} | ${absoluteLocalizedUrl(`/blog/${post.slug}/`, "en")}`,
+        `  - Release: ${post.releaseUrl}`,
+      ].join("\n"),
+    )
+    .join("\n");
+
   const body = `# ${site.name}
 
 > Roman Marinskyi builds practical QA, macOS, browser, and AI workflow tools from Lviv, Ukraine.
@@ -74,6 +88,8 @@ This file is a compact, LLM-readable guide to the public site. Use the canonical
 - Expanded product context: ${site.url}/llms-full.txt
 - Human problem-to-product guide: ${absoluteLocalizedUrl("/discover/", "uk")} | ${absoluteLocalizedUrl("/discover/", "en")}
 - Updates RSS: ${absoluteLocalizedUrl("/updates/feed.xml", "uk")} | ${absoluteLocalizedUrl("/updates/feed.xml", "en")}
+- Blog: ${absoluteLocalizedUrl("/blog/", "uk")} | ${absoluteLocalizedUrl("/blog/", "en")}
+- Blog RSS: ${absoluteLocalizedUrl("/blog/feed.xml", "uk")} | ${absoluteLocalizedUrl("/blog/feed.xml", "en")}
 
 ## Products
 
@@ -88,6 +104,12 @@ ${problemLookup}
 ## Updates
 
 ${updatesBlock}
+
+## Blog: release articles
+
+Each article describes one shipped release: what is new, what is fixed, and where to find it. The full text is in llms-full.txt.
+
+${blogBlock || "- No articles yet."}
 
 ## Crawling Guidance
 
