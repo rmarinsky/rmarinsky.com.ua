@@ -1,0 +1,147 @@
+import type { Locale } from "./i18n";
+
+// Each product release can carry an `article.md` asset, written by the release-article skill.
+// The build reads those assets from GitHub; a release workflow dispatches a site rebuild.
+const sources = [
+  { product: "diduny", name: "Diduny", repo: "rmarinsky/Diduny" },
+  { product: "papuga", name: "papuga", repo: "rmarinsky/papuga" },
+  { product: "appcat", name: "AppCat", repo: "rmarinsky/AppCat" },
+];
+
+export interface BlogArticle {
+  title: string;
+  summary: string;
+  html: string;
+}
+
+export interface BlogPost {
+  slug: string;
+  product: string;
+  productName: string;
+  tag: string;
+  date: string;
+  releaseUrl: string;
+  copy: Record<Locale, BlogArticle>;
+}
+
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+const inline = (value: string) =>
+  escapeHtml(value)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+/** The small Markdown subset the skill writes: ## headings, paragraphs, - lists, **bold**, `code`, media comments. */
+function articleHtml(markdown: string, gifUrl: (tag: string) => string | undefined) {
+  const shown = new Set<string>();
+  const html: string[] = [];
+  let list = false;
+  const closeList = () => {
+    if (list) html.push("</ul>");
+    list = false;
+  };
+  for (const raw of markdown.split("\n")) {
+    const line = raw.trim();
+    const media = /^<!--\s*media:\s*(\w+)\s*\|\s*([^|]*?)\s*(?:\|.*)?-->$/.exec(line);
+    if (media) {
+      // Screenshots wait for real captures; a release GIF shows once, at its first slot.
+      const url = media[1] === "gif" ? gifUrl(media[2]) : undefined;
+      if (url && !shown.has(url)) {
+        shown.add(url);
+        closeList();
+        html.push(`<img class="blog-media" src="${escapeHtml(url)}" alt="" loading="lazy">`);
+      }
+    } else if (/^##+ /.test(line)) {
+      closeList();
+      html.push(`<h2>${inline(line.replace(/^#+ /, ""))}</h2>`);
+    } else if (/^[-*] /.test(line)) {
+      if (!list) html.push("<ul>");
+      list = true;
+      html.push(`<li>${inline(line.slice(2))}</li>`);
+    } else if (line) {
+      closeList();
+      html.push(`<p>${inline(line)}</p>`);
+    } else {
+      closeList();
+    }
+  }
+  closeList();
+  return html.join("\n");
+}
+
+export function parseArticle(text: string, gifUrl: (tag: string) => string | undefined): Record<Locale, BlogArticle> | null {
+  const match = /=== UK ===([\s\S]*?)=== EN ===([\s\S]*)/.exec(text);
+  if (!match) return null;
+  const parse = (part: string): BlogArticle | null => {
+    const front = /^\s*---\n([\s\S]*?)\n---\n?/.exec(part);
+    if (!front) return null;
+    const field = (name: string) => new RegExp(`^${name}:\\s*(.+)$`, "m").exec(front[1])?.[1].trim() ?? "";
+    const title = field("title");
+    if (!title) return null;
+    return { title, summary: field("summary"), html: articleHtml(part.slice(front[0].length), gifUrl) };
+  };
+  const uk = parse(match[1]);
+  const en = parse(match[2]);
+  return uk && en ? { uk, en } : null;
+}
+
+interface GitHubRelease {
+  tag_name: string;
+  published_at: string;
+  html_url: string;
+  draft: boolean;
+  prerelease: boolean;
+  assets: Array<{ name: string; browser_download_url: string }>;
+}
+
+async function postsFor(source: (typeof sources)[number], headers: Record<string, string>): Promise<BlogPost[]> {
+  const response = await fetch(`https://api.github.com/repos/${source.repo}/releases?per_page=50`, { headers });
+  if (!response.ok) throw new Error(`${source.repo}: ${response.status}`);
+  const releases = ((await response.json()) as GitHubRelease[]).filter((release) => !release.draft && !release.prerelease);
+  const gifs = new Map(
+    releases.flatMap((release) => {
+      const gif = release.assets.find((asset) => asset.name === "whats-new.gif");
+      return gif ? [[release.tag_name, gif.browser_download_url] as const] : [];
+    }),
+  );
+  const posts: BlogPost[] = [];
+  for (const release of releases) {
+    const asset = release.assets.find((item) => item.name === "article.md");
+    if (!asset) continue;
+    const text = await (await fetch(asset.browser_download_url)).text();
+    const copy = parseArticle(text, (tag) => gifs.get(tag));
+    if (!copy) {
+      console.warn(`Blog: ${source.repo} ${release.tag_name} article.md has no UK/EN article`);
+      continue;
+    }
+    posts.push({
+      slug: `${source.product}-${release.tag_name.replace(/^v/, "").replaceAll(".", "-")}`,
+      product: source.product,
+      productName: source.name,
+      tag: release.tag_name,
+      date: release.published_at.slice(0, 10),
+      releaseUrl: release.html_url,
+      copy,
+    });
+  }
+  return posts;
+}
+
+let cache: Promise<BlogPost[]> | undefined;
+
+/** All posts, newest first. A product whose releases cannot be read is left out, and the build goes on. */
+export function getBlogPosts() {
+  cache ??= (async () => {
+    const headers: Record<string, string> = { Accept: "application/vnd.github+json" };
+    if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    const results = await Promise.allSettled(sources.map((source) => postsFor(source, headers)));
+    results.forEach((result) => {
+      if (result.status === "rejected") console.warn(`Blog: ${String(result.reason)}`);
+    });
+    return results
+      .flatMap((result) => (result.status === "fulfilled" ? result.value : []))
+      .sort((a, b) => b.date.localeCompare(a.date));
+  })();
+  return cache;
+}

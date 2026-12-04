@@ -12,6 +12,7 @@ const t = ui[locale].nav;
 const currentPath = Astro.url.pathname;
 const links = [
   ...localizedProducts(locale).map((product) => [`/${product.slug}/`, product.name] as const),
+  ["/blog/", t.blog] as const,
   ["/about/", t.about] as const,
 ].map(([path, label]) => {
   const href = localizedPath(path, locale);

@@ -1,0 +1,44 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Layout from "../components/Layout.astro";
+import { localizedPath, ui, type Locale } from "../content/i18n";
+import { getBlogPosts } from "../content/blog";
+import { formatUpdateDate } from "../content/updates";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale].blog;
+const posts = await getBlogPosts();
+---
+
+<Layout locale={locale} title={t.title} description={t.description}>
+  <Header locale={locale} />
+  <main>
+    <section class="band secondary">
+      <div class="container">
+        <div class="section-header">
+          <h1>{t.heading}</h1>
+          <p class="lead">{t.lead}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container blog-list">
+        {posts.length === 0 && <p class="body-copy">{t.empty}</p>}
+        {posts.map((post) => (
+          <article class="blog-item">
+            <span class="eyebrow">{formatUpdateDate(post.date, locale === "uk" ? "uk-UA" : "en-US")} · {post.productName} {post.tag}</span>
+            <h2><a href={localizedPath(`/blog/${post.slug}/`, locale)}>{post.copy[locale].title}</a></h2>
+            <p class="body-copy">{post.copy[locale].summary}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer locale={locale} />
+</Layout>

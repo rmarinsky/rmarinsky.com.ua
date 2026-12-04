@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # A product release with an article.md asset sends this event, so the blog rebuilds.
+  repository_dispatch:
+    types: [release-published]
 
 permissions:
   contents: read
@@ -36,6 +39,9 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # The blog reads product releases from the GitHub API during the build.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

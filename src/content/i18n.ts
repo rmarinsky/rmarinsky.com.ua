@@ -61,6 +61,7 @@ export function alternateLinks(path: string) {
 export const ui = {
   uk: {
     nav: {
+      blog: "Блог",
       about: "Про Романа",
       open: "Відкрити навігацію",
     },
@@ -113,6 +114,15 @@ export const ui = {
       allUpdates: "Всі апдейти",
       moreTitle: "Ще продукти",
       back: "Назад до всіх продуктів",
+    },
+    blog: {
+      title: "Блог",
+      description: "Статті про нові версії застосунків Романа Маринського: що нового, що виправлено і де це знайти.",
+      heading: "Блог",
+      lead: "Статті про кожну нову версію: що з'явилося, що виправлено і де це знайти.",
+      empty: "Статей ще немає.",
+      release: "Реліз на GitHub",
+      all: "Усі статті",
     },
     updates: {
       title: "Апдейти",
@@ -253,6 +263,7 @@ export const ui = {
   },
   en: {
     nav: {
+      blog: "Blog",
       about: "About",
       open: "Open navigation",
     },
@@ -305,6 +316,15 @@ export const ui = {
       allUpdates: "All updates",
       moreTitle: "More products",
       back: "Back to all products",
+    },
+    blog: {
+      title: "Blog",
+      description: "Articles about new versions of Roman Marinsky's apps: what is new, what is fixed, and where to find it.",
+      heading: "Blog",
+      lead: "An article for each new version: what arrived, what got fixed, and where to find it.",
+      empty: "No articles yet.",
+      release: "Release on GitHub",
+      all: "All articles",
     },
     updates: {
       title: "Updates",
