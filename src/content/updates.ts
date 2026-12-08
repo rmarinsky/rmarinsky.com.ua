@@ -39,6 +39,61 @@ export interface ProductUpdate {
 
 export const updates: ProductUpdate[] = [
   {
+    slug: "diduny-for-windows",
+    date: "2026-12-08",
+    accent: "diduny",
+    products: ["diduny"],
+    tags: ["release", "windows", "x64", "arm64"],
+    links: [
+      {
+        label: { uk: "Реліз Windows 0.6.1", en: "Windows 0.6.1 release" },
+        href: "https://github.com/rmarinsky/Diduny/releases/tag/win-v0.6.1",
+      },
+    ],
+    copy: {
+      uk: {
+        eyebrow: "Дідуня для Windows",
+        title: "Дідуня переїхав і на Windows",
+        summary:
+          "Diduny for Windows 0.6.1 уже на GitHub: диктування, голосовий переклад, запис зустрічей і виправлення розкладки. Для x64 і для Arm.",
+        problem:
+          "Дідуня був тільки для Mac. Сів за Windows-компʼютер, і знову друкуєш руками, перемикаєш розкладку й копіюєш переклад з браузера.",
+        fix:
+          "Зібрав окремий застосунок для Windows. Він живе в треї, слухає ті самі подвійні натискання, вставляє текст туди, де курсор, і сам оновлюється. На сайті тепер дві кнопки: браузер сам ставить першою потрібну систему, а в Chrome чи Edge ще й вибирає збірку для x64 або Arm.",
+        outcome:
+          "Голос у текст тепер працює і на робочому Windows-ноутбуці. Ще не все як на Mac: нагадування з календаря й хмарні нотатки зустрічей поки тільки на Mac. Збірка ще без цифрового підпису, тож при першому запуску Windows попередить: натисни «More info», потім «Run anyway».",
+        bullets: [
+          "Диктування: правий Alt двічі. Промпти англійською: правий Shift двічі.",
+          "Переклад виділеного тексту на місці: лівий Ctrl + Alt двічі.",
+          "Запис зустрічей зі звуком системи й мікрофона: Ctrl + Alt + M, транскрипт і переклад наживо.",
+          "Виправлення розкладки, буфер обміну (Ctrl + Alt + H), файли й YouTube на локальному Whisper.",
+          "Інсталятори для Windows 11 на x64 і на Arm, оновлення приходять самі.",
+        ],
+        cta: "Завантажити для Windows",
+      },
+      en: {
+        eyebrow: "Diduny for Windows",
+        title: "Diduny now runs on Windows too",
+        summary:
+          "Diduny for Windows 0.6.1 is on GitHub: dictation, voice translation, meeting recording and keyboard layout fixes. For x64 and Arm.",
+        problem:
+          "Diduny was Mac only. Sit down at a Windows PC and you are back to typing by hand, switching layouts and copying translations from a browser tab.",
+        fix:
+          "I built a separate Windows app. It lives in the tray, listens for the same double taps, pastes text where the cursor is, and updates itself. The site now has two buttons: the browser puts your system first, and Chrome or Edge also picks the x64 or Arm build.",
+        outcome:
+          "Voice to text now works on the work Windows laptop too. It is not at Mac level yet: calendar reminders and cloud meeting notes are Mac only for now. The build is not signed yet, so on the first run Windows warns you: click More info, then Run anyway.",
+        bullets: [
+          "Dictation: right Alt twice. Prompts in English: right Shift twice.",
+          "Translate selected text in place: left Ctrl + Alt twice.",
+          "Meeting recording with system audio and the microphone: Ctrl + Alt + M, live transcript and translation.",
+          "Keyboard layout fixes, clipboard history (Ctrl + Alt + H), files and YouTube on local Whisper.",
+          "Installers for Windows 11 on x64 and Arm, updates arrive on their own.",
+        ],
+        cta: "Download for Windows",
+      },
+    },
+  },
+  {
     slug: "rmarinsky-com-ua-github-pages-cutover",
     date: "2026-07-06",
     accent: "site",

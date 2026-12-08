@@ -108,7 +108,7 @@ export function initDidunyDemo() {
     const tr = mode === "translate";
     dpOutLabel.textContent = P.result; dpIcon.innerHTML = tr ? ICON.globe : ICON.mic;
     dpTitle.textContent = tr ? P.translation : P.dictation; dpOut.textContent = tr ? P.english : P.original;
-    dpCap.textContent = tr ? P.liveTranslation : ""; dpStopKey.textContent = tr ? "⌥ ×2" : "⇧ ×2"; dpText.className = "t ph";
+    dpCap.textContent = tr ? P.liveTranslation : ""; dpStopKey.textContent = tr ? "⇧ ×2" : "⌥ ×2"; dpText.className = "t ph";
   }
   // one recording: keys → panel → live words → stop → result pasted, panel closes
   function record(tl, { mode, keys, keyLabel, said, result }) {
@@ -144,11 +144,11 @@ export function initDidunyDemo() {
   const demos = {
     dictate(tl) {
       title.textContent = S.titles.slack; scene.innerHTML = SCENES.slack;
-      record(tl, { mode: "dictate", keys: ["⇧", "⇧"], keyLabel: S.keys.shiftTwice, said: S.dictate, result: S.dictate });
+      record(tl, { mode: "dictate", keys: ["⌥", "⌥"], keyLabel: S.keys.optionTwice, said: S.dictate, result: S.dictate });
     },
     english(tl) {
       title.textContent = S.titles.term; scene.innerHTML = SCENES.term;
-      record(tl, { mode: "translate", keys: ["⌥", "⌥"], keyLabel: S.keys.optionTwice,
+      record(tl, { mode: "translate", keys: ["⇧", "⇧"], keyLabel: S.keys.shiftTwice,
         said: [["Перепиши тести логіна", "Rewrite the login tests"], ["на фікстури, без слипів.", "to use fixtures instead of sleeps."]],
         result: "Rewrite the login tests to use fixtures instead of sleeps." });
     },
