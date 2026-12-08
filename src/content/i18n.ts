@@ -124,6 +124,8 @@ export const ui = {
       release: "Реліз на GitHub",
       all: "Усі статті",
       draft: "Чернетка. Її не видно в блозі й пошуку, поки не змержено PR «Опублікувати».",
+      features: "Про що стаття",
+      forWindows: "для Windows",
     },
     updates: {
       title: "Апдейти",
@@ -327,6 +329,8 @@ export const ui = {
       release: "Release on GitHub",
       all: "All articles",
       draft: "Draft. It is not in the blog or in search until the Publish PR is merged.",
+      features: "What the article covers",
+      forWindows: "for Windows",
     },
     updates: {
       title: "Updates",

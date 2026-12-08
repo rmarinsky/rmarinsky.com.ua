@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import type { Locale } from "./i18n";
+import { didunyFeatures, didunyPlatforms, parseList, type DidunyFeature, type DidunyPlatform } from "./diduny-features";
 
 // Each product release can carry an `article.md` asset, written by the release-article skill,
 // and the GIFs its media slots name. The build reads those assets from GitHub; an hourly deploy picks up new ones.
@@ -9,8 +10,10 @@ const sources = [
   { product: "appcat", name: "AppCat", names: { uk: "AppCat", en: "AppCat" }, repo: "rmarinsky/AppCat" },
 ];
 
-/** "Дідуня реліз 2.28: <title>" / "Diduny release 2.28: <title>": the site adds the product and version. */
+/** "Дідуня реліз 2.28: <title>" / "Diduny release 2.28: <title>": the site adds the product and version.
+ * Windows releases (win-v*) keep the article's own title: it already says Windows. */
 function releaseTitle(source: (typeof sources)[number], tag: string, locale: Locale, title: string) {
+  if (tag.startsWith("win-v")) return title;
   const version = tag.replace(/^v/, "").split(".").slice(0, 2).join(".");
   return `${source.names[locale]} ${locale === "uk" ? "реліз" : "release"} ${version}: ${title}`;
 }
@@ -18,6 +21,10 @@ function releaseTitle(source: (typeof sources)[number], tag: string, locale: Loc
 export interface BlogArticle {
   title: string;
   summary: string;
+  /** The features the article is about (front matter `features:`), shown at the top and in JSON-LD. */
+  features: DidunyFeature[];
+  /** The systems the article is about (front matter `platforms:`); empty means the Mac. */
+  platforms: DidunyPlatform[];
   html: string;
   /** The article body as plain Markdown without media slots, for llms-full.txt. */
   text: string;
@@ -100,7 +107,14 @@ export function parseArticle(text: string, gifUrl: (name: string) => string | un
     if (!title) return null;
     const body = part.slice(front[0].length);
     const text = body.replace(/^\s*<!--[\s\S]*?-->\s*$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
-    return { title, summary: field("summary"), html: articleHtml(body, gifUrl), text };
+    return {
+      title,
+      summary: field("summary"),
+      features: parseList(field("features"), didunyFeatures, "features"),
+      platforms: parseList(field("platforms"), didunyPlatforms, "platforms"),
+      html: articleHtml(body, gifUrl),
+      text,
+    };
   };
   const uk = parse(match[1]);
   const en = parse(match[2]);
@@ -141,7 +155,9 @@ async function postsFor(source: (typeof sources)[number], headers: Record<string
     for (const locale of ["uk", "en"] as const) {
       copy[locale].title = releaseTitle(source, release.tag_name, locale, copy[locale].title);
     }
-    const slug = `${source.product}-${release.tag_name.replace(/^v/, "").replaceAll(".", "-")}`;
+    // v2.28.0 → diduny-2-28-0; win-v0.6.1 → diduny-windows-0-6-1.
+    const version = release.tag_name.replace(/^win-v/, "windows-").replace(/^v/, "");
+    const slug = `${source.product}-${version.replaceAll(".", "-")}`;
     posts.push({
       slug,
       published: publishedSlugs.has(slug),
