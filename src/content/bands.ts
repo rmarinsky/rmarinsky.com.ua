@@ -64,14 +64,14 @@ export type DemoName = "english" | "dictate" | "inplace" | "layout" | "meeting" 
 export const didunyStory: Record<Locale, { name: string; title: string; lead: string; tocLabel: string; plansLink: string; replay: string; steps: Array<{ demo: DemoName; title: string; body: string; how: string[] }> }> = {
   uk: {
     name: "Дідуня",
-    title: "Голос у текст і переклад у будь-якому застосунку на Mac",
+    title: "Голос у текст і переклад у будь-якому застосунку на Mac і Windows",
     lead: "Перекладає наживо й вставляє результат туди, де курсор. Записує зустрічі, пише нотатки, нагадує про дзвінки на весь екран.",
     tocLabel: "Функції",
     plansLink: "Тарифи",
     replay: "Ще раз",
     steps: [
-      { demo: "english", title: "Говориш українською, вставляється англійська", body: "Дідуня перекладає наживо, поки ти говориш: у панелі видно, як фраза стає англійською. Коли зупиняєш, готовий текст вставляється в поле, де стоїть курсор. Працює в терміналі, Slack, пошті, браузері.", how: ["key:⌥", "key:⌥", "двічі правий Option", "sep", "Diduny Cloud"] },
-      { demo: "dictate", title: "Диктування в будь-яке поле", body: "Те саме без перекладу: говориш, і текст зі знаками пунктуації вставляється туди, де курсор. Без окремого редактора й копіювання.", how: ["key:⇧", "key:⇧", "двічі правий Shift", "sep", "локально або в хмарі"] },
+      { demo: "english", title: "Говориш українською, вставляється англійська", body: "Дідуня перекладає наживо, поки ти говориш: у панелі видно, як фраза стає англійською. Коли зупиняєш, готовий текст вставляється в поле, де стоїть курсор. Працює в терміналі, Slack, пошті, браузері.", how: ["key:⇧", "key:⇧", "двічі правий Shift", "sep", "Diduny Cloud"] },
+      { demo: "dictate", title: "Диктування в будь-яке поле", body: "Те саме без перекладу: говориш, і текст зі знаками пунктуації вставляється туди, де курсор. Без окремого редактора й копіювання.", how: ["key:⌥", "key:⌥", "двічі правий Option", "sep", "локально або в хмарі"] },
       { demo: "inplace", title: "Переклад уже написаного", body: "Написав клієнту українською? Виділи текст, натисни клавіші, і переклад стане на місце оригіналу.", how: ["key:⌥", "key:⌘", "перекласти виділене"] },
       { demo: "layout", title: "Розкладка виправляється сама", body: "Почав друкувати, забувши перемкнути мову, і вийшло «Ghbdsn»? Дідуня помітить і замінить на «Привіт» без жодного натискання.", how: ["нічого натискати не треба"] },
       { demo: "meeting", title: "Нагадає про зустріч і сама її запише", body: "За дві хвилини до зустрічі в кутку зʼявляється банер. О початку він розгортається на весь екран, щоб ти не пропустив. Тиснеш «Приєднатися», і запис із перекладом в обидва боки вмикається сам.", how: ["календарі macOS", "sep", "key:⌘", "key:⌥", "key:M"] },
@@ -82,14 +82,14 @@ export const didunyStory: Record<Locale, { name: string; title: string; lead: st
   },
   en: {
     name: "Diduny",
-    title: "Voice to text and translation in any Mac app",
+    title: "Voice to text and translation in any app on Mac and Windows",
     lead: "Translates live and pastes the result where your cursor is. Records meetings, writes notes, and reminds you about calls full screen.",
     tocLabel: "Features",
     plansLink: "Plans",
     replay: "Replay",
     steps: [
-      { demo: "english", title: "Speak Ukrainian, paste English", body: "Diduny translates while you speak: the panel shows each phrase turn into English. When you stop, the finished text goes into the field under your cursor. Works in the terminal, Slack, mail and the browser.", how: ["key:⌥", "key:⌥", "right Option twice", "sep", "Diduny Cloud"] },
-      { demo: "dictate", title: "Dictation into any field", body: "The same without translation: speak, and punctuated text lands where your cursor is. No separate editor, no copy and paste.", how: ["key:⇧", "key:⇧", "right Shift twice", "sep", "local or cloud"] },
+      { demo: "english", title: "Speak Ukrainian, paste English", body: "Diduny translates while you speak: the panel shows each phrase turn into English. When you stop, the finished text goes into the field under your cursor. Works in the terminal, Slack, mail and the browser.", how: ["key:⇧", "key:⇧", "right Shift twice", "sep", "Diduny Cloud"] },
+      { demo: "dictate", title: "Dictation into any field", body: "The same without translation: speak, and punctuated text lands where your cursor is. No separate editor, no copy and paste.", how: ["key:⌥", "key:⌥", "right Option twice", "sep", "local or cloud"] },
       { demo: "inplace", title: "Translate what you already wrote", body: "Wrote to a client in Ukrainian? Select the text, press the keys, and the translation replaces the original.", how: ["key:⌥", "key:⌘", "translate selection"] },
       { demo: "layout", title: "Keyboard layout fixes itself", body: "Started typing in the wrong layout and got 'Ghbdsn'? Diduny notices and swaps it for «Привіт» without a keystroke.", how: ["nothing to press"] },
       { demo: "meeting", title: "Reminds you of a meeting and records it", body: "Two minutes before a meeting a banner appears in the corner. At the start it grows to full screen so you do not miss it. Press Join and recording with two-way translation starts by itself.", how: ["macOS calendars", "sep", "key:⌘", "key:⌥", "key:M"] },

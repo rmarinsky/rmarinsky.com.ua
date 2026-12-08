@@ -16,11 +16,28 @@ export interface DidunyDownload {
   megabytes: number;
 }
 
+/** One Windows release: a Setup.exe for each processor type. */
+export interface DidunyWindowsDownload {
+  /** "0.6.1", from the tag "win-v0.6.1". */
+  version: string;
+  x64: { url: string; megabytes: number };
+  arm64: { url: string; megabytes: number };
+}
+
+const windowsTagPrefix = "win-v";
+const windowsAssets = { x64: "Diduny-win-x64-Setup.exe", arm64: "Diduny-win-arm64-Setup.exe" } as const;
+
 // Used when the GitHub API does not answer during the build.
 const fallbackDownload: DidunyDownload = {
   tag: "v2.24.0",
   url: `${didunyRepoUrl}/releases/download/v2.24.0/Diduny-2.24.0.dmg`,
   megabytes: 56,
+};
+
+const fallbackWindows: DidunyWindowsDownload = {
+  version: "0.6.1",
+  x64: { url: `${didunyRepoUrl}/releases/download/win-v0.6.1/${windowsAssets.x64}`, megabytes: 102 },
+  arm64: { url: `${didunyRepoUrl}/releases/download/win-v0.6.1/${windowsAssets.arm64}`, megabytes: 96 },
 };
 
 const fallbackReleases: DidunyRelease[] = [
@@ -44,28 +61,53 @@ function headline(body: string, heading: string) {
   return section.match(/^### (.+)$/m)?.[1].trim() ?? "";
 }
 
-/** Latest .dmg and the last ten releases, read from GitHub when the site is built. */
-export async function getDidunyReleases(): Promise<{ download: DidunyDownload; releases: DidunyRelease[] }> {
+interface GitHubRelease {
+  tag_name: string;
+  published_at: string;
+  html_url: string;
+  body: string | null;
+  draft: boolean;
+  prerelease: boolean;
+  assets: Array<{ name: string; size: number; browser_download_url: string }>;
+}
+
+/** The newest published Windows release with both Setup.exe files. The browser script on the page uses the same rule. */
+function latestWindows(published: GitHubRelease[]): DidunyWindowsDownload | undefined {
+  for (const release of published) {
+    if (!release.tag_name.startsWith(windowsTagPrefix)) continue;
+    const x64 = release.assets.find((asset) => asset.name === windowsAssets.x64);
+    const arm64 = release.assets.find((asset) => asset.name === windowsAssets.arm64);
+    if (!x64 || !arm64) continue;
+    return {
+      version: release.tag_name.slice(windowsTagPrefix.length),
+      x64: { url: x64.browser_download_url, megabytes: Math.round(x64.size / 1e6) },
+      arm64: { url: arm64.browser_download_url, megabytes: Math.round(arm64.size / 1e6) },
+    };
+  }
+  return undefined;
+}
+
+/** Latest .dmg, latest Windows installers and the recent Mac releases, read from GitHub when the site is built. */
+export async function getDidunyReleases(): Promise<{
+  download: DidunyDownload;
+  windows: DidunyWindowsDownload;
+  releases: DidunyRelease[];
+}> {
   try {
-    const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=10`, {
+    // Mac releases come out often, so 50 keeps the latest Windows release in the list.
+    const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=50`, {
       headers: { Accept: "application/vnd.github+json" },
     });
     if (!response.ok) throw new Error(`GitHub releases: ${response.status}`);
-    const data = (await response.json()) as Array<{
-      tag_name: string;
-      published_at: string;
-      html_url: string;
-      body: string | null;
-      draft: boolean;
-      prerelease: boolean;
-      assets: Array<{ name: string; size: number; browser_download_url: string }>;
-    }>;
+    const data = (await response.json()) as GitHubRelease[];
     const published = data.filter((release) => !release.draft && !release.prerelease);
-    const latest = published.find((release) => release.assets.some((asset) => asset.name.endsWith(".dmg")));
+    const mac = published.filter((release) => !release.tag_name.startsWith(windowsTagPrefix));
+    const latest = mac.find((release) => release.assets.some((asset) => asset.name.endsWith(".dmg")));
     const dmg = latest?.assets.find((asset) => asset.name.endsWith(".dmg"));
     if (!latest || !dmg) throw new Error("GitHub releases: no .dmg asset");
 
-    const releases = published
+    const releases = mac
+      .slice(0, 10)
       .map((release) => ({
         tag: release.tag_name,
         date: release.published_at.slice(0, 10),
@@ -79,27 +121,45 @@ export async function getDidunyReleases(): Promise<{ download: DidunyDownload; r
 
     return {
       download: { tag: latest.tag_name, url: dmg.browser_download_url, megabytes: Math.round(dmg.size / 1e6) },
+      windows: latestWindows(published) ?? fallbackWindows,
       releases: releases.length > 0 ? releases : fallbackReleases,
     };
   } catch (error) {
     console.warn(`Diduny landing: using the fallback release data (${String(error)})`);
-    return { download: fallbackDownload, releases: fallbackReleases };
+    return { download: fallbackDownload, windows: fallbackWindows, releases: fallbackReleases };
   }
 }
 
 interface Feature {
   title: string;
+  /** The Mac shortcut. */
   keys?: string;
+  /** The Windows shortcut. Leave it out when the feature has no shortcut on Windows. */
+  winKeys?: string;
   body: string;
+  /** Not in the Windows app yet: Windows visitors see a "Mac only for now" mark. */
+  macOnly?: boolean;
 }
 
 interface LandingCopy {
   iconAlt: string;
   download: string;
+  downloadWindows: string;
   downloadShort: string;
+  downloadsTitle: string;
   megabytes: string;
   requirement: string;
+  requirementWindows: string;
   afterDownload: string;
+  /** Under the Windows button for an x64 visitor: the link to the Arm installer. */
+  armQuestion: string;
+  armLink: string;
+  /** For an Arm visitor: the link to the x64 installer. */
+  x64Question: string;
+  x64Link: string;
+  /** The Windows build is not signed yet, so SmartScreen warns. */
+  smartScreen: string;
+  macOnly: string;
   price: string;
   plans: string;
   benchTitle: string;
@@ -121,10 +181,20 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
   uk: {
     iconAlt: "Іконка Diduny",
     download: "Завантажити для Mac",
+    downloadWindows: "Завантажити для Windows",
     downloadShort: "Завантажити",
+    downloadsTitle: "Завантажити",
     megabytes: "МБ",
     requirement: "macOS 14 або новіша",
+    requirementWindows: "Windows 11",
     afterDownload: "Відкрий файл і перетягни Diduny в Програми.",
+    armQuestion: "Компʼютер на Arm (Snapdragon)?",
+    armLink: "Версія для Arm",
+    x64Question: "Процесор Intel чи AMD?",
+    x64Link: "Версія для x64",
+    smartScreen:
+      "Збірка ще без цифрового підпису, тож Windows може показати попередження. Натисни «More info», потім «Run anyway».",
+    macOnly: "Поки тільки на Mac",
     price: "Локальні моделі безкоштовні. У хмарі дві безкоштовні години щомісяця.",
     plans: "Тарифи",
     benchTitle: "Diduny друкує, поки ти говориш",
@@ -155,17 +225,20 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
         features: [
           {
             title: "Диктування",
-            keys: "правий ⇧ двічі",
+            keys: "правий ⌥ двічі",
+            winKeys: "правий Alt двічі",
             body: "Двічі натисни, скажи, натисни ще раз. Текст опиняється там, де курсор: у листі, в Slack, у терміналі, в Claude Code чи Codex.",
           },
           {
             title: "Промпти англійською",
-            keys: "правий ⌥ двічі",
+            keys: "правий ⇧ двічі",
+            winKeys: "правий Shift двічі",
             body: "Кажеш українською, вставляється англійською. Для Claude Code, Codex чи ChatGPT.",
           },
           {
             title: "Миттєвий переклад тексту",
             keys: "⌥ ⌘ двічі",
+            winKeys: "лівий Ctrl + Alt двічі",
             body: "Виділи те, що щойно ввів, і двічі натисни. Diduny замінить текст перекладом.",
           },
           {
@@ -180,16 +253,18 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
           {
             title: "Запис зустрічей без ботів",
             keys: "⌘ ⌥ M",
-            body: "Ніхто зайвий не заходить у дзвінок, Diduny пише звук прямо з Mac. Транскрипт іде наживо. З локальною моделлю аудіо й текст лишаються тільки на твоєму Mac.",
+            winKeys: "Ctrl + Alt + M",
+            body: "Ніхто зайвий не заходить у дзвінок, Diduny пише звук прямо з компʼютера. Транскрипт іде наживо. З локальною моделлю аудіо й текст лишаються тільки на твоєму компʼютері.",
           },
           {
             title: "Миттєвий переклад зустрічей",
             keys: "⌘ ⌥ ⇧ M",
             body: "Скільки б мов не звучало на дзвінку, ти читаєш усе своєю.",
           },
-          { title: "Нотатки зустрічі", body: "Після зустрічі Diduny пише підсумок, рішення і хто що має зробити." },
+          { title: "Нотатки зустрічі", body: "Після зустрічі Diduny пише підсумок, рішення і хто що має зробити.", macOnly: true },
           {
             title: "Не пропустиш зустріч",
+            macOnly: true,
             body: "Diduny читає твій календар. Коли зустріч починається, нагадування стає на весь екран і тримається, доки ти не приєднаєшся.",
           },
         ],
@@ -200,16 +275,18 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
           {
             title: "Файли і YouTube",
             keys: "⇧ ⌘ B",
+            winKeys: "Ctrl + Shift + B",
             body: "Кинь аудіо, відео чи посилання на YouTube і отримаєш текст. Можна одразу пачкою.",
           },
           {
             title: "Буфер обміну",
             keys: "⌘ ⌥ H",
+            winKeys: "Ctrl + Alt + H",
             body: "Diduny зберігає те, що ти копіював і диктував. Нічого не загубиться, знайдеш і вставиш ще раз.",
           },
           {
             title: "Скіл для агентів",
-            body: "Claude Code чи Codex читають твої зустрічі й нотатки через Diduny на цьому Mac. Скіл ставиться разом із застосунком.",
+            body: "Claude Code чи Codex читають твої зустрічі й нотатки через Diduny на цьому компʼютері. Скіл ставиться разом із застосунком.",
           },
         ],
       },
@@ -222,10 +299,19 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
   en: {
     iconAlt: "Diduny icon",
     download: "Download for Mac",
+    downloadWindows: "Download for Windows",
     downloadShort: "Download",
+    downloadsTitle: "Download",
     megabytes: "MB",
     requirement: "macOS 14 or later",
+    requirementWindows: "Windows 11",
     afterDownload: "Open the file and drag Diduny into Applications.",
+    armQuestion: "An Arm PC (Snapdragon)?",
+    armLink: "Arm version",
+    x64Question: "Intel or AMD processor?",
+    x64Link: "x64 version",
+    smartScreen: "The build is not signed yet, so Windows may show a warning. Click More info, then Run anyway.",
+    macOnly: "Mac only for now",
     price: "Local models are free. The cloud includes two free hours a month.",
     plans: "Plans",
     benchTitle: "Diduny types while you talk",
@@ -256,17 +342,20 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
         features: [
           {
             title: "Dictation",
-            keys: "right ⇧ twice",
+            keys: "right ⌥ twice",
+            winKeys: "right Alt twice",
             body: "Press twice, talk, press again. The text lands where your cursor is: in an email, in Slack, in the terminal, in Claude Code or Codex.",
           },
           {
             title: "Prompts in English",
-            keys: "right ⌥ twice",
+            keys: "right ⇧ twice",
+            winKeys: "right Shift twice",
             body: "You speak Ukrainian, English text is inserted. For Claude Code, Codex or ChatGPT.",
           },
           {
             title: "Instant text translation",
             keys: "⌥ ⌘ twice",
+            winKeys: "left Ctrl + Alt twice",
             body: "Select what you just typed and press twice. Diduny replaces the text with its translation.",
           },
           {
@@ -281,16 +370,18 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
           {
             title: "Meeting recording without bots",
             keys: "⌘ ⌥ M",
-            body: "Nobody extra joins the call, Diduny records the sound straight from your Mac. The transcript appears live. With a local model the audio and the text stay on your Mac only.",
+            winKeys: "Ctrl + Alt + M",
+            body: "Nobody extra joins the call, Diduny records the sound straight from your computer. The transcript appears live. With a local model the audio and the text stay on your computer only.",
           },
           {
             title: "Instant meeting translation",
             keys: "⌘ ⌥ ⇧ M",
             body: "However many languages are spoken on the call, you read all of it in yours.",
           },
-          { title: "Meeting notes", body: "After the meeting Diduny writes the summary, the decisions and who does what." },
+          { title: "Meeting notes", body: "After the meeting Diduny writes the summary, the decisions and who does what.", macOnly: true },
           {
             title: "You will not miss a meeting",
+            macOnly: true,
             body: "Diduny reads your calendar. When a meeting starts, the reminder takes the whole screen and stays until you join.",
           },
         ],
@@ -301,16 +392,18 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
           {
             title: "Files and YouTube",
             keys: "⇧ ⌘ B",
+            winKeys: "Ctrl + Shift + B",
             body: "Drop audio, video or a YouTube link and get the text. Several at once works too.",
           },
           {
             title: "Clipboard",
             keys: "⌘ ⌥ H",
+            winKeys: "Ctrl + Alt + H",
             body: "Diduny keeps what you copied and dictated. Nothing gets lost, you find it and paste it again.",
           },
           {
             title: "A skill for agents",
-            body: "Claude Code or Codex read your meetings and notes through Diduny on this Mac. The skill is installed together with the app.",
+            body: "Claude Code or Codex read your meetings and notes through Diduny on this computer. The skill is installed together with the app.",
           },
         ],
       },
