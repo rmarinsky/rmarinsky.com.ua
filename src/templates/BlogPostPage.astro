@@ -6,6 +6,7 @@ import { absoluteLocalizedUrl, localizedPath, ui, type Locale } from "../content
 import type { BlogPost } from "../content/blog";
 import { formatUpdateDate } from "../content/updates";
 import { site } from "../content/site";
+import { didunyFeatures, didunyPlatforms } from "../content/diduny-features";
 
 interface Props {
   post: BlogPost;
@@ -16,6 +17,18 @@ const { post, locale } = Astro.props;
 const t = ui[locale].blog;
 const copy = post.copy[locale];
 const path = post.published ? `/blog/${post.slug}/` : `/blog/drafts/${post.slug}/`;
+const isWindows = post.tag.startsWith("win-v");
+const version = isWindows ? `${t.forWindows} ${post.tag.slice("win-v".length)}` : post.tag;
+const features = copy.features.map((key) => ({ key, label: didunyFeatures[key][locale] }));
+const platforms = copy.platforms.length ? copy.platforms : (["mac"] as const);
+// The features also go to search engines: keywords and the app the article is about, with its feature list.
+const productJsonLd = {
+  "@type": "SoftwareApplication",
+  name: post.productName,
+  applicationCategory: "ProductivityApplication",
+  operatingSystem: platforms.map((platform) => didunyPlatforms[platform].schema).join(", "),
+  ...(features.length ? { featureList: features.map((feature) => feature.label) } : {}),
+};
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -25,6 +38,8 @@ const articleJsonLd = {
   inLanguage: locale === "uk" ? "uk-UA" : "en",
   author: { "@id": `${site.url}/#person` },
   mainEntityOfPage: absoluteLocalizedUrl(path, locale),
+  ...(post.product === "diduny" ? { about: productJsonLd } : {}),
+  ...(features.length ? { keywords: features.map((feature) => feature.label).join(", ") } : {}),
 };
 ---
 
@@ -42,9 +57,15 @@ const articleJsonLd = {
     <section class={`update-hero tone-${post.product}`}>
       <div class="container update-hero-inner">
         <div class="section-header">
-          <span class="eyebrow">{formatUpdateDate(post.date, locale === "uk" ? "uk-UA" : "en-US")} · {post.productName} {post.tag}</span>
+          <span class="eyebrow">{formatUpdateDate(post.date, locale === "uk" ? "uk-UA" : "en-US")} · {post.productName} {version}</span>
           <h1>{copy.title}</h1>
           <p class="lead">{copy.summary}</p>
+          {features.length > 0 && (
+            <div class="blog-features">
+              <h2>{t.features}</h2>
+              <ul>{features.map((feature) => <li>{feature.label}</li>)}</ul>
+            </div>
+          )}
           <div class="button-row">
             <a class="button" href={post.releaseUrl}>{t.release}</a>
             <a class="button" href={localizedPath("/blog/", locale)}>{t.all}</a>

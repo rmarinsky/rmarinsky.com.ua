@@ -1137,6 +1137,30 @@ h3 {
   padding-left: 20px;
 }
 
+.blog-features {
+  margin-top: 20px;
+}
+
+.blog-features h2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.blog-features ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-features li {
+  font-size: 15px;
+}
+
 .blog-media {
   display: block;
   width: 100%;
