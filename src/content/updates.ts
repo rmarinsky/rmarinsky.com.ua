@@ -49,7 +49,6 @@ export const updates: ProductUpdate[] = [
         label: { uk: "Реліз Windows 0.6.1", en: "Windows 0.6.1 release" },
         href: "https://github.com/rmarinsky/Diduny/releases/tag/win-v0.6.1",
       },
-      { label: { uk: "Завантажити", en: "Download" }, href: "https://rmarinsky.com.ua/diduny/#diduny-download" },
     ],
     copy: {
       uk: {

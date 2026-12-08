@@ -94,8 +94,8 @@ export async function getDidunyReleases(): Promise<{
   releases: DidunyRelease[];
 }> {
   try {
-    // Mac releases come out often, so 50 keeps the latest Windows release in the list.
-    const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=50`, {
+    // Mac releases come out often; 100 (the API maximum) keeps the latest Windows release in the list.
+    const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, {
       headers: { Accept: "application/vnd.github+json" },
     });
     if (!response.ok) throw new Error(`GitHub releases: ${response.status}`);

@@ -80,7 +80,9 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
             <article class="step" id={`f-${step.demo}`} data-demo={step.demo}>
               <h2>{step.title}</h2>
               <p>{step.body}</p>
-              <div class="how">{step.how.map((part) => part === "sep" ? <span class="sep">·</span> : part.startsWith("key:") ? <span class="key">{part.slice(4)}</span> : <span>{part}</span>)}</div>
+              {[{ os: "mac", parts: step.how }, { os: "windows", parts: step.winHow ?? step.how }].map(({ os, parts }) => (
+                <div class="how" data-for-os={os}>{parts.map((part) => part === "sep" ? <span class="sep">·</span> : part.startsWith("key:") ? <span class="key">{part.slice(4)}</span> : <span>{part}</span>)}</div>
+              ))}
             </article>
           ))}
         </div>
@@ -197,7 +199,7 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
   if (landing) {
     const { megabytes, requirement, requirementWindows } = landing.dataset;
     const mb = (asset: Asset) => `${Math.round(asset.size / 1e6)} ${megabytes}`;
-    fetch("https://api.github.com/repos/rmarinsky/Diduny/releases?per_page=50")
+    fetch("https://api.github.com/repos/rmarinsky/Diduny/releases?per_page=100")
       .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
       .then((list: Release[]) => {
         const published = list.filter((release) => !release.draft && !release.prerelease);
