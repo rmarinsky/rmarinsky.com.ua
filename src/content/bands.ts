@@ -61,11 +61,12 @@ export const homeCopy = {
 
 export type DemoName = "english" | "dictate" | "inplace" | "layout" | "meeting" | "detect" | "notes" | "telegram";
 
-export const didunyStory: Record<Locale, { name: string; title: string; lead: string; tocLabel: string; plansLink: string; replay: string; steps: Array<{ demo: DemoName; title: string; body: string; how: string[]; winHow?: string[] }> }> = {
+export const didunyStory: Record<Locale, { name: string; title: string; lead: string; winLead: string; tocLabel: string; plansLink: string; replay: string; steps: Array<{ demo: DemoName; title: string; body: string; how: string[]; winHow?: string[] }> }> = {
   uk: {
     name: "Дідуня",
     title: "Голос у текст і переклад у будь-якому застосунку на Mac і Windows",
     lead: "Перекладає наживо й вставляє результат туди, де курсор. Записує зустрічі, пише нотатки, нагадує про дзвінки на весь екран.",
+    winLead: "Перекладає наживо й вставляє результат туди, де курсор. Записує зустрічі й перекладає їх наживо. Нотатки й нагадування про дзвінки поки тільки на Mac.",
     tocLabel: "Функції",
     plansLink: "Тарифи",
     replay: "Ще раз",
@@ -84,6 +85,7 @@ export const didunyStory: Record<Locale, { name: string; title: string; lead: st
     name: "Diduny",
     title: "Voice to text and translation in any app on Mac and Windows",
     lead: "Translates live and pastes the result where your cursor is. Records meetings, writes notes, and reminds you about calls full screen.",
+    winLead: "Translates live and pastes the result where your cursor is. Records meetings and translates them live. Notes and call reminders are Mac only for now.",
     tocLabel: "Features",
     plansLink: "Plans",
     replay: "Replay",

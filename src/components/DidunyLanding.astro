@@ -56,7 +56,8 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
       <div>
         <div class="name"><img src="/images/logos/diduny.png" alt={t.iconAlt} width="56" height="56" />{story.name}</div>
         <h1>{story.title}</h1>
-        <p>{story.lead}</p>
+        <p data-for-os="mac">{story.lead}</p>
+        <p data-for-os="windows">{story.winLead}</p>
         <div class="actions dd-hero-actions">
           <a class="btn" href={download.url} data-dd-download="mac" data-for-os="mac"><OsIcon os="mac" size={18} />{t.download}</a>
           <a class="btn" href={windows.x64.url} data-dd-download="x64" data-for-os="windows" data-for-arch="x64"><OsIcon os="windows" size={18} />{t.downloadWindows}</a>
