@@ -1,5 +1,5 @@
 import { absoluteLocalizedUrl, type Locale } from "./i18n";
-import { publishedPosts } from "./blog";
+import { getBlogPosts } from "./blog";
 import { sortedUpdates } from "./updates";
 
 function escapeXml(value: string) {
@@ -49,7 +49,7 @@ export function updatesFeed(locale: Locale) {
 
 export async function blogFeed(locale: Locale) {
   const title = locale === "uk" ? "Roman Marinsky - блог" : "Roman Marinsky - blog";
-  const items = (await publishedPosts())
+  const items = (await getBlogPosts())
     .map((post) => {
       const link = absoluteLocalizedUrl(`/blog/${post.slug}/`, locale);
       return `

@@ -16,7 +16,7 @@ interface Props {
 const { post, locale } = Astro.props;
 const t = ui[locale].blog;
 const copy = post.copy[locale];
-const path = post.published ? `/blog/${post.slug}/` : `/blog/drafts/${post.slug}/`;
+const path = `/blog/${post.slug}/`;
 const isWindows = post.tag.startsWith("win-v");
 const version = isWindows ? `${t.forWindows} ${post.tag.slice("win-v".length)}` : post.tag;
 const features = copy.features.map((key) => ({ key, label: didunyFeatures[key][locale] }));
@@ -48,12 +48,10 @@ const articleJsonLd = {
   title={copy.title}
   description={copy.summary}
   type="article"
-  jsonLd={post.published ? [articleJsonLd] : []}
-  robots={post.published ? undefined : "noindex, nofollow"}
+  jsonLd={[articleJsonLd]}
 >
   <Header locale={locale} />
   <main>
-    {!post.published && <p class="blog-draft-note">{t.draft}</p>}
     <section class={`update-hero tone-${post.product}`}>
       <div class="container update-hero-inner">
         <div class="section-header">

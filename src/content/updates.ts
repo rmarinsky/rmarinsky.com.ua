@@ -98,7 +98,6 @@ export const updates: ProductUpdate[] = [
 
 export const sortedUpdates = [...updates].sort((a, b) => b.date.localeCompare(a.date));
 
-export const latestUpdate = sortedUpdates[0];
 
 export function getUpdate(slug: string) {
   return updates.find((update) => update.slug === slug);

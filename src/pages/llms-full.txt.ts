@@ -1,4 +1,4 @@
-import { publishedPosts } from "../content/blog";
+import { getBlogPosts } from "../content/blog";
 import { absoluteLocalizedUrl } from "../content/i18n";
 import { localizedProducts, productCapabilities, type Product } from "../content/products";
 import { builder, site } from "../content/site";
@@ -118,7 +118,7 @@ ${en.faq.map((item) => `  - Q: ${item.question}\n    A: ${item.answer}`).join("\
 }
 
 export async function GET() {
-  const articles = (await publishedPosts())
+  const articles = (await getBlogPosts())
     .map(
       (post) => `## Blog article: ${post.copy.en.title}
 

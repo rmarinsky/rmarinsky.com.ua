@@ -5,12 +5,12 @@ import DidunyDemo from "../components/bands/DidunyDemo.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Layout from "../components/Layout.astro";
-import UpdateCard from "../components/UpdateCard.astro";
 import { homeCopy } from "../content/bands";
 import { didunyLandingCopy, getDidunyReleases } from "../content/diduny-landing";
 import { localizedPath, ui, type Locale } from "../content/i18n";
 import { localizedProducts } from "../content/products";
-import { latestUpdate } from "../content/updates";
+import { getBlogPosts } from "../content/blog";
+import { formatUpdateDate } from "../content/updates";
 
 interface Props {
   locale: Locale;
@@ -25,6 +25,11 @@ const products = localizedProducts(locale);
 const product = (slug: string) => products.find((item) => item.slug === slug)!;
 const [diduny, appcat, papuga, sidebarny, wayforpay, ukraine] = ["diduny", "appcat", "papuga", "sidebarny", "wayforpay-mcp", "ukraine-com-ua-mcp"].map(product);
 const page = (slug: string) => localizedPath(`/${slug}/`, locale);
+const posts = await getBlogPosts();
+const latestPosts = posts.slice(0, 3);
+// The newest article about the Mac app, for the line under the version in the Diduny band.
+const didunyPost = posts.find((post) => post.product === "diduny" && post.tag.startsWith("v"));
+const didunyVersion = didunyPost?.tag.slice(1).split(".").slice(0, 2).join(".");
 ---
 
 <Layout locale={locale} title={t.seoTitle} description={t.seoDescription}>
@@ -50,6 +55,7 @@ const page = (slug: string) => localizedPath(`/${slug}/`, locale);
           <h2><img src="/images/logos/diduny.png" alt="" />{diduny.name}</h2>
           <p>{c.diduny}</p>
           <p class="meta">{download.tag} · {download.megabytes} {dl.megabytes} · {dl.requirement}. {dl.price}</p>
+          {didunyPost && <p class="meta"><a href={page(`blog/${didunyPost.slug}`)}>{c.didunyNew} {didunyVersion}</a></p>}
           <div class="actions">
             <a class="btn" href={download.url}>{c.didunyDownload}</a>
             <a class="more" href={page("diduny")}>{c.didunyAll}</a>
@@ -74,22 +80,30 @@ const page = (slug: string) => localizedPath(`/${slug}/`, locale);
     </div>
 
     <div class="wrap">
+      {latestPosts.length > 0 && (
+        <section class="latest" id="updates">
+          <div class="latest-head">
+            <h2>{t.latestTitle}</h2>
+            <a href={localizedPath("/blog/", locale)}>{ui[locale].blog.all}</a>
+          </div>
+          <div class="latest-list">
+            {latestPosts.map((post) => (
+              <article>
+                <p>{formatUpdateDate(post.date, locale === "uk" ? "uk-UA" : "en-US")}</p>
+                <h3><a href={page(`blog/${post.slug}`)}>{post.copy[locale].title}</a></h3>
+                <p>{post.copy[locale].summary}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section class="tools">
         <div id="extension" style="border-color:var(--sidebarny)"><h3><img src="/images/logos/sidebarny.png" alt="" />{sidebarny.name}</h3><p>{c.tools.sidebarny}</p><a href={page("sidebarny")}>{c.tools.more}</a></div>
         <div id="mcp" style="border-color:var(--text)"><h3>{wayforpay.name}</h3><p>{c.tools.wayforpay}</p><a href={page("wayforpay-mcp")}>{c.tools.more}</a></div>
         <div style="border-color:var(--text)"><h3>{ukraine.name}</h3><p>{c.tools.ukraine}</p><a href={page("ukraine-com-ua-mcp")}>{c.tools.more}</a></div>
       </section>
       <p class="papuga-note" id="papuga"><img src="/images/logos/papuga.png" alt="" /><span>{c.papuga} <a href={page("papuga")}>{papuga.name}</a></span></p>
-
-      {latestUpdate && (
-        <section class="latest" id="updates">
-          <div class="latest-head">
-            <h2>{t.latestTitle}</h2>
-            <a href={localizedPath("/updates/", locale)}>{t.allUpdates}</a>
-          </div>
-          <UpdateCard update={latestUpdate} locale={locale} />
-        </section>
-      )}
 
       <section class="about" id="about">
         <h2>{c.aboutTitle}</h2>
