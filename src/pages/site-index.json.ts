@@ -1,11 +1,11 @@
 import { absoluteLocalizedUrl } from "../content/i18n";
 import { localizedProducts, productCapabilities } from "../content/products";
 import { builder, site } from "../content/site";
-import { publishedPosts } from "../content/blog";
+import { getBlogPosts } from "../content/blog";
 import { sortedUpdates } from "../content/updates";
 
 export async function GET() {
-  const posts = await publishedPosts();
+  const posts = await getBlogPosts();
   const ukProducts = localizedProducts("uk");
   const enProducts = localizedProducts("en");
 

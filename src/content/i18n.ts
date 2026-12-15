@@ -85,8 +85,7 @@ export const ui = {
       seoTitle: "Диктування, транскрипція, маршрутизація посилань і утиліти для Mac",
       seoDescription:
         "Знайди macOS застосунок для диктування й транскрипції зустрічей, вибору браузера, виправлення розкладки, AI у Chrome та безпечних MCP інтеграцій.",
-      latestTitle: "Що стало менше бісити",
-      allUpdates: "Всі апдейти",
+      latestTitle: "Що нового",
     },
     product: {
       breadcrumbs: "Продукти",
@@ -123,7 +122,6 @@ export const ui = {
       empty: "Статей ще немає.",
       release: "Реліз на GitHub",
       all: "Усі статті",
-      draft: "Чернетка. Її не видно в блозі й пошуку, поки не змержено PR «Опублікувати».",
       features: "Про що стаття",
       forWindows: "для Windows",
     },
@@ -290,8 +288,7 @@ export const ui = {
       seoTitle: "Mac Dictation, Meeting Transcription, Link Routing & Utilities",
       seoDescription:
         "Find a macOS app for dictation and meeting transcription, browser selection, keyboard layout fixes, AI beside Chrome pages, and guarded MCP integrations.",
-      latestTitle: "What got less annoying",
-      allUpdates: "All updates",
+      latestTitle: "What's new",
     },
     product: {
       breadcrumbs: "Products",
@@ -328,7 +325,6 @@ export const ui = {
       empty: "No articles yet.",
       release: "Release on GitHub",
       all: "All articles",
-      draft: "Draft. It is not in the blog or in search until the Publish PR is merged.",
       features: "What the article covers",
       forWindows: "for Windows",
     },

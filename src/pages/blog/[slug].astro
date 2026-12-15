@@ -1,13 +1,13 @@
 ---
 import BlogPostPage from "../../templates/BlogPostPage.astro";
-import { publishedPosts, type BlogPost } from "../../content/blog";
+import { getBlogPosts, type BlogPost } from "../../content/blog";
 
 interface Props {
   post: BlogPost;
 }
 
 export async function getStaticPaths() {
-  const posts = await publishedPosts();
+  const posts = await getBlogPosts();
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 

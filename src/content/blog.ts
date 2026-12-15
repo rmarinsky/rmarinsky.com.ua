@@ -1,9 +1,8 @@
-import { readFileSync } from "node:fs";
 import type { Locale } from "./i18n";
 import { didunyFeatures, didunyPlatforms, parseList, type DidunyFeature, type DidunyPlatform } from "./diduny-features";
 
 // Each product release can carry an `article.md` asset, written by the release-article skill,
-// and the GIFs its media slots name. The build reads those assets from GitHub; an hourly deploy picks up new ones.
+// and the GIFs its media slots name. The build reads those assets from GitHub; the product release starts a deploy.
 const sources = [
   { product: "diduny", name: "Diduny", names: { uk: "Дідуня", en: "Diduny" }, repo: "rmarinsky/Diduny" },
   { product: "papuga", name: "Papuga", names: { uk: "Папуга", en: "Papuga" }, repo: "rmarinsky/papuga" },
@@ -37,15 +36,8 @@ export interface BlogPost {
   tag: string;
   date: string;
   releaseUrl: string;
-  /** False: a draft at /blog/drafts/<slug>/, noindex, in no list. Merging the publish PR adds the slug to blog-published.json. */
-  published: boolean;
   copy: Record<Locale, BlogArticle>;
 }
-
-// Read from the project root, so the Astro build and the publish workflow see the same file.
-const publishedSlugs = new Set<string>(
-  JSON.parse(readFileSync(`${process.cwd()}/src/content/blog-published.json`, "utf8")) as string[],
-);
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -160,7 +152,6 @@ async function postsFor(source: (typeof sources)[number], headers: Record<string
     const slug = `${source.product}-${version.replaceAll(".", "-")}`;
     posts.push({
       slug,
-      published: publishedSlugs.has(slug),
       product: source.product,
       productName: source.name,
       tag: release.tag_name,
@@ -188,12 +179,4 @@ export function getBlogPosts() {
       .sort((a, b) => b.date.localeCompare(a.date));
   })();
   return cache;
-}
-
-export async function publishedPosts() {
-  return (await getBlogPosts()).filter((post) => post.published);
-}
-
-export async function draftPosts() {
-  return (await getBlogPosts()).filter((post) => !post.published);
 }

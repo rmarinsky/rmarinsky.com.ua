@@ -1,7 +1,7 @@
 import { absoluteLocalizedUrl } from "../content/i18n";
 import { localizedProducts, productCapabilities } from "../content/products";
 import { builder, site } from "../content/site";
-import { publishedPosts } from "../content/blog";
+import { getBlogPosts } from "../content/blog";
 import { sortedUpdates } from "../content/updates";
 
 export async function GET() {
@@ -44,7 +44,7 @@ export async function GET() {
     )
     .join("\n");
 
-  const blogBlock = (await publishedPosts())
+  const blogBlock = (await getBlogPosts())
     .map((post) =>
       [
         `- ${post.copy.en.title} (${post.productName} ${post.tag})`,

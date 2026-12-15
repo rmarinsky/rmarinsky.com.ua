@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # The blog reads article.md assets of product releases; an hourly build picks up new ones.
+  # The blog reads article.md assets of product releases. A product release starts this workflow (workflow_dispatch);
+  # the hourly build is the fallback.
   schedule:
     - cron: "17 * * * *"
 
