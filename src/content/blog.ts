@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import type { Locale } from "./i18n";
-import { didunyFeatures, didunyPlatforms, parseList, type DidunyFeature, type DidunyPlatform } from "./diduny-features";
+import { didunyFeatures, didunyPlatforms, parseList, type DidunyFeature, type DidunyPlatform } from "./diduny-features.ts";
 
 // Each product release can carry an `article.md` asset, written by the release-article skill,
 // and the GIFs its media slots name. The build reads those assets from GitHub; an hourly deploy picks up new ones.
