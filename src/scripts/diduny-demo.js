@@ -32,9 +32,9 @@ export function initDidunyDemo() {
 
   const R = S.rec;
   const SCENES = {
-    slack: `<div class="msg"><div class="av">${esc(S.slack.initials)}</div><div><div class="who">${esc(S.slack.who)}<span>10:42</span></div>${esc(S.slack.ask)}</div></div><div class="compose" id="dCompose" aria-live="polite"><span class="caret"></span></div><div class="keys" id="dKeys"></div>`,
+    slack: (m = S.slack) => `<div class="msg"><div class="av">${esc(m.initials)}</div><div><div class="who">${esc(m.who)}<span>10:42</span></div>${esc(m.ask)}</div></div><div class="compose" id="dCompose" aria-live="polite"><span class="caret"></span></div><div class="keys" id="dKeys"></div>`,
     rec: `<div class="rec"><div class="rec-list"><div class="on">${esc(R.meeting)}<small>${esc(R.meetingWhen)}</small></div><div>${esc(R.call)}<small>${esc(R.callWhen)}</small></div><div>${esc(R.note)}<small>${esc(R.noteWhen)}</small></div></div><div class="rec-main"><h4>${esc(R.meeting)}</h4><div class="rec-meta">${esc(R.meta)}</div><div class="notes-h">${esc(R.notes)}<span><i>${esc(R.copy)}</i><i>${esc(R.more)} ⌄</i></span></div><div class="notes-prog" id="nProg"><span class="n-ring"></span>${esc(R.writing)}</div><div id="nBody" hidden><div class="notes-sec"><b>${esc(R.decisions)}</b><ul><li>${esc(R.decision)}<small>03:12</small></li></ul></div><div class="notes-sec"><b>${esc(R.actions)}</b><ul><li>${esc(R.action1)}</li><li>${esc(R.action2)}</li></ul></div><div class="notes-sec"><b>${esc(R.questions)}</b><ul><li>${esc(R.question)}</li></ul></div><div class="notes-foot">${esc(R.disclaimer)}</div></div></div></div>`,
-    tg: `<div class="tg"><div class="b me" id="tgVoice" hidden><div class="fw">${esc(S.tg.forwarded)}</div><div class="voice"><span class="play">▶</span><span class="wv">${Array.from({ length: 26 }, (_, i) => `<i style="height:${4 + Math.round(Math.abs(Math.sin(i * 1.7)) * 16)}px"></i>`).join("")}</span><small>0:42</small></div></div><div class="typing" id="tgTyping" hidden>${esc(S.tg.typing)}</div><div class="b" id="tgReply" hidden>${esc(S.tg.reply)}</div></div>`,
+    tg: `<div class="tg"><div class="b me" id="tgVoice" hidden><div class="fw">${esc(S.tg.forwarded)}</div><div class="voice"><span class="play">▶</span><span class="wv">${Array.from({ length: 26 }, (_, i) => `<i style="height:${4 + Math.round(Math.abs(Math.sin(i * 1.7)) * 16)}px"></i>`).join("")}</span><small>0:42</small></div></div><div class="b" id="tgReply" hidden><div class="q">${esc(S.tg.voice)}</div>${esc(S.tg.reply)}<div class="tg-btn">${esc(S.tg.copy)}</div></div></div>`,
     call: `<div class="call"><div class="tile" id="tA"><div class="av" style="background:#5f6368">AM</div><span>Alex Müller</span></div><div class="tile" id="tJ"><div class="av" style="background:#7b6f5d">JW</div><span>Jana Weiss</span></div><div class="tile"><div class="av" style="background:#8a4a5a">РМ</div><span>${esc(S.you)}</span></div></div>`,
     term: '<div class="term"><div><span class="dim">~/web %</span> claude</div><div class="dim">Claude Code · ~/web</div><div class="prompt">&gt; <span id="dCompose" aria-live="polite"><span class="caret"></span></span></div><div class="keys" id="dKeys" style="color:#8e8e93"></div></div>',
   };
@@ -73,7 +73,7 @@ export function initDidunyDemo() {
       if (orig) tl.at(t, () => { d.textContent = tr; d.animate([{ opacity: 0, filter: "blur(2px)" }, { opacity: 1, filter: "none" }], { duration: ms(220), easing: OUT }); dpText.parentNode.scrollTop = 1e4; });
       t += orig ? 700 : 400;
     });
-    wave(tl, start, t); timer(tl, start, t);
+    wave(tl, start, t + 2400); timer(tl, start, t + 2400);
     tl.at(t, () => root.querySelectorAll(".call .tile").forEach((x) => x.classList.remove("talk")));
     return t;
   }
@@ -100,10 +100,10 @@ export function initDidunyDemo() {
   function setupPanel(mode) {
     dpSeg.hidden = mode !== "record"; dpOutField.hidden = mode === "record";
     dpText.className = "t"; dpText.innerHTML = ""; dpTimer.textContent = "0:00"; status(P.starting);
-    if (mode === "record") { dpIcon.innerHTML = ICON.rec; dpTitle.textContent = P.meetingRecording; dpCap.textContent = ""; dpStopKey.textContent = "⌘⌥M"; return; }
+    if (mode === "record") { dpIcon.innerHTML = ICON.rec; dpTitle.textContent = P.meetingRecording; dpCap.textContent = ""; dpStopKey.textContent = "⌥⌘M"; return; }
     if (mode === "meeting") {
       dpIcon.innerHTML = ICON.globe; dpTitle.textContent = P.meetingTranslation; dpOutLabel.textContent = P.between; dpOut.textContent = "EN ↔ UK";
-      dpCap.innerHTML = `<a>${esc(P.hideOriginal)}</a>`; dpStopKey.textContent = "⌘⌥M"; return;
+      dpCap.innerHTML = `<a>${esc(P.hideOriginal)}</a>`; dpStopKey.textContent = "⌥⌘M"; return;
     }
     const tr = mode === "translate";
     dpOutLabel.textContent = P.result; dpIcon.innerHTML = tr ? ICON.globe : ICON.mic;
@@ -123,9 +123,9 @@ export function initDidunyDemo() {
     tl.at(stopAt + 120, () => dpStop.classList.add("press"));
     tl.at(stopAt + 220, () => { dpStop.classList.remove("press"); status(mode === "translate" ? P.formatting : P.finalizing); });
     const doneAt = stopAt + (mode === "translate" ? 500 : 700);
-    tl.at(doneAt, () => status(P.complete, "ok"));
-    tl.at(doneAt + 900, () => {
-      panel.classList.remove("on");
+    tl.at(doneAt, () => { status(P.complete, "ok"); el("dKeys").innerHTML = ""; });
+    tl.at(doneAt + 500, () => panel.classList.remove("on"));
+    tl.at(doneAt + 750, () => {
       el("dCompose").innerHTML = `<span class="fix">${esc(result)}</span><span class="caret"></span>`;
       el("dKeys").innerHTML = `<span>${esc(mode === "translate" ? S.keys.pastedEnglish : S.keys.pasted)}</span>`;
     });
@@ -143,17 +143,17 @@ export function initDidunyDemo() {
 
   const demos = {
     dictate(tl) {
-      title.textContent = S.titles.slack; scene.innerHTML = SCENES.slack;
+      title.textContent = S.titles.slack; scene.innerHTML = SCENES.slack();
       record(tl, { mode: "dictate", keys: ["⌥", "⌥"], keyLabel: S.keys.optionTwice, said: S.dictate, result: S.dictate });
     },
     english(tl) {
       title.textContent = S.titles.term; scene.innerHTML = SCENES.term;
       record(tl, { mode: "translate", keys: ["⇧", "⇧"], keyLabel: S.keys.shiftTwice,
-        said: [["Перепиши тести логіна", "Rewrite the login tests"], ["на фікстури, без слипів.", "to use fixtures instead of sleeps."]],
-        result: "Rewrite the login tests to use fixtures instead of sleeps." });
+        said: [["Перепиши тести входу", "Rewrite the login tests"], ["на фікстури, без затримок.", "to use fixtures instead of waits."]],
+        result: "Rewrite the login tests to use fixtures instead of waits." });
     },
     meeting(tl) {
-      title.textContent = S.titles.slack; scene.innerHTML = SCENES.slack; clock.textContent = "14:58";
+      title.textContent = S.titles.slack; scene.innerHTML = SCENES.slack(); clock.textContent = "14:58";
       // 1. two minutes before: a banner slides in from the screen edge
       tl.at(300, () => { heads.classList.add("on"); heads.animate([{ opacity: 0, transform: "translateX(24px)" }, { opacity: 1, transform: "none" }], { duration: ms(300), easing: OUT }); });
       // 2. at 15:00 the banner grows into the full-screen reminder
@@ -164,18 +164,20 @@ export function initDidunyDemo() {
         cal.animate([{ clipPath: `inset(${r.top - w.top}px ${w.right - r.right}px ${w.bottom - r.bottom}px ${r.left - w.left}px round 14px)` }, { clipPath: "inset(0px 0px 0px 0px round 12px)" }],
           { duration: ms(520), easing: "cubic-bezier(.32,.72,0,1)" });
         heads.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms(160), fill: "forwards" }).onfinish = () => { heads.classList.remove("on"); heads.getAnimations().forEach((a) => a.cancel()); };
-        setTimeout(() => cal.classList.remove("grow"), ms(300));
+        setTimeout(() => cal.classList.remove("grow"), ms(120));
       });
       tl.at(3300, () => { cursor.style.transition = "none"; cursor.style.left = "85%"; cursor.style.top = "88%"; cursor.classList.add("on"); });
       tl.at(4100, () => moveCursorTo(el("dJoin"), 700));
       press(tl, 5000, el("dJoin"));
-      tl.at(5150, () => { cal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms(180), easing: "ease-in" }).onfinish = () => { cal.classList.remove("on"); cursor.classList.remove("on"); }; });
-      // 3. Join records by itself and translates both sides live
-      tl.at(5300, () => { title.textContent = S.titles.meet; scene.innerHTML = SCENES.call; setupPanel("meeting"); });
+      // 3. Join starts a meeting recording with a live transcript
+      tl.at(5150, () => {
+        title.textContent = S.titles.meet; scene.innerHTML = SCENES.call; setupPanel("record");
+        cal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms(180), easing: "ease-in" }).onfinish = () => { cal.classList.remove("on"); cursor.classList.remove("on"); };
+      });
       tl.at(5500, () => panel.classList.add("on"));
       tl.at(5800, () => status(P.live, "live"));
       const [a, b, c] = S.meetingTurns;
-      meetingTurns(tl, 6000, [["tA", speaker(1), ...a], [null, speaker(2, true), ...b], ["tJ", speaker(3), ...c]]);
+      meetingTurns(tl, 6000, [["tA", speaker(1), null, a[0]], [null, speaker(2, true), null, b[0]], ["tJ", speaker(3), null, c[0]]]);
     },
     detect(tl) {
       title.textContent = S.titles.zoom; scene.innerHTML = SCENES.call; clock.textContent = "11:20";
@@ -201,35 +203,43 @@ export function initDidunyDemo() {
     telegram(tl) {
       title.textContent = S.titles.telegram; scene.innerHTML = SCENES.tg;
       tl.at(400, () => { const m = el("tgVoice"); m.hidden = false; popIn(m); });
-      tl.at(1000, () => { el("tgTyping").hidden = false; });
-      tl.at(2400, () => { el("tgTyping").hidden = true; const r = el("tgReply"); r.hidden = false; popIn(r); });
+      tl.at(1000, () => { title.textContent = `Diduny · ${S.tg.typing}`; });
+      tl.at(2400, () => { title.textContent = S.titles.telegram; const r = el("tgReply"); r.hidden = false; popIn(r); });
     },
     inplace(tl) {
-      title.textContent = S.titles.globex; scene.innerHTML = SCENES.slack;
-      const uk = "Привіт! Надішлю звіт до пʼятниці, бракує цифр по зустрічах.", en = "Hi! I'll send the report by Friday, the meeting numbers are still missing.";
+      title.textContent = S.titles.globex; scene.innerHTML = SCENES.slack(S.client);
+      const uk = "Привіт! Надішлю звіт до пʼятниці, бракує тільки цифр із зустрічей.", en = "Hi! I'll send the report by Friday; only the meeting numbers are missing.";
       tl.at(0, () => { el("dCompose").innerHTML = `<span id="ipText">${uk}</span><span class="caret"></span>`; el("dKeys").innerHTML = `<span>${esc(S.keys.writeClient)}</span>`; });
       tl.at(700, () => { el("ipText").classList.add("sel"); el("dKeys").innerHTML = `<span>${esc(S.keys.select)}</span>`; });
-      pressKeys(tl, 1300, S.keys.translateSelection, ["⌥", "⌘"]);
-      tl.at(1500, () => {
+      pressKeys(tl, 1900, S.keys.translateSelection, ["⌥", "⌘"]);
+      tl.at(2100, () => {
         const w = win.getBoundingClientRect(), r = el("ipText").getBoundingClientRect();
         pill.className = "ip-pill on"; el("dPillText").textContent = S.pill.translating;
         pill.style.left = Math.min(r.right - w.left - 60, w.width - 150) + "px"; pill.style.top = r.bottom - w.top + 8 + "px";
         pill.animate([{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "none" }], { duration: ms(200), easing: "cubic-bezier(.34,1.56,.64,1)" });
       });
-      tl.at(2600, () => {
+      tl.at(3200, () => {
         const t = el("ipText"); t.classList.remove("sel"); t.textContent = en; t.classList.add("fix");
         pill.classList.add("done"); el("dPillText").textContent = S.pill.translated; el("dKeys").innerHTML = `<span>${esc(S.keys.replaced)}</span>`;
       });
-      tl.at(3800, () => { pill.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms(150), easing: "ease-in" }).onfinish = () => pill.classList.remove("on"); });
+      tl.at(4400, () => { pill.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms(150), easing: "ease-in" }).onfinish = () => pill.classList.remove("on"); });
     },
     layout(tl) {
-      title.textContent = S.titles.slack; scene.innerHTML = SCENES.slack;
+      title.textContent = S.titles.slack; scene.innerHTML = SCENES.slack();
       tl.at(0, () => { el("dKeys").innerHTML = `<span>${esc(S.keys.wrongLayout)}</span>`; });
-      const typed = "Ghbdsn, pfhfp";
-      [...typed].forEach((ch, i) => tl.at(300 + i * 90, () => { const c = el("dCompose"); c.insertBefore(document.createTextNode(ch), c.querySelector(".caret")); }));
-      tl.at(300 + typed.length * 90 + 250, () => {
-        el("dCompose").innerHTML = '<span class="fix">Привіт, зараз</span><span class="caret"></span>';
-        el("dKeys").innerHTML = `<span>${esc(S.keys.layoutFixed)}</span>`;
+      const words = [["Dcnubye", "Встигну"], [",tp", "без"], ["ghj,ktv", "проблем"]];
+      let t = 300;
+      words.forEach(([typed, fixed]) => {
+        [...(typed + " ")].forEach((ch, i) => tl.at(t + i * 90, () => { const c = el("dCompose"); c.insertBefore(document.createTextNode(ch), c.querySelector(".caret")); }));
+        t += (typed.length + 1) * 90;
+        tl.at(t + 60, () => {
+          const c = el("dCompose"), caret = c.querySelector(".caret");
+          // drop the wrong word with its space, put the fixed word in its place
+          for (let n = typed.length + 1; n > 0; n--) caret.previousSibling.remove();
+          const fx = document.createElement("span"); fx.className = "fix"; fx.textContent = fixed; c.insertBefore(fx, caret); c.insertBefore(document.createTextNode(" "), caret);
+          el("dKeys").innerHTML = `<span>${esc(S.keys.layoutFixed)}</span>`;
+        });
+        t += 200;
       });
     },
   };

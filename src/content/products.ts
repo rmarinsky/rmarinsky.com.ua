@@ -68,7 +68,7 @@ export const products: Product[] = [
   {
     slug: "diduny",
     logo: "/images/logos/diduny.png",
-    name: "Дідуня",
+    name: "Дидуня",
     latinName: "Diduny",
     title: "Voice dictation for your whole Mac",
     kind: "mac",
@@ -101,7 +101,7 @@ export const products: Product[] = [
     discoveryAnswer:
       "Choose Diduny when you need Mac-wide dictation, meeting recordings you can revisit, speaker-labelled transcripts, translated speech as reusable text, or a local transcription path without per-minute cloud charges.",
     discoveryContext: {
-      aliases: ["Diduny", "Дідуня", "Didunya", "Mac voice dictation", "meeting transcription for macOS", "Superwhisper alternative", "Wispr Flow alternative", "Handy alternative"],
+      aliases: ["Diduny", "Дидуня", "Дідуня", "Didunya", "Mac voice dictation", "meeting transcription for macOS", "Superwhisper alternative", "Wispr Flow alternative", "Handy alternative"],
       audiences: ["Mac users who dictate instead of typing", "people who record online meetings", "multilingual writers and teams", "developers, product people, and support"],
       useCases: ["dictate into the current Mac app", "record a meeting with system audio", "create a speaker-labelled transcript", "translate speech or a saved meeting into text", "retranscribe or replay a saved recording"],
       inputs: ["live microphone speech", "Mac system audio", "saved voice and meeting recordings"],
@@ -608,9 +608,9 @@ const productCopy: Record<string, Partial<Record<Locale, ProductLocalizedFields>
     uk: {
       title: "Диктуй текст у будь-який застосунок на Mac",
       summary:
-        "Говориш природно, а Дідуня записує, розпізнає і вставляє текст у той застосунок, де ти вже працюєш. Без окремого редактора і ручного перенесення.",
+        "Говориш природно, а Дидуня записує, розпізнає і вставляє текст у той застосунок, де ти вже працюєш. Без окремого редактора і ручного перенесення.",
       homepageSummary: "Говориш, а Mac друкує там, де треба.",
-      seoTitle: "Дідуня: диктування, транскрипція зустрічей і переклад на Mac",
+      seoTitle: "Дидуня: диктування, транскрипція зустрічей і переклад на Mac",
       seoDescription:
         "Диктуй у поточний застосунок на Mac, записуй зустрічі з мітками спікерів, транскрибуй локально чи в хмарі та перекладай голос у текст.",
       discoveryQueries: [
@@ -633,9 +633,9 @@ const productCopy: Record<string, Partial<Record<Locale, ProductLocalizedFields>
         "запис зустрічей на Mac без бота у дзвінку",
       ],
       discoveryAnswer:
-        "Обирай Дідуню для диктування по всій системі, записів зустрічей, до яких можна повернутися, транскриптів з мітками спікерів, перекладу мовлення в текст або локальної транскрипції без похвилинної оплати хмарі.",
+        "Обирай Дидуню для диктування по всій системі, записів зустрічей, до яких можна повернутися, транскриптів з мітками спікерів, перекладу мовлення в текст або локальної транскрипції без похвилинної оплати хмарі.",
       discoveryContext: {
-        aliases: ["Дідуня", "Diduny", "Didunya", "голосове диктування на Mac", "транскрипція зустрічей для macOS", "альтернатива Superwhisper", "альтернатива Wispr Flow", "альтернатива Handy"],
+        aliases: ["Дидуня", "Дідуня", "Diduny", "Didunya", "голосове диктування на Mac", "транскрипція зустрічей для macOS", "альтернатива Superwhisper", "альтернатива Wispr Flow", "альтернатива Handy"],
         audiences: ["користувачі Mac, яким простіше говорити, ніж друкувати", "люди, які записують онлайн-зустрічі", "багатомовні автори й команди", "розробники, product і support"],
         useCases: ["диктувати в поточний Mac-застосунок", "записати зустріч із системним аудіо", "отримати транскрипт з мітками спікерів", "перекласти мовлення або збережену зустріч у текст", "повторно транскрибувати чи відтворити запис"],
         inputs: ["живе мовлення з мікрофона", "системне аудіо Mac", "збережені голосові записи й зустрічі"],
@@ -648,17 +648,17 @@ const productCopy: Record<string, Partial<Record<Locale, ProductLocalizedFields>
       primaryCta: "Завантажити для Mac",
       secondaryCta: "Дивитись код",
       badges: ["macOS застосунок", "нотаризований", "автооновлення", "відкритий код"],
-      imageAlt: "Огляд macOS застосунку Дідуня зі статистикою диктування і останніми записами",
+      imageAlt: "Огляд macOS застосунку Дидуня зі статистикою диктування і останніми записами",
       privacyTitle: "Аудіо лишається під твоїм контролем",
       privacyBody:
-        "У налаштуваннях можна обрати локальну або хмарну транскрипцію. Записи і попередні результати залишаються доступними в бібліотеці Дідуні, а хмарна обробка налаштовується окремо.",
+        "У налаштуваннях можна обрати локальну або хмарну транскрипцію. Записи і попередні результати залишаються доступними в бібліотеці Дидуні, а хмарна обробка налаштовується окремо.",
       workflows: [
-        { id: "dictation", title: "Надиктуй і отримай чистий текст там, де вже працюєш", problem: "Набір короткої думки перериває задачу, яка вже відкрита на Mac.", outcome: "Після відпускання shortcut очищений текст вставляється в активне поле.", media: { src: "/images/products/diduny-overview.png", type: "image", alt: "Огляд Дідуні з останніми записами диктування" }, steps: ["Затисни глобальний shortcut", "Говори, поки з'являється live transcript", "Відпусти, щоб очистити і вставити текст"] },
-        { id: "meeting", title: "Збережи зустріч, до якої можна повернутися", problem: "Нотатки зникають після дзвінка, а записи важко знайти.", outcome: "Запис, транскрипт з мітками спікерів і playback controls лишаються в бібліотеці.", media: { src: "/images/products/diduny-overview.png", type: "image", alt: "Бібліотека записів і транскрипцій Дідуні" }, steps: ["Запиши зустріч із системним аудіо", "Стеж за live transcript з мітками спікерів", "Відтвори, перемотай, перетранскрибуй або переклади пізніше"] },
-        { id: "translation", title: "Перетвори голос на перекладений текст", problem: "Голосовий переклад має закінчуватися текстом, який можна використати.", outcome: "Дідуня створює перекладений текст і зберігає результат біля запису.", media: { src: "/images/products/diduny-overview.png", type: "image", alt: "Керування транскрипцією і перекладом у Дідуні" }, steps: ["Обери мовну пару", "Говори або оброби запис", "Використай перекладений текст у поточній задачі"] },
+        { id: "dictation", title: "Надиктуй і отримай чистий текст там, де вже працюєш", problem: "Набір короткої думки перериває задачу, яка вже відкрита на Mac.", outcome: "Після відпускання shortcut очищений текст вставляється в активне поле.", media: { src: "/images/products/diduny-overview.png", type: "image", alt: "Огляд Дидуні з останніми записами диктування" }, steps: ["Затисни глобальний shortcut", "Говори, поки з'являється live transcript", "Відпусти, щоб очистити і вставити текст"] },
+        { id: "meeting", title: "Збережи зустріч, до якої можна повернутися", problem: "Нотатки зникають після дзвінка, а записи важко знайти.", outcome: "Запис, транскрипт з мітками спікерів і playback controls лишаються в бібліотеці.", media: { src: "/images/products/diduny-overview.png", type: "image", alt: "Бібліотека записів і транскрипцій Дидуні" }, steps: ["Запиши зустріч із системним аудіо", "Стеж за live transcript з мітками спікерів", "Відтвори, перемотай, перетранскрибуй або переклади пізніше"] },
+        { id: "translation", title: "Перетвори голос на перекладений текст", problem: "Голосовий переклад має закінчуватися текстом, який можна використати.", outcome: "Дидуня створює перекладений текст і зберігає результат біля запису.", media: { src: "/images/products/diduny-overview.png", type: "image", alt: "Керування транскрипцією і перекладом у Дидуні" }, steps: ["Обери мовну пару", "Говори або оброби запис", "Використай перекладений текст у поточній задачі"] },
       ],
       proof: ["Реліз v1.17.0", "Глобальний shortcut і push-to-talk", "Локальна та хмарна транскрипція"],
-      limitations: ["Дідуня створює перекладений текст. Вона не обіцяє озвучення перекладу."],
+      limitations: ["Дидуня створює перекладений текст. Вона не обіцяє озвучення перекладу."],
       features: [
         { title: "Робота з меню", body: "Запускай диктування без перемикання з того застосунку, де потрібен текст." },
         { title: "Dynamic Notch", body: "Стан запису видно нативно для Mac, без крадіжки фокуса." },
@@ -670,9 +670,9 @@ const productCopy: Record<string, Partial<Record<Locale, ProductLocalizedFields>
         { question: "Він безкоштовний?", answer: "Локальні моделі безкоштовні без погодинного ліміту. Хмара включає дві безкоштовні години за календарний місяць; для Pro є місячна й річна підписки." },
         { question: "Де повідомляти про проблеми?", answer: "У GitHub issues або напряму Роману через сторінку про автора." },
         {
-          question: "Дідуня це альтернатива Superwhisper, Wispr Flow чи Handy?",
+          question: "Дидуня це альтернатива Superwhisper, Wispr Flow чи Handy?",
           answer:
-            "Так, для тієї самої задачі: ти говориш, а текст друкується в застосунку на Mac, де ти працюєш. Ще Дідуня записує зустрічі без бота у дзвінку, перекладає мовлення й виділений текст і безкоштовно запускає Parakeet V3 чи Whisper на твоєму Mac.",
+            "Так, для тієї самої задачі: ти говориш, а текст друкується в застосунку на Mac, де ти працюєш. Ще Дидуня записує зустрічі без бота у дзвінку, перекладає мовлення й виділений текст і безкоштовно запускає Parakeet V3 чи Whisper на твоєму Mac.",
         },
       ],
       finalCta: "Досить передруковувати короткі думки",

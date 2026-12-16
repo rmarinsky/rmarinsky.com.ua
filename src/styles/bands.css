@@ -56,7 +56,7 @@
 .bands .key { display: inline-block; font: 600 13px "Fixel Text", sans-serif; color: var(--win-text); border: 1px solid var(--win-line); border-bottom-width: 3px; border-radius: 6px; padding: 2px 8px; transition: transform .08s var(--ease-out); }
 .bands .key.down { transform: translateY(2px); border-bottom-width: 1px; }
 .bands .link-msg a { color: var(--appcat); text-decoration: underline; position: relative; }
-.bands .cursor { position: absolute; width: 18px; height: 18px; left: 70%; top: 80%; pointer-events: none; transition: left .6s var(--ease-in-out), top .6s var(--ease-in-out), transform .1s; z-index: 3; }
+.bands .cursor { position: absolute; width: 18px; height: 18px; left: 70%; top: 80%; pointer-events: none; transition: left .6s var(--ease-in-out), top .6s var(--ease-in-out), transform .1s; z-index: 9; }
 .bands .cursor svg { width: 18px; height: 18px; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 30%)); }
 .bands .cursor.press { transform: scale(0.85); }
 .bands .ac-picker { --s: .72; --acc: #d6650c; position: absolute; z-index: 2; display: none; padding: calc(13px * var(--s)) calc(28px * var(--s)) calc(6px * var(--s)); border-radius: calc(48px * var(--s)); background: rgb(240 240 244 / 78%); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); box-shadow: 0 0 0 1px rgb(0 0 0 / 8%); font-family: -apple-system, system-ui, sans-serif; color: #1d1d1f; }
@@ -111,7 +111,7 @@
 .bands .dp-field small { font-size: 10.5px; color: var(--p-2); }
 .bands .dp-field span::after { content: " ⌄"; color: var(--p-2); }
 .bands .dp-cap { font-size: 11.5px; color: var(--p-2); min-height: 16px; margin: -2px 0; }
-.bands .dp-box { height: 120px; border-radius: 8px; background: var(--p-box); padding: 10px; overflow: hidden; position: relative; }
+.bands .dp-box { height: 138px; border-radius: 8px; background: var(--p-box); padding: 10px; overflow: hidden; position: relative; -webkit-mask-image: linear-gradient(transparent 0, #000 10px); mask-image: linear-gradient(transparent 0, #000 10px); }
 .bands .dp-box .t { transition: opacity .2s var(--ease-out), filter .2s var(--ease-out); }
 .bands .dp-box .t.out { opacity: 0; filter: blur(3px); }
 .bands .dp-box .t.ph { color: var(--p-2); }
@@ -191,12 +191,14 @@
 .bands .nb-sub { opacity: .7; font-size: 12px; }
 .bands .cal .cal-main, .bands .cal .cal-foot { transition: opacity .2s var(--ease-out); }
 .bands .cal.grow .cal-main, .bands .cal.grow .cal-foot { opacity: 0; }
-.bands .dp.sugg { top: 14px; bottom: auto; transform-origin: 100% 0; }
+.bands .dp.sugg { top: 44px; bottom: auto; transform-origin: 100% 0; }
 .bands .dp-seg { display: flex; height: 34px; padding: 3px; border-radius: 8px; background: var(--p-chip); flex: 1; }
 .bands .dp-seg span { flex: 1; white-space: nowrap; padding: 0 4px; font-size: 11px; display: grid; place-items: center; border-radius: 6px; color: var(--p-2); font-size: 12px; }
 .bands .dp-seg span.on { background: var(--p-bg); color: var(--p-text); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 12%); }
 .bands .dp.sugg .dp-field { flex: none; }
 .bands .dp-row .dp-seg { flex: none; }
+.bands .dp-row .dp-seg span { padding: 0 3px; font-size: 11px; }
+.bands .dp-row .dp-seg ~ .dp-field:last-child { flex: none; }
 .bands .dp-row .dp-field { min-width: 0; }
 .bands .dp-row .dp-field span { overflow: hidden; text-overflow: ellipsis; }
 .bands .sw-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--p-2); }
@@ -235,7 +237,8 @@
 .bands .tg .voice .wv { display: flex; gap: 2px; align-items: center; height: 22px; }
 .bands .tg .voice .wv i { width: 3px; border-radius: 2px; background: #4fae4e; }
 .bands .tg .voice small { color: var(--win-2); }
-.bands .tg .typing { color: var(--win-2); font-size: 13px; }
+.bands .tg .q { border-left: 2px solid #3a8bd6; padding-left: 8px; margin-bottom: 4px; font-size: 12px; color: #3a8bd6; }
+.bands .tg .tg-btn { margin: 8px -12px -8px; padding: 7px; border-top: 1px solid rgb(0 0 0 / 8%); text-align: center; font-size: 13px; color: #3a8bd6; }
 .bands .tools { padding: 80px 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .bands .tools > div { border-top: 6px solid; padding-top: 16px; }
 .bands .tools h3 { font: var(--head-w) 22px var(--head); margin: 0 0 8px; }
