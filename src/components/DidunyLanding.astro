@@ -1,8 +1,6 @@
 ---
-import "../styles/bands.css";
-import DidunyDemo from "./bands/DidunyDemo.astro";
 import OsIcon from "./icons/OsIcon.astro";
-import { didunyStory } from "../content/bands";
+import { didunyWallCopy } from "../content/diduny-wall";
 import { didunyLandingCopy, didunyRepoUrl, getDidunyReleases } from "../content/diduny-landing";
 import { localeMeta, type Locale } from "../content/i18n";
 
@@ -12,7 +10,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = didunyLandingCopy[locale];
-const story = didunyStory[locale];
+const w = didunyWallCopy[locale];
+const media = `/media/diduny/${locale}`;
 const { download, windows, releases } = await getDidunyReleases();
 const meta = `${download.tag} · ${download.megabytes} ${t.megabytes} · ${t.requirement}`;
 const winMeta = (arch: "x64" | "arm64") =>
@@ -38,9 +37,9 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
 
 <div class="dl-bar">
   <div class="dl-bar-inner">
-    <span class="dl-brand"><img src="/images/products/diduny-icon.png" alt="" width="32" height="32" />Diduny</span>
+    <a class="dl-brand" href="#top"><img src="/images/products/diduny-icon.png" alt="" width="32" height="32" />{locale === "uk" ? "Дидуня" : "Diduny"}</a>
     <span class="dl-actions">
-      <a class="dd-link" href="#diduny-updates">{t.updatesShort}</a>
+      <nav class="dl-nav"><a class="dd-link" href="#features">{w.nav.features}</a><a class="dd-link" href="#plans">{w.nav.plans}</a><a class="dd-link" href="#diduny-updates">{w.nav.updates}</a></nav>
       <a class="dd-link dl-other" href="#diduny-download" data-for-os="mac"><OsIcon os="windows" />Windows</a>
       <a class="dd-link dl-other" href="#diduny-download" data-for-os="windows"><OsIcon os="mac" />Mac</a>
       <a class="dd-button-small" href={download.url} data-dd-download="mac" data-for-os="mac"><OsIcon os="mac" />{t.downloadShort}</a>
@@ -51,44 +50,55 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
 </div>
 
 <section class="diduny-landing" data-megabytes={t.megabytes} data-requirement={t.requirement} data-requirement-windows={t.requirementWindows}>
-  <div class="bands">
-    <div class="d-hero"><div class="wrap">
-      <div>
-        <div class="name"><img src="/images/logos/diduny.png" alt={t.iconAlt} width="56" height="56" />{story.name}</div>
-        <h1>{story.title}</h1>
-        <p data-for-os="mac">{story.lead}</p>
-        <p data-for-os="windows">{story.winLead}</p>
-        <div class="actions dd-hero-actions">
-          <a class="btn" href={download.url} data-dd-download="mac" data-for-os="mac"><OsIcon os="mac" size={18} />{t.download}</a>
-          <a class="btn" href={windows.x64.url} data-dd-download="x64" data-for-os="windows" data-for-arch="x64"><OsIcon os="windows" size={18} />{t.downloadWindows}</a>
-          <a class="btn" href={windows.arm64.url} data-dd-download="arm64" data-for-os="windows" data-for-arch="arm64"><OsIcon os="windows" size={18} />{t.downloadWindows}</a>
-          <a class="btn dd-btn-outline" href="#diduny-download" data-for-os="mac"><OsIcon os="windows" size={18} />Windows</a>
-          <a class="btn dd-btn-outline" href="#diduny-download" data-for-os="windows"><OsIcon os="mac" size={18} />Mac</a>
-          <a class="more" href="#plans">{story.plansLink}</a>
+  <div class="dw-hero" id="top">
+    <a class="dw-wall" href="#features" aria-label={w.wallLabel} tabindex="-1">
+      <video id="dw-wall" poster={`${media}/wall.jpg`} muted playsinline loop preload="none" data-src={`${media}/wall.mp4#t=13`}></video>
+    </a>
+    <button class="dw-toggle" type="button" aria-pressed="false" data-pause={w.pause} data-play={w.play}>{w.pause}</button>
+    <div class="dw-copy">
+      <div class="dw-panel">
+        <h1>{w.title} <em>{w.titleAccent}</em></h1>
+        <p class="dw-lead" data-for-os="mac">{w.lead}</p>
+        <p class="dw-lead" data-for-os="windows">{w.winLead}</p>
+        <div class="dw-actions">
+          <a class="dw-btn" href={download.url} data-dd-download="mac" data-for-os="mac"><OsIcon os="mac" size={18} />{t.download}</a>
+          <a class="dw-btn" href={windows.x64.url} data-dd-download="x64" data-for-os="windows" data-for-arch="x64"><OsIcon os="windows" size={18} />{t.downloadWindows}</a>
+          <a class="dw-btn" href={windows.arm64.url} data-dd-download="arm64" data-for-os="windows" data-for-arch="arm64"><OsIcon os="windows" size={18} />{t.downloadWindows}</a>
+          <a class="dw-btn dw-ghost" href="#diduny-download" data-for-os="mac"><OsIcon os="windows" size={18} />Windows</a>
+          <a class="dw-btn dw-ghost" href="#diduny-download" data-for-os="windows"><OsIcon os="mac" size={18} />Mac</a>
         </div>
-        <p class="meta" data-for-os="mac"><span data-dd-meta="mac">{meta}</span>. {t.price}</p>
-        <p class="meta" data-for-os="windows" data-for-arch="x64"><span data-dd-meta="x64">{winMeta("x64")}</span> · <a href={windows.arm64.url} data-dd-download="arm64">{t.armLink}</a>. {t.price}</p>
-        <p class="meta" data-for-os="windows" data-for-arch="arm64"><span data-dd-meta="arm64">{winMeta("arm64")}</span> · <a href={windows.x64.url} data-dd-download="x64">{t.x64Link}</a>. {t.price}</p>
+        <p class="dw-meta" data-for-os="mac"><span data-dd-meta="mac">{meta}</span>. {t.price}</p>
+        <p class="dw-meta" data-for-os="windows" data-for-arch="x64"><span data-dd-meta="x64">{winMeta("x64")}</span> · <a href={windows.arm64.url} data-dd-download="arm64">{t.armLink}</a>. {t.price}</p>
+        <p class="dw-meta" data-for-os="windows" data-for-arch="arm64"><span data-dd-meta="arm64">{winMeta("arm64")}</span> · <a href={windows.x64.url} data-dd-download="x64">{t.x64Link}</a>. {t.price}</p>
       </div>
-      <nav aria-label={story.tocLabel}><ul class="toc">
-        {story.steps.map((step) => <li><a href={`#f-${step.demo}`}>{step.title}</a></li>)}
-      </ul></nav>
-    </div></div>
-    <div class="wrap">
-      <div class="story">
-        <div class="steps">
-          {story.steps.map((step) => (
-            <article class="step" id={`f-${step.demo}`} data-demo={step.demo}>
-              <h2>{step.title}</h2>
-              <p>{step.body}</p>
-              {[{ os: "mac", parts: step.how }, { os: "windows", parts: step.winHow ?? step.how }].map(({ os, parts }) => (
-                <div class="how" data-for-os={os}>{parts.map((part) => part === "sep" ? <span class="sep">·</span> : part.startsWith("key:") ? <span class="key">{part.slice(4)}</span> : <span>{part}</span>)}</div>
-              ))}
-            </article>
-          ))}
-        </div>
-        <div class="stick"><DidunyDemo locale={locale} mode="story" /></div>
-      </div>
+    </div>
+  </div>
+
+  <div class="dw-features" id="features">
+    <h2>{w.featuresTitle}</h2>
+    <p class="dw-sub">{w.featuresSub}</p>
+    <div class="dw-cols">
+      {w.columns.map((col) => (
+        <article class="dw-col" data-dw-col data-paused-label={w.paused}>
+          <div class="dw-player"><video muted playsinline preload="none"></video><span class="dw-progress" aria-hidden="true"></span></div>
+          <h3>{col.title}</h3>
+          <ul>
+            {col.items.map((item) => {
+              const inner = (
+                <Fragment>
+                  <b>{item.title}
+                    {item.keys && <span class="dw-keys" data-for-os="mac">{item.keys.map((k) => <kbd>{k}</kbd>)}</span>}
+                    {(item.winKeys || item.keys) && !item.macOnly && <span class="dw-keys" data-for-os="windows">{(item.winKeys ?? item.keys)!.map((k) => <kbd>{k}</kbd>)}</span>}
+                    {item.macOnly && <span class="dd-mac-only" data-for-os="windows"><OsIcon os="mac" size={13} />{t.macOnly}</span>}
+                  </b>
+                  <span class="dw-t">{item.body}</span>
+                </Fragment>
+              );
+              return <li>{item.scene ? <button type="button" data-scene={item.scene} data-src={`${media}/${item.scene}.mp4`} data-poster={`${media}/${item.scene}.jpg`}>{inner}</button> : <div>{inner}</div>}</li>;
+            })}
+          </ul>
+        </article>
+      ))}
     </div>
   </div>
 
@@ -188,6 +198,43 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
 </section>
 
 <script>
+  // Hero wall: one pre-rendered video of all demos. It loads only on screen and when motion is allowed; a button pauses it.
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wall = document.querySelector<HTMLVideoElement>("#dw-wall");
+  const toggle = document.querySelector<HTMLButtonElement>(".dw-toggle");
+  if (wall && toggle) {
+    let off = reduce;
+    const sync = () => { toggle.textContent = (off ? toggle.dataset.play : toggle.dataset.pause) ?? ""; toggle.setAttribute("aria-pressed", String(off)); };
+    const start = () => { if (!wall.src) wall.src = wall.dataset.src ?? ""; wall.play().catch(() => {}); };
+    let visible = false;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !off) start(); else wall.pause(); }, { threshold: 0.5 }).observe(wall);
+    toggle.addEventListener("click", () => { off = !off; sync(); if (off) wall.pause(); else if (visible) start(); });
+    sync();
+  }
+
+  // Feature columns: a player each. A click picks a scene; at its end the next scene starts. A click on the video pauses it.
+  document.querySelectorAll<HTMLElement>("[data-dw-col]").forEach((col) => {
+    const box = col.querySelector<HTMLElement>(".dw-player")!;
+    const v = box.querySelector("video")!;
+    const btns = [...col.querySelectorAll<HTMLButtonElement>("button[data-scene]")];
+    let cur = 0, paused = reduce, visible = false;
+    box.dataset.label = col.dataset.pausedLabel;
+    const play = () => { if (!paused && visible) v.play().catch(() => {}); };
+    const pick = (i: number, user = false) => {
+      cur = i;
+      v.src = btns[i].dataset.src!; v.poster = btns[i].dataset.poster!;
+      btns.forEach((b) => b.setAttribute("aria-current", String(b === btns[i])));
+      if (user && !reduce) { paused = false; box.classList.remove("paused"); }
+      play();
+    };
+    btns.forEach((b, i) => b.addEventListener("click", () => pick(i, true)));
+    v.addEventListener("ended", () => pick((cur + 1) % btns.length));
+    v.addEventListener("timeupdate", () => box.style.setProperty("--p", String(v.duration ? v.currentTime / v.duration : 0)));
+    v.addEventListener("click", () => { paused = !paused; box.classList.toggle("paused", paused); if (paused) v.pause(); else play(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) play(); else v.pause(); }, { threshold: 0.3 }).observe(v);
+    pick(0);
+  });
+
   // The links are direct addresses from build time. This refreshes them when a newer release came out after the build.
   // Windows releases (win-v*) never take GitHub's "latest" mark, so the script reads the release list.
   const landing = document.querySelector<HTMLElement>(".diduny-landing");
@@ -230,39 +277,17 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
   :root[data-dd-arch="arm64"] [data-for-arch="x64"] { display: none !important; }
   .os-icon { flex: none; }
 
-  /* The Diduny page uses the colours and the system font of the app (Assets.xcassets) on every section. */
-  html:has(.diduny-landing) { background: #f6f6f8; }
+  /* The Diduny page uses the site palette and fonts with the Diduny red as its accent. */
   body:has(.diduny-landing) {
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    --bg-primary: #f6f6f8;
-    --bg-secondary: #ebebef;
-    --bg-elevated: #ffffff;
-    --bg-strong: #1d1d1f;
-    --text-primary: #1d1d1f;
-    --text-secondary: #63636a;
-    --border: #d9d9de;
-    --border-strong: #c4c4ca;
     --accent: #c42a4d;
-    --accent-hover: #ae2143;
+    --accent-hover: #a51e3e;
     --diduny: #c42a4d;
-    --dd-tint: #fcedf1;
-    --dd-accent-text: #ae2143;
+    --dd-tint: #fbe9ed;
+    --dd-accent-text: #a51e3e;
     --dd-no: #b02a22;
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    font-family: var(--font-sans);
   }
   @media (prefers-color-scheme: dark) {
-    html:has(.diduny-landing) { background: #1c1c1e; }
     body:has(.diduny-landing) {
-      --bg-primary: #1c1c1e;
-      --bg-secondary: #26262a;
-      --bg-elevated: #2c2c2e;
-      --bg-strong: #f5f5f7;
-      --text-primary: #f5f5f7;
-      --text-secondary: #a1a1a8;
-      --border: #3a3a3e;
-      --border-strong: #4a4a50;
       --accent: #e0466a;
       --accent-hover: #ec5d7f;
       --diduny: #ff6b8d;
@@ -366,4 +391,56 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
     .dd-bench thead th, .dd-bench thead th span { font-size: 12px; }
     .dd-bench tbody th span { display: none; }
   }
+
+  .dl-nav { display: flex; gap: 20px; }
+  /* Hero: one pre-rendered video of all demos drifting behind the copy (one decoder instead of one per tile). */
+  .dw-hero { position: relative; overflow: hidden; height: 640px; background: #efe2d3; border-bottom: 1px solid var(--border); }
+  .dw-wall { position: absolute; inset: 0 -40px 0 38%; transform: rotate(-4deg) scale(1.12); transform-origin: 60% 50%; display: block; }
+  .dw-wall video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .dw-toggle { position: absolute; right: 16px; bottom: 16px; z-index: 3; font: 600 13px var(--font-sans); color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  .dw-copy { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 var(--page-pad); }
+  .dw-panel { background: color-mix(in srgb, var(--bg-primary) 72%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid var(--border); border-radius: 16px; padding: 40px; max-width: 540px; }
+  .diduny-landing .dw-panel h1 { font: 900 56px/1.08 var(--font-head); text-wrap: balance; }
+  .dw-panel h1 em { font-style: normal; color: var(--diduny); }
+  .dw-lead { font-size: 19px; color: var(--text-secondary); margin: 18px 0 26px !important; }
+  .dw-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .dw-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 12px 18px; transition: background-color 160ms var(--ease-out, ease-out); }
+  .dw-ghost { background: transparent; color: var(--text-primary); border: 1px solid var(--border-strong, var(--border)); }
+  .dw-meta { font-size: 14px; color: var(--text-secondary); margin-top: 14px !important; }
+  .dw-meta a { text-decoration: underline; text-underline-offset: 3px; }
+
+  .dw-features { max-width: 1200px; margin: 0 auto; padding: 88px var(--page-pad) 24px; scroll-margin-top: 130px; }
+  .diduny-landing .dw-features h2 { font: 700 36px/1.1 var(--font-head); }
+  .dw-sub { color: var(--text-secondary); font-size: 18px; max-width: 60ch; margin: 12px 0 40px !important; }
+  .dw-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .dw-col { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .dw-player { position: relative; aspect-ratio: 680 / 424; background: #fffdf8; border-bottom: 1px solid var(--border); }
+  .dw-player video { display: block; width: 100%; height: 100%; cursor: pointer; }
+  .dw-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; transform-origin: left; transform: scaleX(var(--p, 0)); background: var(--diduny); pointer-events: none; }
+  .dw-player.paused::before { content: attr(data-label); position: absolute; left: 10px; top: 10px; z-index: 1; font: 600 12px var(--font-sans); background: #17130f; color: #fff8ee; border-radius: 6px; padding: 4px 8px; }
+  .diduny-landing .dw-col h3 { font: 700 22px/1.2 var(--font-head); padding: 22px 22px 6px; }
+  .diduny-landing .dw-col ul { list-style: none; padding: 8px 10px 14px; }
+  .dw-col li > * { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; }
+  .dw-col li button { cursor: pointer; }
+  .dw-col li button[aria-current="true"] { background: var(--bg-secondary); }
+  .dw-col li button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -2px; }
+  .dw-col b { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 8px; font-weight: 600; font-size: 15px; }
+  .dw-keys { display: inline-flex; gap: 4px; }
+  .dw-t { display: block; font-size: 14px; color: var(--text-secondary); margin-top: 2px; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dw-btn:hover { background: var(--accent-hover); color: #fff; }
+    .dw-ghost:hover { background: var(--bg-secondary); color: var(--text-primary); }
+    .dw-col li button:hover { background: var(--bg-secondary); }
+  }
+  @media (max-width: 900px) {
+    .dw-hero { height: auto; }
+    .dw-wall { position: relative; inset: auto; height: 320px; transform: none; }
+    .dw-copy { padding: 24px var(--page-pad); }
+    .dw-panel { padding: 24px; }
+    .diduny-landing .dw-panel h1 { font-size: 38px; }
+    .dw-cols { grid-template-columns: 1fr; }
+    .dl-nav { display: none; }
+  }
+  .dl-brand { text-decoration: none; color: inherit; }
 </style>

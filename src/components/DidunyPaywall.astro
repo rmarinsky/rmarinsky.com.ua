@@ -33,7 +33,7 @@ const planRows = [[t.allLocal,t.unlimited,t.unlimited,t.unlimited],[t.cloudAllow
         <article class="pro"><span class="chip">{t.noHourlyLimit}</span><h3>{t.pro}</h3><strong class="price"><span data-pro-price>₴250</span> <small>{t.perMonth}</small></strong><small data-pro-charge>{t.monthlyCharge}</small><p>{t.proDescription}</p><h4>{t.noQuota}</h4><ul><li>{t.allCloud}</li><li>{t.proHours}</li><li>{t.directSupport}</li><li>{t.ideasAccess}</li></ul><button class="button primary" data-product="pro">{t.choosePro}</button></article>
       </div>
       <p class="note">{t.freeNote}</p>
-      <p class="note">{uk ? "Сапорт і запити на фічі прийматиме Telegram-бот Дідуні: пишеш, що зламалось або чого бракує, я читаю і відповідаю сам. Бот готується. Строків для фіч не обіцяю." : "Support and feature requests will go through the Diduny Telegram bot: you write what broke or what is missing, I read it and answer myself. The bot is in the works. I do not promise dates for features."}</p>
+      <p class="note">{uk ? "Сапорт і запити на фічі прийматиме Telegram-бот Дидуні: пишеш, що зламалось або чого бракує, я читаю і відповідаю сам. Бот готується. Строків для фіч не обіцяю." : "Support and feature requests will go through the Diduny Telegram bot: you write what broke or what is missing, I read it and answer myself. The bot is in the works. I do not promise dates for features."}</p>
       <details data-local-cloud-comparison><summary>{t.models}</summary><div class="table-scroll" tabindex="0" role="region" aria-label={t.models}><table><thead><tr><th scope="col">{t.feature}</th><th scope="col">{t.localColumn}</th><th scope="col">{t.cloudColumn}</th></tr></thead><tbody>{rows.map(row => <tr><th scope="row">{row[0]}</th><td>{row[1]}</td><td>{row[2]}</td></tr>)}</tbody></table></div><p>{t.modelNote}</p><p>{t.cleanNote}</p></details>
 
       <details><summary>{t.oneTime}</summary><p>{t.oneTimeBody}</p><button class="button" data-product="one_time">{uk ? "Перевірити разовий рік" : "Review one-time annual"}</button></details>
@@ -42,9 +42,9 @@ const planRows = [[t.allLocal,t.unlimited,t.unlimited,t.unlimited],[t.cloudAllow
       <button class="back" data-next="plans">← {t.back}</button><h2 tabindex="-1">{t.reviewTitle}</h2>
       <dl><div><dt>{uk ? "План" : "Plan"}</dt><dd data-review-plan></dd></div><div><dt>{t.period}</dt><dd data-review-period></dd></div><div><dt>{t.total}</dt><dd data-review-total></dd></div></dl>
       <p data-review-terms></p>
-      <p>{uk ? "Відкрий вибраний план у Дідуні. Після входу застосунок перевірить ціну на сервері та покаже підтвердження перед захищеною оплатою WayForPay." : "Open your selected plan in Diduny. After sign-in, the app checks the server price and shows a review before secure WayForPay checkout."}</p>
-      <a class="button primary" data-open-diduny href="diduny://billing?product=pro&amp;interval=monthly">{uk ? "Відкрити цей план у Дідуні" : "Open this plan in Diduny"}</a>
-      <p><a href="https://github.com/rmarinsky/Diduny/releases/latest">{uk ? "Ще немає застосунку? Завантажити Дідуню" : "Need the app? Download Diduny"}</a></p>
+      <p>{uk ? "Відкрий вибраний план у Дидуні. Після входу застосунок перевірить ціну на сервері та покаже підтвердження перед захищеною оплатою WayForPay." : "Open your selected plan in Diduny. After sign-in, the app checks the server price and shows a review before secure WayForPay checkout."}</p>
+      <a class="button primary" data-open-diduny href="diduny://billing?product=pro&amp;interval=monthly">{uk ? "Відкрити цей план у Дидуні" : "Open this plan in Diduny"}</a>
+      <p><a href="https://github.com/rmarinsky/Diduny/releases/latest">{uk ? "Ще немає застосунку? Завантажити Дидуню" : "Need the app? Download Diduny"}</a></p>
     </div>
     <p class="note"><a href={localizedPath("/legal/#diduny-offer", locale)}>{t.policy}</a></p>
 

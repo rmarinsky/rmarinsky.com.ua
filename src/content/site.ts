@@ -46,7 +46,7 @@ export const builder = {
   discoveryQueries: {
     uk: [
       "Роман Маринський QA automation експерт Львів",
-      "хто створив Дідуню AppCat і Папугу",
+      "хто створив Дидуню AppCat і Папугу",
       "1400 технічних співбесід QA",
       "організатор QA Club Lviv",
       "український macOS developer open source",
