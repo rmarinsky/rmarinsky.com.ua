@@ -79,9 +79,9 @@ export const products: Product[] = [
     summary:
       "Listens, helps, reminds. And nothing leaves the house. Diduny types what you say into any app, translates speech and selected text, records meetings without a bot, fixes keyboard layout and typos, and shares your notes with AI agents. Recordings, notes and clipboard stay on your computer.",
     homepageSummary: "Dictation, translation, meetings and layout fixes. Nothing leaves your computer.",
-    seoTitle: "Diduny: Dictation, Translation and Meeting Notes for Mac and Windows",
+    seoTitle: "Diduny: Voice, Translation, Meetings and AI Agents for Mac and Windows",
     seoDescription:
-      "Dictate into any app, translate speech and selected text, record meetings without a bot, fix layout and typos. Free local models. Mac and Windows. Your data stays on your computer.",
+      "Listens, helps, reminds. Voice and translation in any field, rewrite, meetings without bots with notes, calendars, layout fixes, clipboard history, a skill and CLI for AI agents. Free locally. Mac and Windows.",
     discoveryQueries: [
       "best dictation app for Mac that types into any app",
       "dictation app for Windows 11 that types into any app",
@@ -649,9 +649,9 @@ const productCopy: Record<string, Partial<Record<Locale, ProductLocalizedFields>
       summary:
         "Вислухає, підкаже, нагадає. І нічого не винесе за хату. Дідуню друкує сказане в будь-який застосунок, перекладає мовлення й виділений текст, записує зустрічі без бота, виправляє розкладку й одруківки і віддає нотатки AI-агентам. Записи, нотатки й буфер лишаються на твоєму компʼютері.",
       homepageSummary: "Диктування, переклад, зустрічі й розкладка. Нічого не виходить за межі компʼютера.",
-      seoTitle: "Дідуню: диктування, переклад і нотатки зустрічей на Mac і Windows",
+      seoTitle: "Дідуню: голос, переклад, зустрічі й AI-агенти на Mac і Windows",
       seoDescription:
-        "Диктуй у будь-який застосунок, перекладай голос і виділений текст, записуй зустрічі без бота, виправляй розкладку й одруківки. Локальні моделі безкоштовно. Mac і Windows. Дані лишаються в тебе.",
+        "Вислухає, підкаже, нагадає. Голос і переклад у будь-якому полі, перефразування, зустрічі без ботів із нотатками, календарі, розкладка, буфер, скіл і CLI для AI-агентів. Локально безкоштовно. Mac і Windows.",
       discoveryQueries: [
         "застосунок для диктування тексту в будь-яке поле на Mac",
         "диктування на Windows 11 у будь-який застосунок",

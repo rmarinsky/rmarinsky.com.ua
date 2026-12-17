@@ -87,7 +87,7 @@ const faqJsonLd = {
   locale={locale}
   title={product.seoTitle}
   description={product.seoDescription}
-  image={isDiduny ? "/images/products/diduny-og.png" : product.image.src}
+  image={isDiduny ? `/images/products/diduny-og-${locale}.png` : product.image.src}
   applicationName={product.latinName}
   jsonLd={[productJsonLd, breadcrumbJsonLd, faqJsonLd]}
 >

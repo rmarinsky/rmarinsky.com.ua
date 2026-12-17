@@ -84,7 +84,7 @@ export const ui = {
     home: {
       seoTitle: "Дідуню для Mac і Windows: голос, переклад, зустрічі",
       seoDescription:
-        "Дідуню пише й перекладає голосом, записує зустрічі без ботів, лагодить розкладку, а записи й нотатки тримає на твоєму компʼютері. Mac і Windows. Ще AppCat для посилань, SideBarny для AI у Chrome та MCP для WayForPay і DNS.",
+        "Дідуню пише й перекладає голосом, перефразовує, записує зустрічі без ботів, стежить за календарями, лагодить розкладку і віддає нотатки AI-агентам, а записи тримає на твоєму компʼютері. Mac і Windows. Ще AppCat для посилань, SideBarny для AI у Chrome та MCP для WayForPay і DNS.",
       latestTitle: "Що нового",
     },
     product: {
@@ -287,7 +287,7 @@ export const ui = {
     home: {
       seoTitle: "Diduny for Mac and Windows: voice, translation, meetings",
       seoDescription:
-        "Diduny writes and translates by voice, records meetings without bots, fixes your keyboard layout, and keeps recordings and notes on your computer. Mac and Windows. Plus AppCat for links, SideBarny for AI in Chrome, and MCP for WayForPay and DNS.",
+        "Diduny writes and translates by voice, rewrites, records meetings without bots, watches your calendars, fixes your keyboard layout and shares notes with AI agents, while recordings stay on your computer. Mac and Windows. Plus AppCat for links, SideBarny for AI in Chrome, and MCP for WayForPay and DNS.",
       latestTitle: "What's new",
     },
     product: {
