@@ -44,6 +44,7 @@ export async function GET() {
         name: product.name,
         latinName: product.latinName,
         kind: product.kind,
+        operatingSystem: product.operatingSystem,
         urls: {
           uk: absoluteLocalizedUrl(`/${product.slug}/`, "uk"),
           en: absoluteLocalizedUrl(`/${product.slug}/`, "en"),

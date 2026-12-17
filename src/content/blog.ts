@@ -4,12 +4,12 @@ import { didunyFeatures, didunyPlatforms, parseList, type DidunyFeature, type Di
 // Each product release can carry an `article.md` asset, written by the release-article skill,
 // and the GIFs its media slots name. The build reads those assets from GitHub; the product release starts a deploy.
 const sources = [
-  { product: "diduny", name: "Diduny", names: { uk: "Дидуня", en: "Diduny" }, repo: "rmarinsky/Diduny" },
+  { product: "diduny", name: "Diduny", names: { uk: "Дідуню", en: "Diduny" }, repo: "rmarinsky/Diduny" },
   { product: "papuga", name: "Papuga", names: { uk: "Папуга", en: "Papuga" }, repo: "rmarinsky/papuga" },
   { product: "appcat", name: "AppCat", names: { uk: "AppCat", en: "AppCat" }, repo: "rmarinsky/AppCat" },
 ];
 
-/** "Дидуня реліз 2.28: <title>" / "Diduny release 2.28: <title>": the site adds the product and version.
+/** "Дідуню реліз 2.28: <title>" / "Diduny release 2.28: <title>": the site adds the product and version.
  * Windows releases (win-v*) keep the article's own title: it already says Windows. */
 function releaseTitle(source: (typeof sources)[number], tag: string, locale: Locale, title: string) {
   if (tag.startsWith("win-v")) return title;
@@ -33,6 +33,8 @@ export interface BlogPost {
   slug: string;
   product: string;
   productName: string;
+  /** Localized product name for the page: "Дідуню" / "Diduny". */
+  productNames: Record<Locale, string>;
   tag: string;
   date: string;
   releaseUrl: string;
@@ -154,6 +156,7 @@ async function postsFor(source: (typeof sources)[number], headers: Record<string
       slug,
       product: source.product,
       productName: source.name,
+      productNames: source.names,
       tag: release.tag_name,
       date: release.published_at.slice(0, 10),
       releaseUrl: release.html_url,

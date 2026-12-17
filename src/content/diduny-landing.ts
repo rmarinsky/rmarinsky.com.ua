@@ -130,17 +130,6 @@ export async function getDidunyReleases(): Promise<{
   }
 }
 
-interface Feature {
-  title: string;
-  /** The Mac shortcut. */
-  keys?: string;
-  /** The Windows shortcut. Leave it out when the feature has no shortcut on Windows. */
-  winKeys?: string;
-  body: string;
-  /** Not in the Windows app yet: Windows visitors see a "Mac only for now" mark. */
-  macOnly?: boolean;
-}
-
 interface LandingCopy {
   iconAlt: string;
   download: string;
@@ -170,7 +159,6 @@ interface LandingCopy {
   rows: Array<{ name: string; where: string; speakers: boolean; own?: boolean; times: [string, string, string] }>;
   benchNote: string;
   typing: string;
-  groups: Array<{ title: string; features: Feature[] }>;
   updates: string;
   updatesShort: string;
   updatesNote: string;
@@ -179,7 +167,7 @@ interface LandingCopy {
 
 export const didunyLandingCopy: Record<Locale, LandingCopy> = {
   uk: {
-    iconAlt: "Іконка Diduny",
+    iconAlt: "Іконка Дідуню",
     download: "Завантажити для Mac",
     downloadWindows: "Завантажити для Windows",
     downloadShort: "Завантажити",
@@ -197,7 +185,7 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
     macOnly: "Поки тільки на Mac",
     price: "Локальні моделі безкоштовні. У хмарі дві безкоштовні години щомісяця.",
     plans: "Тарифи",
-    benchTitle: "Diduny друкує, поки ти говориш",
+    benchTitle: "Дідуню друкує, поки ти говориш",
     benchLead: "Текст з'являється наживо. Після годинної зустрічі чекаєш близько півтори секунди.",
     columns: {
       engine: "Чекати на транскрипт",
@@ -211,86 +199,14 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
     yes: "так",
     no: "ні",
     rows: [
-      { name: "Diduny", where: "наживо, хмара, з перекладом", speakers: true, own: true, times: ["0,14 с", "≈ 0,3 с", "≈ 1,5 с"] },
+      { name: "Дідуню", where: "наживо, хмара, з перекладом", speakers: true, own: true, times: ["0,14 с", "≈ 0,3 с", "≈ 1,5 с"] },
       { name: "Parakeet V3", where: "на Mac", speakers: false, times: ["0,24 с", "3,9 с", "13,3 с"] },
       { name: "Whisper Large v3 Turbo", where: "на Mac", speakers: false, times: ["1,83 с", "25,7 с", "2 хв 31 с"] },
       { name: "ElevenLabs Scribe", where: "хмара", speakers: true, times: ["≈ 1 с", "≈ 10 с", "≈ 2 хв"] },
     ],
     benchNote:
-      "≈ це оцінка. Перевір сам: вкладка «Бенчмарк» у Diduny проганяє всі ці рушії, і ElevenLabs теж, на твоїх записах і показує точні цифри.",
+      "≈ це оцінка. Перевір сам: вкладка «Бенчмарк» у Дідуню проганяє всі ці рушії, і ElevenLabs теж, на твоїх записах і показує точні цифри.",
     typing: "Руками друкують близько 40 слів за хвилину. Я диктую в середньому 110, а коли розганяюсь, до 170.",
-    groups: [
-      {
-        title: "Голосом у будь-яке поле",
-        features: [
-          {
-            title: "Диктування",
-            keys: "правий ⌥ двічі",
-            winKeys: "правий Alt двічі",
-            body: "Двічі натисни, скажи, натисни ще раз. Текст опиняється там, де курсор: у листі, в Slack, у терміналі, в Claude Code чи Codex.",
-          },
-          {
-            title: "Промпти англійською",
-            keys: "правий ⇧ двічі",
-            winKeys: "правий Shift двічі",
-            body: "Кажеш українською, вставляється англійською. Для Claude Code, Codex чи ChatGPT.",
-          },
-          {
-            title: "Миттєвий переклад тексту",
-            keys: "⌥ ⌘ двічі",
-            winKeys: "лівий Ctrl + Alt двічі",
-            body: "Виділи те, що щойно ввів, і двічі натисни. Diduny замінить текст перекладом.",
-          },
-          {
-            title: "Розкладка і одруківки",
-            body: "Ghbdsn стає Привіт. Diduny миттєво й без твоєї участі виправляє текст, набраний не в тій розкладці, і лагодить одруківки.",
-          },
-        ],
-      },
-      {
-        title: "Зустрічі",
-        features: [
-          {
-            title: "Запис зустрічей без ботів",
-            keys: "⌘ ⌥ M",
-            winKeys: "Ctrl + Alt + M",
-            body: "Ніхто зайвий не заходить у дзвінок, Diduny пише звук прямо з компʼютера. Транскрипт іде наживо. З локальною моделлю аудіо й текст лишаються тільки на твоєму компʼютері.",
-          },
-          {
-            title: "Миттєвий переклад зустрічей",
-            keys: "⌘ ⌥ ⇧ M",
-            body: "Скільки б мов не звучало на дзвінку, ти читаєш усе своєю.",
-          },
-          { title: "Нотатки зустрічі", body: "Після зустрічі Diduny пише підсумок, рішення і хто що має зробити.", macOnly: true },
-          {
-            title: "Не пропустиш зустріч",
-            macOnly: true,
-            body: "Diduny читає твій календар. Коли зустріч починається, нагадування стає на весь екран і тримається, доки ти не приєднаєшся.",
-          },
-        ],
-      },
-      {
-        title: "І ще",
-        features: [
-          {
-            title: "Файли і YouTube",
-            keys: "⇧ ⌘ B",
-            winKeys: "Ctrl + Shift + B",
-            body: "Кинь аудіо, відео чи посилання на YouTube і отримаєш текст. Можна одразу пачкою.",
-          },
-          {
-            title: "Буфер обміну",
-            keys: "⌘ ⌥ H",
-            winKeys: "Ctrl + Alt + H",
-            body: "Diduny зберігає те, що ти копіював і диктував. Нічого не загубиться, знайдеш і вставиш ще раз.",
-          },
-          {
-            title: "Скіл для агентів",
-            body: "Claude Code чи Codex читають твої зустрічі й нотатки через Diduny на цьому компʼютері. Скіл ставиться разом із застосунком.",
-          },
-        ],
-      },
-    ],
     updates: "Останні оновлення",
     updatesShort: "Оновлення",
     updatesNote: "Оновлення приходять у застосунок самі.",
@@ -336,78 +252,6 @@ export const didunyLandingCopy: Record<Locale, LandingCopy> = {
     benchNote:
       "≈ marks an estimate. Check it yourself: the Benchmark tab in Diduny runs all of these engines, ElevenLabs included, on your own recordings and shows exact numbers.",
     typing: "People type about 40 words a minute. I dictate 110 on average, and up to 170 when I get going.",
-    groups: [
-      {
-        title: "Your voice in any text field",
-        features: [
-          {
-            title: "Dictation",
-            keys: "right ⌥ twice",
-            winKeys: "right Alt twice",
-            body: "Press twice, talk, press again. The text lands where your cursor is: in an email, in Slack, in the terminal, in Claude Code or Codex.",
-          },
-          {
-            title: "Prompts in English",
-            keys: "right ⇧ twice",
-            winKeys: "right Shift twice",
-            body: "You speak Ukrainian, English text is inserted. For Claude Code, Codex or ChatGPT.",
-          },
-          {
-            title: "Instant text translation",
-            keys: "⌥ ⌘ twice",
-            winKeys: "left Ctrl + Alt twice",
-            body: "Select what you just typed and press twice. Diduny replaces the text with its translation.",
-          },
-          {
-            title: "Keyboard layout and typos",
-            body: "Ghbdsn becomes Привіт. Diduny fixes text typed in the wrong keyboard layout, and typos, instantly and without you doing anything.",
-          },
-        ],
-      },
-      {
-        title: "Meetings",
-        features: [
-          {
-            title: "Meeting recording without bots",
-            keys: "⌘ ⌥ M",
-            winKeys: "Ctrl + Alt + M",
-            body: "Nobody extra joins the call, Diduny records the sound straight from your computer. The transcript appears live. With a local model the audio and the text stay on your computer only.",
-          },
-          {
-            title: "Instant meeting translation",
-            keys: "⌘ ⌥ ⇧ M",
-            body: "However many languages are spoken on the call, you read all of it in yours.",
-          },
-          { title: "Meeting notes", body: "After the meeting Diduny writes the summary, the decisions and who does what.", macOnly: true },
-          {
-            title: "You will not miss a meeting",
-            macOnly: true,
-            body: "Diduny reads your calendar. When a meeting starts, the reminder takes the whole screen and stays until you join.",
-          },
-        ],
-      },
-      {
-        title: "And more",
-        features: [
-          {
-            title: "Files and YouTube",
-            keys: "⇧ ⌘ B",
-            winKeys: "Ctrl + Shift + B",
-            body: "Drop audio, video or a YouTube link and get the text. Several at once works too.",
-          },
-          {
-            title: "Clipboard",
-            keys: "⌘ ⌥ H",
-            winKeys: "Ctrl + Alt + H",
-            body: "Diduny keeps what you copied and dictated. Nothing gets lost, you find it and paste it again.",
-          },
-          {
-            title: "A skill for agents",
-            body: "Claude Code or Codex read your meetings and notes through Diduny on this computer. The skill is installed together with the app.",
-          },
-        ],
-      },
-    ],
     updates: "Latest updates",
     updatesShort: "Updates",
     updatesNote: "Updates arrive in the app on their own.",

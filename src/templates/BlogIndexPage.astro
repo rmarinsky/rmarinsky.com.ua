@@ -32,7 +32,7 @@ const posts = await getBlogPosts();
         {posts.length === 0 && <p class="body-copy">{t.empty}</p>}
         {posts.map((post) => (
           <article class="blog-item">
-            <span class="eyebrow">{formatUpdateDate(post.date, locale === "uk" ? "uk-UA" : "en-US")} · {post.productName} {post.tag}</span>
+            <span class="eyebrow">{formatUpdateDate(post.date, locale === "uk" ? "uk-UA" : "en-US")} · {post.productNames[locale]} {post.tag}</span>
             <h2><a href={localizedPath(`/blog/${post.slug}/`, locale)}>{post.copy[locale].title}</a></h2>
             <p class="body-copy">{post.copy[locale].summary}</p>
           </article>

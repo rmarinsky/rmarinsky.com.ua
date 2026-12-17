@@ -55,7 +55,7 @@ const articleJsonLd = {
     <section class={`update-hero tone-${post.product}`}>
       <div class="container update-hero-inner">
         <div class="section-header">
-          <span class="eyebrow">{formatUpdateDate(post.date, locale === "uk" ? "uk-UA" : "en-US")} · {post.productName} {version}</span>
+          <span class="eyebrow">{formatUpdateDate(post.date, locale === "uk" ? "uk-UA" : "en-US")} · {post.productNames[locale]} {version}</span>
           <h1>{copy.title}</h1>
           <p class="lead">{copy.summary}</p>
           {features.length > 0 && (
@@ -65,6 +65,7 @@ const articleJsonLd = {
             </div>
           )}
           <div class="button-row">
+            <a class="button" href={localizedPath(`/${post.product}/`, locale)}>{post.productNames[locale]}</a>
             <a class="button" href={post.releaseUrl}>{t.release}</a>
             <a class="button" href={localizedPath("/blog/", locale)}>{t.all}</a>
           </div>
