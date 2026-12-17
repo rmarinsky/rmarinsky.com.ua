@@ -61,7 +61,7 @@ const collectionJsonLd = {
           <article id={product.slug} class={`discovery-product tone-${product.accent}`}>
             <div class="discovery-product-header">
               <div>
-                <span class="kicker">{product.kind}</span>
+                <span class="kicker">{product.operatingSystem ?? product.kind}</span>
                 <h2>{product.logo && <img class="product-icon" src={product.logo} alt="" />}{product.name}</h2>
                 <p class="lead compact-lead">{product.discoveryAnswer}</p>
               </div>

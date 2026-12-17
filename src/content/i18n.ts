@@ -7,8 +7,8 @@ export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "uk";
 
 export const siteDescriptions: Record<Locale, string> = {
-  uk: "Застосунки Романа Маринського для диктування й транскрипції на Mac, маршрутизації посилань, виправлення розкладки, AI у браузері та MCP інтеграцій.",
-  en: "Roman Marinsky builds Mac apps for dictation, meeting transcription, link routing, keyboard layout fixes, browser AI, and practical MCP integrations.",
+  uk: "Дідуню для Mac і Windows пише й перекладає голосом, записує зустрічі й лагодить розкладку. Плюс AppCat для посилань, SideBarny для AI у Chrome і MCP сервери. Від Романа Маринського.",
+  en: "Diduny for Mac and Windows writes and translates by voice, records meetings and fixes your keyboard layout. Plus AppCat for links, SideBarny for AI in Chrome, and MCP servers. By Roman Marinsky.",
 };
 
 export const localeMeta: Record<Locale, { label: string; lang: string; hreflang: string; ogLocale: string }> = {
@@ -82,9 +82,9 @@ export const ui = {
       madeIn: "Зроблено в Україні",
     },
     home: {
-      seoTitle: "Диктування, транскрипція, маршрутизація посилань і утиліти для Mac",
+      seoTitle: "Дідуню для Mac і Windows: голос, переклад, зустрічі",
       seoDescription:
-        "Знайди macOS застосунок для диктування й транскрипції зустрічей, вибору браузера, виправлення розкладки, AI у Chrome та безпечних MCP інтеграцій.",
+        "Дідуню пише й перекладає голосом, записує зустрічі без ботів, лагодить розкладку, а записи й нотатки тримає на твоєму компʼютері. Mac і Windows. Ще AppCat для посилань, SideBarny для AI у Chrome та MCP для WayForPay і DNS.",
       latestTitle: "Що нового",
     },
     product: {
@@ -159,9 +159,9 @@ export const ui = {
     },
     about: {
       title: "Про Романа",
-      description: "Роман Маринський зі Львова: 12 років в автоматизації тестування, застосунки для Mac, конференція Party Hard і QA Club Lviv.",
+      description: "Роман Маринський зі Львова: 12 років в автоматизації тестування, застосунки для Mac і Windows, конференція Party Hard і QA Club Lviv.",
       name: "Роман Маринський",
-      lead: "12 років автоматизую тестування. Роблю застосунки для Mac і збираю ІТ-спільноти. Я зі Львова.",
+      lead: "12 років автоматизую тестування. Роблю застосунки для Mac і Windows і збираю ІТ-спільноти. Я зі Львова.",
       appsTitle: "Що я роблю",
       appsBody:
         "Роблю продукти як тестувальник. Спершу питаю, де межі, що видно ззовні і як воно зламається. AI має забирати вузьку рутину, а відповідальність за дію лишається в людини.",
@@ -195,7 +195,7 @@ export const ui = {
       navLabel: "Правові розділи",
       privacy: "Privacy",
       terms: "Terms",
-      didunyOffer: "Умови планів Дидуні",
+      didunyOffer: "Умови планів Дідуню",
       refunds: "Повернення й скасування",
       imprint: "Imprint",
       contact: "Contact",
@@ -208,14 +208,14 @@ export const ui = {
         "Не публікуй API keys, payment credentials, hosting tokens або customer data в issues, chats чи screenshots.",
       ],
       privacyProductTitle:
-        "Дані Дидуні",
+        "Дані Дідуню",
       privacyProductBody:
-        "Код Дидуні відкритий: усе, що описано тут, можна перевірити в репозиторії github.com/rmarinsky/Diduny.",
+        "Код Дідуню відкритий: усе, що описано тут, можна перевірити в репозиторії github.com/rmarinsky/Diduny.",
       privacyProductDetails: [
-        "Що ми зберігаємо: email для входу в акаунт; скільки хвилин хмарного розпізнавання ви використали, для лімітів і оплати; версію Дидуні, версію macOS і тип чипа Mac, щоб оновлення приходили правильно і ми могли допомогти, якщо щось зламалося; анонімні лічильники функцій (наприклад, «диктування запускали 120 разів за день») без привʼязки до акаунта, тільки загальні числа.",
+        "Що ми зберігаємо: email для входу в акаунт; скільки хвилин хмарного розпізнавання ви використали, для лімітів і оплати; версію Дідуню, версію операційної системи (macOS чи Windows) і тип процесора, щоб оновлення приходили правильно і ми могли допомогти, якщо щось зламалося; анонімні лічильники функцій (наприклад, «диктування запускали 120 разів за день») без привʼязки до акаунта, тільки загальні числа.",
         "Статистика використання ввімкнена за замовчуванням: скільки часу ви користуєтеся локальними й хмарними моделями, для яких функцій, а також запуски, неочікувані завершення й коди помилок. Вона привʼязана до акаунта, зберігається 30 днів (коди помилок 90) і нікуди не передається. Вимкнути можна в Обліковий запис → Приватність → Надсилати статистику використання.",
-        "Що ми не зберігаємо: ваше аудіо й тексти. Хмарне розпізнавання передає аудіо Soniox, отримує текст і видаляє файл у Soniox. Довгі файли та їхні транскрипти лежать на нашому сервері, поки йде обробка, і видаляються протягом 24 годин. Готовий текст лишається на вашому Mac. Локальні моделі працюють повністю на Mac.",
-        "Кому передаються дані: ми нічого не продаємо і не передаємо для реклами. Дидуня користується лише сервісами, без яких не працює: Soniox для розпізнавання, Google Translate для перекладу, WayForPay для оплати (дані картки вводяться тільки на сторінці WayForPay), Fly.io для серверів.",
+        "Що ми не зберігаємо: ваше аудіо й тексти. Хмарне розпізнавання передає аудіо Soniox, отримує текст і видаляє файл у Soniox. Довгі файли та їхні транскрипти лежать на нашому сервері, поки йде обробка, і видаляються протягом 24 годин. Готовий текст лишається на вашому компʼютері. Локальні моделі працюють повністю на компʼютері.",
+        "Кому передаються дані: ми нічого не продаємо і не передаємо для реклами. Дідуню користується лише сервісами, без яких не працює: Soniox для розпізнавання, Google Translate для перекладу, WayForPay для оплати (дані картки вводяться тільки на сторінці WayForPay), Fly.io для серверів.",
         "Щоб видалити акаунт і дані, напишіть на newromka@gmail.com.",
       ],
       termsTitle: "Використання софту",
@@ -227,11 +227,11 @@ export const ui = {
         "Availability, pricing і supported platforms можуть змінюватися від релізу до релізу.",
       ],
       didunyOfferTitle:
-        "Умови платних планів Дидуні",
+        "Умови платних планів Дідуню",
       didunyOfferBody:
-        "Дидуня пропонує план Підтримки незалежної розробки та Pro - підписку на хмарну транскрипцію в Diduny для macOS. Перед оплатою Account показує повну суму та період. Натискаючи кнопку переходу до оплати, ви приймаєте умови обраного плану й підтверджуєте ознайомлення з політикою конфіденційності; це не є згодою на додаткову статистику. Оберіть місячну або річну підписку з автопоновленням чи разовий річний доступ без автопоновлення.",
+        "Дідуню пропонує плани Підтримка незалежної розробки, Дідуню Лайт і Pro: підписки на хмарну транскрипцію в Diduny для macOS. Перед оплатою Account показує повну суму та період. Натискаючи кнопку переходу до оплати, ви приймаєте умови обраного плану й підтверджуєте ознайомлення з політикою конфіденційності; це не є згодою на додаткову статистику. Оберіть місячну або річну підписку з автопоновленням чи разовий річний доступ без автопоновлення.",
       didunyPlans: [
-        "Підтримка: ₴69 на місяць з автоматичним поновленням. Підтримує розробку та доступ до спільноти й обговорення функцій; запрошення до спільноти готується. Хмарна квота залишається 2 години на календарний місяць. Cloud: ₴119 на місяць з автоматичним поновленням; 10 спільних годин хмарної обробки за календарний місяць. Перехід на вищий тариф це окрема оплата без зарахування попереднього платежу; поточне автопоновлення зупиняється перед новою оплатою.",
+        "Підтримка: ₴69 на місяць з автоматичним поновленням. Підтримує розробку та доступ до спільноти й обговорення функцій; запрошення до спільноти готується. Хмарна квота залишається 2 години на календарний місяць. Дідуню Лайт: ₴119 на місяць з автоматичним поновленням; 10 спільних годин хмарної обробки за календарний місяць. Перехід на вищий тариф це окрема оплата без зарахування попереднього платежу; поточне автопоновлення зупиняється перед новою оплатою.",
         "Безкоштовно: 2 години хмарної транскрипції за календарний місяць. Локальні моделі безкоштовні без погодинного ліміту.",
         "Місячний Pro: ₴250 за один місяць, автоматичне поновлення щомісяця.",
         "Річний Pro: ₴2500 за 12 місяців одним платежем, автоматичне поновлення щороку. Ціна десяти місяців; економія ₴500 проти дванадцяти місячних оплат.",
@@ -285,9 +285,9 @@ export const ui = {
       madeIn: "Made in Ukraine",
     },
     home: {
-      seoTitle: "Mac Dictation, Meeting Transcription, Link Routing & Utilities",
+      seoTitle: "Diduny for Mac and Windows: voice, translation, meetings",
       seoDescription:
-        "Find a macOS app for dictation and meeting transcription, browser selection, keyboard layout fixes, AI beside Chrome pages, and guarded MCP integrations.",
+        "Diduny writes and translates by voice, records meetings without bots, fixes your keyboard layout, and keeps recordings and notes on your computer. Mac and Windows. Plus AppCat for links, SideBarny for AI in Chrome, and MCP for WayForPay and DNS.",
       latestTitle: "What's new",
     },
     product: {
@@ -362,9 +362,9 @@ export const ui = {
     },
     about: {
       title: "About",
-      description: "Roman Marinsky from Lviv, Ukraine: 12 years in test automation, Mac apps, the Party Hard conference and QA Club Lviv.",
+      description: "Roman Marinsky from Lviv, Ukraine: 12 years in test automation, Mac and Windows apps, the Party Hard conference and QA Club Lviv.",
       name: "Roman Marinsky",
-      lead: "12 years in test automation. I build Mac apps and run IT communities. I am from Lviv, Ukraine.",
+      lead: "12 years in test automation. I build Mac and Windows apps and run IT communities. I am from Lviv, Ukraine.",
       appsTitle: "What I build",
       appsBody:
         "I build products the way a tester does. First I ask where the limits are, what you can see from the outside, and how it will break. AI should take the narrow routine. The person stays responsible for the action.",
@@ -415,9 +415,9 @@ export const ui = {
       privacyProductBody:
         "Diduny is open source: everything described here can be checked in the github.com/rmarinsky/Diduny repository.",
       privacyProductDetails: [
-        "What we store: your email, to sign in; how many minutes of cloud transcription you used, for limits and payment; your Diduny version, macOS version and Mac chip type, so updates arrive correctly and we can help when something breaks; anonymous feature counters (for example, 'dictation started 120 times today') with no link to your account, only totals.",
+        "What we store: your email, to sign in; how many minutes of cloud transcription you used, for limits and payment; your Diduny version, operating system version (macOS or Windows) and processor type, so updates arrive correctly and we can help when something breaks; anonymous feature counters (for example, 'dictation started 120 times today') with no link to your account, only totals.",
         "Usage statistics are on by default: how much time you spend with local and cloud models and in which features, plus app launches, unexpected quits and error codes. They are linked to your account, kept for 30 days (error codes 90) and not shared with anyone. Turn them off in Account → Privacy → Share usage statistics.",
-        "What we do not store: your audio and text. Cloud transcription sends audio to Soniox, gets the text back and deletes the file at Soniox. Long files and their transcripts stay on our server while they are processed and are deleted within 24 hours. The finished text stays on your Mac. Local models run entirely on your Mac.",
+        "What we do not store: your audio and text. Cloud transcription sends audio to Soniox, gets the text back and deletes the file at Soniox. Long files and their transcripts stay on our server while they are processed and are deleted within 24 hours. The finished text stays on your computer. Local models run entirely on your computer.",
         "Who receives data: we sell nothing and share nothing for advertising. Diduny uses only the services it cannot work without: Soniox for transcription, Google Translate for translation, WayForPay for payment (card details are entered only on the WayForPay page) and Fly.io for servers.",
         "To delete your account and data, write to newromka@gmail.com.",
       ],
@@ -432,9 +432,9 @@ export const ui = {
       didunyOfferTitle:
         "Diduny paid plan terms",
       didunyOfferBody:
-        "Diduny offers Support for independent development and Pro, a cloud transcription subscription for the Diduny macOS app. Account shows the full charge and period before payment. Continuing to payment accepts the selected plan terms and acknowledges the Privacy Policy; it does not consent to additional statistics. Choose a monthly or annual auto-renewing subscription, or one-time annual access without automatic renewal.",
+        "Diduny offers Support for independent development, Diduny Lite and Pro: cloud transcription subscriptions for the Diduny macOS app. Account shows the full charge and period before payment. Continuing to payment accepts the selected plan terms and acknowledges the Privacy Policy; it does not consent to additional statistics. Choose a monthly or annual auto-renewing subscription, or one-time annual access without automatic renewal.",
       didunyPlans: [
-        "Support: ₴69 per month with automatic renewal. Funds development and includes community participation and feature discussions; the community invitation is being prepared. Cloud allowance remains two hours per calendar month. Cloud: ₴119 per month with automatic renewal; ten shared cloud hours per calendar month. A higher plan is a separate purchase without credit for the previous payment; the current renewal stops before the new checkout.",
+        "Support: ₴69 per month with automatic renewal. Funds development and includes community participation and feature discussions; the community invitation is being prepared. Cloud allowance remains two hours per calendar month. Diduny Lite: ₴119 per month with automatic renewal; ten shared cloud hours per calendar month. A higher plan is a separate purchase without credit for the previous payment; the current renewal stops before the new checkout.",
         "Free: 2 free cloud hours per calendar month. Local models are free without an hourly limit.",
         "Monthly Pro: ₴250 for one month, renewing automatically every month.",
         "Annual Pro: ₴2500 paid once for twelve months, renewing automatically every year. Pay for ten months and save ₴500 compared with twelve monthly payments.",

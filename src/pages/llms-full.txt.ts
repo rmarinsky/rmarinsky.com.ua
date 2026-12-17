@@ -26,6 +26,7 @@ function productBlock(uk: Product, en: Product) {
   return `## ${en.latinName}
 
 - Product type: ${en.kind}
+- Platform: ${en.operatingSystem ?? en.kind}
 - Names and aliases: ${[...new Set([...uk.discoveryContext.aliases, ...en.discoveryContext.aliases])].join("; ")}
 - Ukrainian page: ${absoluteLocalizedUrl(`/${en.slug}/`, "uk")}
 - English page: ${absoluteLocalizedUrl(`/${en.slug}/`, "en")}

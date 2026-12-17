@@ -5,9 +5,7 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = didunyBillingCopy[locale];
 const uk = locale === "uk";
-const free = [t.localNoLimit, t.localDictateItem, t.localMeetingItem, t.localImportItem, t.localTranslationItem, t.formatItem, t.freeCloudItem];
 const rows = [[t.dictation,t.localDictation,t.cloudDictation],[t.meetings,t.localMeeting,t.cloudMeeting],[t.voice,t.localTranslate,t.cloudTranslate],[t.meetingTranslate,t.localMeetingTranslate,t.cloudMeetingTranslate],[t.imports,t.localImports,t.cloudImports]];
-const planRows = [[t.allLocal,t.unlimited,t.unlimited,t.unlimited],[t.cloudAllowance,t.twoHours,t.twoHours,t.noQuota],[t.style,t.included,t.included,t.included],[t.communityAccess,"—",t.directSupport,t.directSupport],[t.ideasAccess,"—",t.included,t.included]];
 ---
 <section class="band secondary" id="plans" data-diduny-paywall data-locale={locale}>
   <div class="container">
@@ -27,13 +25,13 @@ const planRows = [[t.allLocal,t.unlimited,t.unlimited,t.unlimited],[t.cloudAllow
       <p>{t.periodNote}</p>
       <div class="value-banner"><strong data-contrast-title>{t.contrastMonthly}</strong><span data-contrast-body>{t.contrastMonthlyBody}</span></div>
       <div class="offers" data-plan-comparison>
-        <article><span class="plan-spacer" aria-hidden="true"></span><h3>{t.free}</h3><strong class="price">₴0</strong><small>{t.forever}</small><p>{t.freeDescription}</p><h4>{t.twoHours}</h4><ul><li>{t.localNoLimit}</li><li>{t.localMeetingItem}</li><li>{t.localImportItem}</li></ul><a class="button" href="https://github.com/rmarinsky/Diduny/releases/latest">{t.useFree}</a></article>
+        <article><span class="plan-spacer" aria-hidden="true"></span><h3>{t.free}</h3><strong class="price">₴0</strong><small>{t.forever}</small><p>{t.freeDescription}</p><h4>{t.twoHours}</h4><ul><li>{t.localNoLimit}</li><li>{t.localMeetingItem}</li><li>{t.localImportItem}</li><li>{t.localToolsItem}</li></ul><a class="button" href="https://github.com/rmarinsky/Diduny/releases/latest">{t.useFree}</a></article>
         <article><span class="plan-spacer" aria-hidden="true"></span><h3>{t.support}</h3><strong class="price">₴69 <small>{t.perMonth}</small></strong><small>{t.supportCharge}</small><p>{t.supportDescription}</p><h4>{t.twoHours}</h4><ul><li>{t.everythingFree}</li><li>{t.supportDevelopment}</li><li>{t.directSupport}</li><li>{t.ideasAccess}</li></ul><button class="button" data-product="support">{t.chooseSupport}</button></article>
         <article><span class="plan-spacer" aria-hidden="true"></span><h3>{t.cloud}</h3><strong class="price">₴119 <small>{t.perMonth}</small></strong><small>{t.cloudPriceNote}</small><p>{t.cloudDescription}</p><h4>{t.cloudTenHours}</h4><ul><li>{t.localNoLimit}</li><li>{t.cloudLive}</li><li>{t.cloudShared}</li></ul><button class="button" data-product="cloud">{t.chooseCloud}</button></article>
         <article class="pro"><span class="chip">{t.noHourlyLimit}</span><h3>{t.pro}</h3><strong class="price"><span data-pro-price>₴250</span> <small>{t.perMonth}</small></strong><small data-pro-charge>{t.monthlyCharge}</small><p>{t.proDescription}</p><h4>{t.noQuota}</h4><ul><li>{t.allCloud}</li><li>{t.proHours}</li><li>{t.directSupport}</li><li>{t.ideasAccess}</li></ul><button class="button primary" data-product="pro">{t.choosePro}</button></article>
       </div>
       <p class="note">{t.freeNote}</p>
-      <p class="note">{uk ? "Сапорт і запити на фічі прийматиме Telegram-бот Дидуні: пишеш, що зламалось або чого бракує, я читаю і відповідаю сам. Бот готується. Строків для фіч не обіцяю." : "Support and feature requests will go through the Diduny Telegram bot: you write what broke or what is missing, I read it and answer myself. The bot is in the works. I do not promise dates for features."}</p>
+      <p class="note">{uk ? "Сапорт і запити на фічі прийматиме Telegram-бот Дідуню: пишеш, що зламалось або чого бракує, я читаю і відповідаю сам. Бот готується. Строків для фіч не обіцяю." : "Support and feature requests will go through the Diduny Telegram bot: you write what broke or what is missing, I read it and answer myself. The bot is in the works. I do not promise dates for features."}</p>
       <details data-local-cloud-comparison><summary>{t.models}</summary><div class="table-scroll" tabindex="0" role="region" aria-label={t.models}><table><thead><tr><th scope="col">{t.feature}</th><th scope="col">{t.localColumn}</th><th scope="col">{t.cloudColumn}</th></tr></thead><tbody>{rows.map(row => <tr><th scope="row">{row[0]}</th><td>{row[1]}</td><td>{row[2]}</td></tr>)}</tbody></table></div><p>{t.modelNote}</p><p>{t.cleanNote}</p></details>
 
       <details><summary>{t.oneTime}</summary><p>{t.oneTimeBody}</p><button class="button" data-product="one_time">{uk ? "Перевірити разовий рік" : "Review one-time annual"}</button></details>
@@ -42,9 +40,9 @@ const planRows = [[t.allLocal,t.unlimited,t.unlimited,t.unlimited],[t.cloudAllow
       <button class="back" data-next="plans">← {t.back}</button><h2 tabindex="-1">{t.reviewTitle}</h2>
       <dl><div><dt>{uk ? "План" : "Plan"}</dt><dd data-review-plan></dd></div><div><dt>{t.period}</dt><dd data-review-period></dd></div><div><dt>{t.total}</dt><dd data-review-total></dd></div></dl>
       <p data-review-terms></p>
-      <p>{uk ? "Відкрий вибраний план у Дидуні. Після входу застосунок перевірить ціну на сервері та покаже підтвердження перед захищеною оплатою WayForPay." : "Open your selected plan in Diduny. After sign-in, the app checks the server price and shows a review before secure WayForPay checkout."}</p>
-      <a class="button primary" data-open-diduny href="diduny://billing?product=pro&amp;interval=monthly">{uk ? "Відкрити цей план у Дидуні" : "Open this plan in Diduny"}</a>
-      <p><a href="https://github.com/rmarinsky/Diduny/releases/latest">{uk ? "Ще немає застосунку? Завантажити Дидуню" : "Need the app? Download Diduny"}</a></p>
+      <p>{uk ? "Відкрий вибраний план у Дідуню. Після входу застосунок перевірить ціну на сервері та покаже підтвердження перед захищеною оплатою WayForPay." : "Open your selected plan in Diduny. After sign-in, the app checks the server price and shows a review before secure WayForPay checkout."}</p>
+      <a class="button primary" data-open-diduny href="diduny://billing?product=pro&amp;interval=monthly">{uk ? "Відкрити цей план у Дідуню" : "Open this plan in Diduny"}</a>
+      <p><a href="https://github.com/rmarinsky/Diduny/releases/latest">{uk ? "Ще немає застосунку? Завантажити Дідуню" : "Need the app? Download Diduny"}</a></p>
     </div>
     <p class="note"><a href={localizedPath("/legal/#diduny-offer", locale)}>{t.policy}</a></p>
 
@@ -65,13 +63,13 @@ const planRows = [[t.allLocal,t.unlimited,t.unlimited,t.unlimited],[t.cloudAllow
       root.querySelectorAll("[data-period]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
       root.querySelector("[data-pro-price]")!.textContent = yearly ? "₴208" : "₴250";
       root.querySelector("[data-pro-charge]")!.textContent = uk ? yearly ? "₴2500 одним платежем за рік. Автопоновлення щороку." : "₴250 щомісяця. Автопоновлення щомісяця." : yearly ? "₴2500 upfront for the year. Renews yearly." : "₴250 monthly. Renews monthly.";
-      root.querySelector("[data-contrast-title]")!.textContent = uk ? yearly ? "Pro за рік виходить ₴208 на місяць" : "Pro дорожчий за Cloud на ₴131 і не рахує години" : yearly ? "Yearly Pro works out to ₴208 a month" : "Pro costs ₴131 more than Cloud and does not count hours";
-      root.querySelector("[data-contrast-body]")!.textContent = uk ? yearly ? "Це на ₴89 на місяць більше, ніж Cloud. Платиш ₴2500 одразу за рік." : "Cloud: ₴119 за 10 годин. Pro: ₴250, годин скільки треба." : yearly ? "That is ₴89 a month more than Cloud. You pay ₴2500 upfront for the year." : "Cloud: ₴119 for 10 hours. Pro: ₴250, as many hours as you need.";
+      root.querySelector("[data-contrast-title]")!.textContent = uk ? yearly ? "Pro за рік виходить ₴208 на місяць" : "Pro дорожчий за Лайт на ₴131 і не рахує години" : yearly ? "Yearly Pro works out to ₴208 a month" : "Pro costs ₴131 more than Lite and does not count hours";
+      root.querySelector("[data-contrast-body]")!.textContent = uk ? yearly ? "Це на ₴89 на місяць більше, ніж Лайт. Платиш ₴2500 одразу за рік." : "Лайт: ₴119 за 10 годин. Pro: ₴250, годин скільки треба." : yearly ? "That is ₴89 a month more than Lite. You pay ₴2500 upfront for the year." : "Lite: ₴119 for 10 hours. Pro: ₴250, as many hours as you need.";
     }));
     root.querySelectorAll<HTMLButtonElement>("[data-product]").forEach(button => button.addEventListener("click", () => {
       const cloud = button.dataset.product === "cloud", support = button.dataset.product === "support", once = button.dataset.product === "one_time";
       const annual = !support && !cloud && (yearly || once);
-      root.querySelector("[data-review-plan]")!.textContent = support ? uk ? "Підтримка" : "Support" : cloud ? "Diduny Cloud" : "Diduny Pro";
+      root.querySelector("[data-review-plan]")!.textContent = support ? uk ? "Підтримка" : "Support" : cloud ? uk ? "Дідуню Лайт" : "Diduny Lite" : uk ? "Дідуню Pro" : "Diduny Pro";
       root.querySelector("[data-review-period]")!.textContent = annual ? uk ? "12 місяців" : "12 months" : uk ? "1 місяць" : "1 month";
       root.querySelector("[data-review-total]")!.textContent = support ? "₴69" : cloud ? "₴119" : annual ? "₴2500" : "₴250";
       root.querySelector("[data-review-terms]")!.textContent = once

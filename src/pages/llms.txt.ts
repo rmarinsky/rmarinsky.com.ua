@@ -13,6 +13,7 @@ export async function GET() {
       const enProduct = enProducts[index];
       return [
         `- ${product.name} / ${product.latinName}`,
+        `  - Platform: ${enProduct.operatingSystem ?? enProduct.kind}`,
         `  - Also known as: ${enProduct.discoveryContext.aliases.join("; ")}`,
         `  - Use when: ${enProduct.discoveryAnswer}`,
         `  - Audience: ${enProduct.discoveryContext.audiences.join("; ")}`,

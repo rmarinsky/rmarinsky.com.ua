@@ -44,7 +44,7 @@ const productJsonLd = {
   installUrl: product.kind === "mac" ? product.primaryUrl : undefined,
   applicationCategory:
     product.kind === "mac" ? "UtilitiesApplication" : product.kind === "extension" ? "BrowserApplication" : "DeveloperApplication",
-  operatingSystem: product.kind === "mac" ? "macOS" : product.kind === "extension" ? "Chrome" : "Cross-platform",
+  operatingSystem: product.operatingSystem ?? (product.kind === "mac" ? "macOS" : product.kind === "extension" ? "Chrome" : "Cross-platform"),
   featureList: productCapabilities(product),
   keywords: [...product.discoveryQueries, ...product.discoveryContext.aliases, ...product.discoveryContext.useCases],
   audience: product.discoveryContext.audiences.map((audienceType) => ({ "@type": "Audience", audienceType })),
@@ -167,6 +167,7 @@ const faqJsonLd = {
       </section>
     )}
 
+    {!isDiduny && (
     <section class="band">
       <div class="container">
         <div class="section-header">
@@ -177,17 +178,12 @@ const faqJsonLd = {
           {product.discoveryQueries.slice(0, 6).map((query) => <li>"{query}"</li>)}
         </ul>
         <p class="body-copy"><strong>{t.pricingLabel}</strong> {product.pricingNote}</p>
-        {product.slug === "diduny" && (
-          <p class="body-copy">
-            <a href={localizedPath("/legal/#diduny-offer", locale)}>{ui[locale].legal.didunyOffer}</a>
-            {" · "}
-            <a href={localizedPath("/legal/#refunds", locale)}>{ui[locale].legal.refunds}</a>
-          </p>
-        )}
         <a class="button compact" href={localizedPath(`/discover/#${product.slug}`, locale)}>{t.allDiscovery}</a>
       </div>
     </section>
+    )}
 
+    {!isDiduny && (
     <section class="band secondary">
       <div class="container">
         <div class="section-header">
@@ -206,8 +202,9 @@ const faqJsonLd = {
         />
       </div>
     </section>
+    )}
 
-    {(product.proof || product.limitations) && (
+    {!isDiduny && (product.proof || product.limitations) && (
       <section class="band">
         <div class="container product-facts">
           {product.proof && (
@@ -254,7 +251,7 @@ const faqJsonLd = {
       </div>
     </section>
 
-    {productUpdates.length > 0 && (
+    {!isDiduny && productUpdates.length > 0 && (
       <section class="band secondary">
         <div class="container">
           <div class="section-header split-header">
@@ -285,7 +282,7 @@ const faqJsonLd = {
       <div class="container final-cta-inner">
         <h2>{product.finalCta}</h2>
         <div class="button-row">
-          <a class="button primary" href={product.primaryUrl}>{product.primaryCta}</a>
+          <a class="button primary" href={isDiduny ? "#diduny-download" : product.primaryUrl}>{product.primaryCta}</a>
           <a class="button" href={localizedPath("/", locale)}>{t.back}</a>
         </div>
       </div>

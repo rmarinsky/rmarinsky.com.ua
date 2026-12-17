@@ -4,14 +4,14 @@ import type { Locale } from "./i18n";
 
 export const homeCopy = {
   uk: {
-    title: "Інструменти для Mac і AI, які прибирають зайві рухи",
+    title: "Інструменти для Mac, Windows і AI, які прибирають зайві рухи",
     productsLabel: "Продукти",
-    diduny: "Говориш українською, а в поле вставляється англійська. Перекладає наживо, записує й перекладає зустрічі, нагадує про них на весь екран.",
-    didunyDownload: "Завантажити Дидуню",
-    didunyAll: "Усе, що вміє Дидуня",
+    diduny: "Дідусь за компом: пише й перекладає голосом у будь-яке поле, записує зустрічі без ботів і нагадує про них на весь екран, лагодить розкладку й віддає все AI-агентам. Але нікому ніц не розкаже.",
+    didunyDownload: "Завантажити Дідуню",
+    didunyAll: "Усе, що вміє Дідуню",
     didunyPlans: "Тарифи",
     didunyNew: "Що нового у",
-    didunyTabsLabel: "Що вміє Дидуня",
+    didunyTabsLabel: "Що вміє Дідуню",
     didunyTabs: { english: "Переклад наживо", meeting: "Календар і автозапис", detect: "Дзвінок без календаря", notes: "Нотатки", telegram: "Голосові з Telegram", inplace: "Переклад виділеного", dictate: "Диктування", layout: "Розкладка" },
     appcat: "Клікаєш посилання, і воно відкривається в потрібному браузері й профілі. Один раз обрав, далі за правилом.",
     appcatMeta: "Відкритий код",
@@ -26,15 +26,15 @@ export const homeCopy = {
       ukraine: "Домени й DNS з чату. Перед кожною зміною backup зони.",
       more: "Детальніше",
     },
-    papuga: "Папуга: окремий маленький застосунок тільки для розкладки. Дидуня вже виправляє розкладку сама.",
+    papuga: "Папуга: окремий маленький застосунок тільки для розкладки. Дідуню вже виправляє розкладку сам.",
     about: "Роман Маринський. 12 років автоматизую тестування, паралельно роблю macOS-утиліти й збираю технічні спільноти.",
     aboutTitle: "Про мене",
     aboutMore: "Детальніше",
   },
   en: {
-    title: "Mac and AI tools that cut the extra steps",
+    title: "Mac, Windows and AI tools that cut the extra steps",
     productsLabel: "Products",
-    diduny: "Speak Ukrainian and English lands in the text field. Diduny translates live, records and translates meetings, and reminds you about them full screen.",
+    diduny: "Grandpa at your desk: writes and translates by voice into any field, records meetings with no bots and reminds you of them full screen, fixes your keyboard layout and shares it all with AI agents. But tells no one a thing.",
     didunyDownload: "Download Diduny",
     didunyAll: "Everything Diduny does",
     didunyPlans: "Plans",
@@ -63,47 +63,6 @@ export const homeCopy = {
 
 export type DemoName = "english" | "dictate" | "inplace" | "layout" | "meeting" | "detect" | "notes" | "telegram";
 
-export const didunyStory: Record<Locale, { name: string; title: string; lead: string; winLead: string; tocLabel: string; plansLink: string; replay: string; steps: Array<{ demo: DemoName; title: string; body: string; how: string[]; winHow?: string[] }> }> = {
-  uk: {
-    name: "Дидуня",
-    title: "Голос у текст і переклад у будь-якому застосунку на Mac і Windows",
-    lead: "Перекладає наживо й вставляє результат туди, де курсор. Записує зустрічі, пише нотатки, нагадує про дзвінки на весь екран.",
-    winLead: "Перекладає наживо й вставляє результат туди, де курсор. Записує зустрічі й перекладає їх наживо. Нотатки й нагадування про дзвінки поки тільки на Mac.",
-    tocLabel: "Функції",
-    plansLink: "Тарифи",
-    replay: "Ще раз",
-    steps: [
-      { demo: "english", title: "Говориш українською, вставляється англійська", body: "Дидуня перекладає наживо, поки ти говориш: у панелі видно, як фраза стає англійською. Коли зупиняєш, готовий текст вставляється в поле, де стоїть курсор. Працює в терміналі, Slack, пошті, браузері.", how: ["key:⇧", "key:⇧", "двічі правий Shift", "sep", "Diduny Cloud"], winHow: ["key:Shift", "key:Shift", "двічі правий Shift", "sep", "Diduny Cloud"] },
-      { demo: "dictate", title: "Диктування в будь-яке поле", body: "Те саме без перекладу: говориш, і текст зі знаками пунктуації вставляється туди, де курсор. Без окремого редактора й копіювання.", how: ["key:⌥", "key:⌥", "двічі правий Option", "sep", "локально або в хмарі"], winHow: ["key:Alt", "key:Alt", "двічі правий Alt", "sep", "локально або в хмарі"] },
-      { demo: "inplace", title: "Переклад уже написаного", body: "Написав клієнту українською? Виділи текст, натисни клавіші, і переклад стане на місце оригіналу.", how: ["key:⌥", "key:⌘", "перекласти виділене"], winHow: ["key:Ctrl", "key:Alt", "двічі, перекласти виділене"] },
-      { demo: "layout", title: "Розкладка виправляється сама", body: "Почав друкувати, забувши перемкнути мову, і вийшло «Ghbdsn»? Дидуня помітить і замінить на «Привіт» без жодного натискання.", how: ["нічого натискати не треба"] },
-      { demo: "meeting", title: "Нагадає про зустріч і сама її запише", body: "За дві хвилини до зустрічі в кутку зʼявляється банер. О початку він розгортається на весь екран, щоб ти не пропустив. Тиснеш «Приєднатися», і запис із перекладом в обидва боки вмикається сам.", how: ["календарі macOS", "sep", "key:⌘", "key:⌥", "key:M"], winHow: ["нагадування поки тільки на Mac", "sep", "key:Ctrl", "key:Alt", "key:M"] },
-      { demo: "detect", title: "Дзвінок без календаря теж не загубиться", body: "Подзвонили в Zoom без запрошення? Дидуня помітить, що почалася зустріч, і запропонує записати. Один клік, і поруч іде транскрипт із підписаними мовцями.", how: ["Zoom, Meet, Teams"] },
-      { demo: "notes", title: "Нотатки після зустрічі", body: "Коли зустріч закінчилась, Дидуня пише нотатки: рішення, завдання з іменами, відкриті питання. Кожне рішення має позначку часу, щоб перевірити, що саме сказали.", how: ["Записи → зустріч → Нотатки"], winHow: ["поки тільки на Mac"] },
-      { demo: "telegram", title: "Голосові з Telegram у текст", body: "Підʼєднай Telegram у налаштуваннях і пересилай боту Diduny голосові, аудіо чи кружечки. Він відповість текстом.", how: ["Налаштування → Обліковий запис → Telegram", "sep", "хмарні години"] },
-    ],
-  },
-  en: {
-    name: "Diduny",
-    title: "Voice to text and translation in any app on Mac and Windows",
-    lead: "Translates live and pastes the result where your cursor is. Records meetings, writes notes, and reminds you about calls full screen.",
-    winLead: "Translates live and pastes the result where your cursor is. Records meetings and translates them live. Notes and call reminders are Mac only for now.",
-    tocLabel: "Features",
-    plansLink: "Plans",
-    replay: "Replay",
-    steps: [
-      { demo: "english", title: "Speak Ukrainian, paste English", body: "Diduny translates while you speak: the panel shows each phrase turn into English. When you stop, the finished text goes into the field under your cursor. Works in the terminal, Slack, mail and the browser.", how: ["key:⇧", "key:⇧", "right Shift twice", "sep", "Diduny Cloud"], winHow: ["key:Shift", "key:Shift", "right Shift twice", "sep", "Diduny Cloud"] },
-      { demo: "dictate", title: "Dictation into any field", body: "The same without translation: speak, and punctuated text lands where your cursor is. No separate editor, no copy and paste.", how: ["key:⌥", "key:⌥", "right Option twice", "sep", "local or cloud"], winHow: ["key:Alt", "key:Alt", "right Alt twice", "sep", "local or cloud"] },
-      { demo: "inplace", title: "Translate what you already wrote", body: "Wrote to a client in Ukrainian? Select the text, press the keys, and the translation replaces the original.", how: ["key:⌥", "key:⌘", "translate selection"], winHow: ["key:Ctrl", "key:Alt", "twice, translate selection"] },
-      { demo: "layout", title: "Keyboard layout fixes itself", body: "Started typing in the wrong layout and got 'Ghbdsn'? Diduny notices and swaps it for «Привіт» without a keystroke.", how: ["nothing to press"] },
-      { demo: "meeting", title: "Reminds you of a meeting and records it", body: "Two minutes before a meeting a banner appears in the corner. At the start it grows to full screen so you do not miss it. Press Join and recording with two-way translation starts by itself.", how: ["macOS calendars", "sep", "key:⌘", "key:⌥", "key:M"], winHow: ["reminders Mac only for now", "sep", "key:Ctrl", "key:Alt", "key:M"] },
-      { demo: "detect", title: "Calls without an invite are not lost", body: "Someone called you on Zoom with no invite? Diduny notices the meeting started and offers to record it. One click, and a transcript with labelled speakers runs alongside.", how: ["Zoom, Meet, Teams"] },
-      { demo: "notes", title: "Notes after the meeting", body: "When the meeting ends, Diduny writes notes: decisions, action items with names, open questions. Each decision has a timestamp so you can check what was actually said.", how: ["Recordings → meeting → Notes"], winHow: ["Mac only for now"] },
-      { demo: "telegram", title: "Telegram voice messages to text", body: "Connect Telegram in settings and forward voice messages, audio or video notes to the Diduny bot. It replies with the text.", how: ["Settings → Account → Telegram", "sep", "cloud hours"] },
-    ],
-  },
-};
-
 /** Strings the demo scripts read at run time. */
 export const demoStrings = {
   uk: {
@@ -118,7 +77,7 @@ export const demoStrings = {
     tg: { forwarded: "Переслано від Олени", typing: "друкує…", voice: "Голосове повідомлення", copy: "Копіювати", reply: "Привіт! Дивись, щодо релізу: тести входу ще падають, тому пропоную перенести на четвер. Цифри із зустрічей скину завтра зранку." },
     you: "Ви",
     titles: { slack: "Slack · #team", term: "Terminal · claude", meet: "Google Chrome · Meet", zoom: "Zoom · Дзвінок", recordings: "Diduny · Записи", telegram: "Telegram · Diduny", globex: "Slack · #globex" },
-    keys: { shiftTwice: "двічі правий Shift", optionTwice: "двічі правий Option", stop: "Зупинити", pastedEnglish: "Вставлено англійською", pasted: "Текст вставлено в поле", writeClient: "Пишеш клієнту українською", select: "Виділяєш текст", translateSelection: "двічі Option + Command", replaced: "Переклад вставлено замість оригіналу", wrongLayout: "Друкуєш, забувши перемкнути розкладку", layoutFixed: "Дидуня виправила сама, без натискань" },
+    keys: { shiftTwice: "двічі правий Shift", optionTwice: "двічі правий Option", stop: "Зупинити", pastedEnglish: "Вставлено англійською", pasted: "Текст вставлено в поле", writeClient: "Пишеш клієнту українською", select: "Виділяєш текст", translateSelection: "двічі Option + Command", replaced: "Переклад вставлено замість оригіналу", wrongLayout: "Друкуєш, забувши перемкнути розкладку", layoutFixed: "Дідуню виправив сам, без натискань" },
     dictate: "Так, скину звіт до пʼятниці, бракує тільки цифр із зустрічей.",
     speakers: { remote: "Мовець %n (віддалено)", room: "Мовець %n (у кімнаті)" },
     meetingTurns: [

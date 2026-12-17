@@ -37,7 +37,7 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
 
 <div class="dl-bar">
   <div class="dl-bar-inner">
-    <a class="dl-brand" href="#top"><img src="/images/products/diduny-icon.png" alt="" width="32" height="32" />{locale === "uk" ? "Дидуня" : "Diduny"}</a>
+    <a class="dl-brand" href="#top"><img src="/images/products/diduny-icon.png" alt="" width="32" height="32" />{locale === "uk" ? "Дідуню" : "Diduny"}</a>
     <span class="dl-actions">
       <nav class="dl-nav"><a class="dd-link" href="#features">{w.nav.features}</a><a class="dd-link" href="#plans">{w.nav.plans}</a><a class="dd-link" href="#diduny-updates">{w.nav.updates}</a></nav>
       <a class="dd-link dl-other" href="#diduny-download" data-for-os="mac"><OsIcon os="windows" />Windows</a>
@@ -58,8 +58,7 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
     <div class="dw-copy">
       <div class="dw-panel">
         <h1>{w.title} <em>{w.titleAccent}</em></h1>
-        <p class="dw-lead" data-for-os="mac">{w.lead}</p>
-        <p class="dw-lead" data-for-os="windows">{w.winLead}</p>
+        <p class="dw-lead">{w.lead}</p>
         <div class="dw-actions">
           <a class="dw-btn" href={download.url} data-dd-download="mac" data-for-os="mac"><OsIcon os="mac" size={18} />{t.download}</a>
           <a class="dw-btn" href={windows.x64.url} data-dd-download="x64" data-for-os="windows" data-for-arch="x64"><OsIcon os="windows" size={18} />{t.downloadWindows}</a>
@@ -88,7 +87,7 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
                 <Fragment>
                   <b>{item.title}
                     {item.keys && <span class="dw-keys" data-for-os="mac">{item.keys.map((k) => <kbd>{k}</kbd>)}</span>}
-                    {(item.winKeys || item.keys) && !item.macOnly && <span class="dw-keys" data-for-os="windows">{(item.winKeys ?? item.keys)!.map((k) => <kbd>{k}</kbd>)}</span>}
+                    {!!(item.winKeys ?? item.keys)?.length && !item.macOnly && <span class="dw-keys" data-for-os="windows">{(item.winKeys ?? item.keys)!.map((k) => <kbd>{k}</kbd>)}</span>}
                     {item.macOnly && <span class="dd-mac-only" data-for-os="windows"><OsIcon os="mac" size={13} />{t.macOnly}</span>}
                   </b>
                   <span class="dw-t">{item.body}</span>
@@ -131,24 +130,6 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
       <p>{t.typing}</p>
     </div>
 
-    {t.groups.map((group) => (
-      <div class="dd-section">
-        <h2>{group.title}</h2>
-        <div class="dd-grid">
-          {group.features.map((feature) => (
-            <div>
-              <h3>
-                {feature.title}
-                {feature.keys && <kbd data-for-os="mac">{feature.keys}</kbd>}
-                {feature.winKeys && <kbd data-for-os="windows">{feature.winKeys}</kbd>}
-                {feature.macOnly && <span class="dd-mac-only" data-for-os="windows"><OsIcon os="mac" size={13} />{t.macOnly}</span>}
-              </h3>
-              <p>{feature.body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    ))}
 
     <div class="dd-section" id="diduny-download">
       <h2>{t.downloadsTitle}</h2>
@@ -354,9 +335,6 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
   .dd-bench td.yes { color: var(--dd-accent-text); }
   .dd-bench td.no { color: var(--dd-no); }
 
-  .dd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: 16px; }
-  .dd-grid > div { min-width: 0; }
-  .dd-grid p { margin-top: 4px; }
   kbd { font-family: inherit; font-size: 14px; font-weight: 400; color: var(--text-secondary); padding: 0 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-elevated); white-space: nowrap; }
 
   .dd-updates { position: sticky; top: calc(var(--nav-h) + 82px); align-self: start; margin-top: 48px; font-size: 14px; scroll-margin-top: 140px; }
@@ -383,7 +361,7 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
     .diduny-landing h1 { font-size: 28px; }
     .dd-hero { gap: 16px; }
     .dd-hero img { width: 64px; height: 64px; }
-    .dd-grid, .dd-cards { grid-template-columns: 1fr; }
+    .dd-cards { grid-template-columns: 1fr; }
     .dl-other { display: none !important; }
     .dd-bench table { font-size: 14px; }
     .dd-bench th, .dd-bench td { padding: 8px 6px; }
@@ -394,15 +372,15 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
 
   .dl-nav { display: flex; gap: 20px; }
   /* Hero: one pre-rendered video of all demos drifting behind the copy (one decoder instead of one per tile). */
-  .dw-hero { position: relative; overflow: hidden; height: 640px; background: #efe2d3; border-bottom: 1px solid var(--border); }
+  .dw-hero { position: relative; overflow: hidden; min-height: 640px; display: flex; align-items: center; background: #efe2d3; border-bottom: 1px solid var(--border); }
   .dw-wall { position: absolute; inset: 0 -40px 0 38%; transform: rotate(-4deg) scale(1.12); transform-origin: 60% 50%; display: block; }
   .dw-wall video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .dw-toggle { position: absolute; right: 16px; bottom: 16px; z-index: 3; font: 600 13px var(--font-sans); color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
-  .dw-copy { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 var(--page-pad); }
-  .dw-panel { background: color-mix(in srgb, var(--bg-primary) 72%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid var(--border); border-radius: 16px; padding: 40px; max-width: 540px; }
-  .diduny-landing .dw-panel h1 { font: 900 56px/1.08 var(--font-head); text-wrap: balance; }
+  .dw-copy { position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; padding: 40px var(--page-pad); }
+  .dw-panel { background: color-mix(in srgb, var(--bg-primary) 72%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid var(--border); border-radius: 16px; padding: 36px 40px; max-width: 580px; }
+  .diduny-landing .dw-panel h1 { font: 900 48px/1.08 var(--font-head); text-wrap: balance; }
   .dw-panel h1 em { font-style: normal; color: var(--diduny); }
-  .dw-lead { font-size: 19px; color: var(--text-secondary); margin: 18px 0 26px !important; }
+  .dw-lead { font-size: 18px; color: var(--text-secondary); margin: 18px 0 26px !important; }
   .dw-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .dw-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 12px 18px; transition: background-color 160ms var(--ease-out, ease-out); }
   .dw-ghost { background: transparent; color: var(--text-primary); border: 1px solid var(--border-strong, var(--border)); }
@@ -434,11 +412,11 @@ const dateFormat = new Intl.DateTimeFormat(localeMeta[locale].hreflang, { day: "
     .dw-col li button:hover { background: var(--bg-secondary); }
   }
   @media (max-width: 900px) {
-    .dw-hero { height: auto; }
+    .dw-hero { display: block; min-height: 0; }
     .dw-wall { position: relative; inset: auto; height: 320px; transform: none; }
     .dw-copy { padding: 24px var(--page-pad); }
     .dw-panel { padding: 24px; }
-    .diduny-landing .dw-panel h1 { font-size: 38px; }
+    .diduny-landing .dw-panel h1 { font-size: 36px; }
     .dw-cols { grid-template-columns: 1fr; }
     .dl-nav { display: none; }
   }

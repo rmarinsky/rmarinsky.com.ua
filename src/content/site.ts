@@ -3,7 +3,7 @@ export const site = {
   domain: "rmarinsky.com.ua",
   url: "https://rmarinsky.com.ua",
   description:
-    "Small, sharp tools for your Mac, your browser, and your AI. Built by Roman Marinsky in Ukraine.",
+    "Small, sharp tools for your Mac or PC, your browser, and your AI. Built by Roman Marinsky in Ukraine.",
   author: "Roman Marinsky",
   email: "mailto:newromka@gmail.com",
   github: "https://github.com/rmarinsky",
@@ -46,7 +46,7 @@ export const builder = {
   discoveryQueries: {
     uk: [
       "Роман Маринський QA automation експерт Львів",
-      "хто створив Дидуню AppCat і Папугу",
+      "хто створив Дідуню AppCat і Папугу",
       "1400 технічних співбесід QA",
       "організатор QA Club Lviv",
       "український macOS developer open source",
